@@ -1,0 +1,8 @@
+case: A-ATTENTION-FAMILY  family: sfa  model: /evidence/models/sfa-tiny4  load_format: dummy
+flags: (none)
+run : /evidence/runs/20261223T175838Z-A-SFA-V32
+------------------------------------------------------------------------------------------
+layerwise     BLOCKED       HTTPError: 404 Client Error: Not Found for url: http://0.0.0.0:55363/v1/completions
+nonlayerwise  CONTROL-FAIL  HTTPError: 404 Client Error: Not Found for url: http://0.0.0.0:52051/v1/completions
+------------------------------------------------------------------------------------------
+OVERALL: FAIL (nonlayerwise)

@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "-c",
+    "{\"engine\": {\"model\": \"/evidence/models/sfa-topk128\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false, \"load_format\": \"dummy\", \"attention_config\": {\"hisparse_config\": {\"eager_host_mirror\": true}}}, \"kv_role\": \"kv_both\", \"extra\": {\"backend\": \"mooncake\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\", \"load_async\": true}, \"kv_transfer\": {\"kv_connector\": \"MultiConnector\", \"kv_role\": \"kv_both\", \"kv_connector_extra_config\": {\"connectors\": [{\"kv_connector\": \"HiSparseConnector\", \"kv_role\": \"kv_both\", \"kv_connector_extra_config\": {\"host_pool_gib\": 1}}, {\"kv_connector\": \"AscendStoreConnector\", \"kv_role\": \"kv_both\", \"kv_connector_extra_config\": {\"backend\": \"mooncake\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\", \"load_async\": true}}]}}}"
+  ],
+  "counts": {},
+  "patched_modules": [
+    "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector",
+    "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.kv_transfer",
+    "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.pool_worker"
+  ],
+  "pid": 205599,
+  "threads_at_exit": [
+    "MainThread",
+    "lw-probe-flusher"
+  ]
+}

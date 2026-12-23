@@ -1,0 +1,972 @@
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+Module torchcodec.decoders was found but failed to import
+Traceback (most recent call last):
+  File "/vllm-workspace/vllm/vllm/utils/import_utils.py", line 413, in _has_module
+    if importlib.util.find_spec(module_name) is None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib.util>", line 91, in find_spec
+ModuleNotFoundError: No module named 'torchcodec'
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+/usr/local/python3.12.13/lib/python3.12/site-packages/fla_npu/__init__.py:296: RuntimeWarning: fla_npu: normalized package-local ASCEND_CUSTOM_OPP_PATH entries to overlay-first vendor order and removed legacy OPP-root/op_api-lib entries.
+  _normalize_custom_opp_path(vendor_dirs)
+/vllm-workspace/vllm/vllm/triton_utils/dispatcher.py:219: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead
+  instance_dict = vars(value)
+[2026-12-23 17:54:40] [INFO] Registered 28 NPU Triton kernel overrides
+[layerwise] starting
+[2026-12-23 17:54:41] [INFO] Starting server with command: vllm serve /evidence/models/sfa-tiny4 --trust-remote-code --load-format dummy --served-model-name attention-family-probe --max-model-len 2048 --max-num-batched-tokens 2048 --max-num-seqs 2 --gpu-memory-utilization 0.4 --seed 42 --enforce-eager --no-enable-prefix-caching --port 60319 --kv-transfer-config {"kv_connector": "AscendStoreConnector", "kv_role": "kv_both", "kv_connector_extra_config": {"lookup_rpc_port": "0", "backend": "mooncake", "use_layerwise": true}}
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+Module torchcodec.decoders was found but failed to import
+Traceback (most recent call last):
+  File "/vllm-workspace/vllm/vllm/utils/import_utils.py", line 413, in _has_module
+    if importlib.util.find_spec(module_name) is None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib.util>", line 91, in find_spec
+ModuleNotFoundError: No module named 'torchcodec'
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+The kv-cache-dtype 'fp8' already exists and will be overwritten by handler <class 'vllm_ascend.core.kv_cache_dtype_handlers.Fp8AscendHandler'>.
+(APIServer pid=150792) INFO 12-23 17:55:02 [startup.py:38] 
+(APIServer pid=150792) INFO 12-23 17:55:02 [startup.py:38]        █     █     █▄   ▄█
+(APIServer pid=150792) INFO 12-23 17:55:02 [startup.py:38]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.35.0
+(APIServer pid=150792) INFO 12-23 17:55:02 [startup.py:38]   █▄█▀ █     █     █     █  model   /evidence/models/sfa-tiny4
+(APIServer pid=150792) INFO 12-23 17:55:02 [startup.py:38]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=150792) INFO 12-23 17:55:02 [startup.py:38] 
+(APIServer pid=150792) INFO 12-23 17:55:02 [startup.py:96] non-default args: {'model_tag': '/evidence/models/sfa-tiny4', 'port': 60319, 'model': '/evidence/models/sfa-tiny4', 'trust_remote_code': True, 'seed': 42, 'max_model_len': 2048, 'enforce_eager': True, 'served_model_name': ['attention-family-probe'], 'load_format': 'dummy', 'gpu_memory_utilization': 0.4, 'enable_prefix_caching': False, 'max_num_batched_tokens': 2048, 'max_num_seqs': 2, 'kv_transfer_config': KVTransferConfig(kv_connector='AscendStoreConnector', engine_id='07456515-9012-49cd-a275-6e9c3e928f5e', kv_buffer_device='npu', kv_role='kv_both', kv_port=14579, kv_connector_extra_config={'lookup_rpc_port': '0', 'backend': 'mooncake', 'use_layerwise': True}, kv_connector_module_path=None, enable_permute_local_kv=False, kv_load_failure_policy='fail')}
+(APIServer pid=150792) INFO 12-23 17:55:03 [model.py:1408] Resolved `--runner auto` to `--runner pooling`. Pass the value explicitly to silence this message.
+(APIServer pid=150792) INFO 12-23 17:55:03 [model.py:1460] Resolved `--convert auto` to `--convert embed`. Pass the value explicitly to silence this message.
+(APIServer pid=150792) INFO 12-23 17:55:03 [model.py:788] Resolved architecture: DeepseekV32Model
+(APIServer pid=150792) INFO 12-23 17:55:03 [model.py:2778] Downcasting torch.float32 to torch.float16.
+(APIServer pid=150792) INFO 12-23 17:55:03 [model.py:2434] Using max model len 2048
+(APIServer pid=150792) WARNING 12-23 17:55:03 [vllm.py:1912] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(APIServer pid=150792) WARNING 12-23 17:55:03 [vllm.py:1936] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(APIServer pid=150792) INFO 12-23 17:55:03 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(APIServer pid=150792) INFO 12-23 17:55:03 [vllm.py:2125] Cudagraph is disabled under eager mode
+(APIServer pid=150792) INFO 12-23 17:55:03 [utils.py:232] No ModelSlim quantization signature detected from model files for "/evidence/models/sfa-tiny4". To force a quantization method, pass "--quantization <method>" explicitly.
+(APIServer pid=150792) INFO 12-23 17:55:03 [platform.py:1377] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+INFO 12-23 17:55:03 [config.py:642] [vllm-ascend] [observability] - [runtime_config] bootstrap defaults (+ overlay) path=/vllm-workspace/vllm-ascend/runtime/config/runtime_config.json will_persist=False (overwrites existing file when persisting)
+INFO 12-23 17:55:03 [config.py:549] [vllm-ascend] [observability] - [runtime_config] path=/vllm-workspace/vllm-ascend/runtime/config/runtime_config.json explicit_path=False report_dir=/vllm-workspace/vllm-ascend/runtime/report hot_reload=False persisted=False
+INFO 12-23 17:55:03 [config.py:563] [vllm-ascend] [observability] - [runtime_config] hot-reload disabled (set additional_config.runtime_config_hot_reload=true to enable; dump.manual_dump also requires hot-reload)
+INFO 12-23 17:55:03 [logger.py:158] [vllm-ascend] - [ascend_log] applied level=INFO debug=[] modules={}
+(APIServer pid=150792) INFO 12-23 17:55:03 [ascend_config.py:1065] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+(APIServer pid=150792) INFO 12-23 17:55:03 [platform.py:1679] Compilation disabled, using eager mode by default
+(APIServer pid=150792) INFO 12-23 17:55:03 [utils.py:1796] Block size is set to 128 if prefix cache or chunked prefill is enabled.
+(APIServer pid=150792) INFO 12-23 17:55:07 [platform.py:2131] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(APIServer pid=150792) INFO 12-23 17:55:07 [compilation.py:446] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=150792) INFO 12-23 17:55:10 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+Module torchcodec.decoders was found but failed to import
+Traceback (most recent call last):
+  File "/vllm-workspace/vllm/vllm/utils/import_utils.py", line 413, in _has_module
+    if importlib.util.find_spec(module_name) is None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib.util>", line 91, in find_spec
+ModuleNotFoundError: No module named 'torchcodec'
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+INFO 12-23 17:55:28 [logger.py:158] [vllm-ascend] - [ascend_log] applied level=INFO debug=[] modules={}
+(EngineCore pid=150815) INFO 12-23 17:55:28 [__init__.py:116] Registered model loader `<class 'vllm_ascend.model_loader.bigtensorloader.bigtensorloader.BigTensorLoader'>` with load format `bigtensorloader`
+(EngineCore pid=150815) INFO 12-23 17:55:28 [__init__.py:116] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+(EngineCore pid=150815) INFO 12-23 17:55:28 [__init__.py:116] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+(EngineCore pid=150815) INFO 12-23 17:55:28 [core.py:156] Initializing a V1 LLM engine (v0.35.0) with config: model='/evidence/models/sfa-tiny4', speculative_config=None, tokenizer='/evidence/models/sfa-tiny4', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.float16, max_seq_len=2048, download_dir=None, load_format=dummy, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=npu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=42, served_model_name=attention-family-probe, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=PoolerConfig(task=None, pooling_type=None, seq_pooling_type='LAST', tok_pooling_type='ALL', use_activation=None, enable_flash_late_interaction=True, dimensions=None, enable_chunked_processing=False, max_embed_len=None, logit_mean=None, logit_sigma=None, step_tag_id=None, returned_token_ids=None), compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'], rotary_embedding=['native'], rotary_embedding_query_only=['native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)
+/vllm-workspace/vllm/vllm/triton_utils/dispatcher.py:219: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead
+  instance_dict = vars(value)
+INFO 12-23 17:55:31 [triton_kernel_overrides.py:300] [vllm-ascend] - Registered 28 NPU Triton kernel overrides
+(EngineCore pid=150815) WARNING 12-23 17:55:31 [cache.py:144] The kv-cache-dtype 'fp8' already exists and will be overwritten by handler <class 'vllm_ascend.core.kv_cache_dtype_handlers.Fp8AscendHandler'>.
+(EngineCore pid=150815) INFO 12-23 17:55:38 [parallel_state.py:1981] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_7082cbfd4916449aae7563f07290b4cc backend=hccl
+[rank0]:[W1223 17:55:38.309038030 ProcessGroupGloo.cpp:524] Warning: Unable to resolve hostname to a (local) address. Using the loopback address as fallback. Manually set the network interface to bind to with GLOO_SOCKET_IFNAME. (function operator())
+(EngineCore pid=150815) INFO 12-23 17:55:38 [parallel_state.py:2461] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank 0, EPLB rank N/A
+(EngineCore pid=150815) INFO 12-23 17:55:38 [worker.py:736] Static kernel compilation is disabled. SuperKernel is disabled.
+(EngineCore pid=150815) INFO 12-23 17:55:38 [utils.py:207] Wrapping torch.cuda with torch.npu.
+[rank0]:[W1223 17:55:38.410487986 NPUCachingAllocator.cpp:193] Warning: The current CANN and Soc versions require processing for 32 padding size, with memory allocation. (function operator())
+INFO 12-23 17:55:39 [config.py:722] [vllm-ascend] [observability] - [runtime_config] worker leader persisted path=/vllm-workspace/vllm-ascend/runtime/config/runtime_config.json explicit_path=False (overwrote)
+INFO 12-23 17:55:39 [queue.py:78] [vllm-ascend] [observability] - [runtime_guard] action worker started name=runtime-guard-actions maxsize=64
+INFO 12-23 17:55:39 [bus_worker.py:109] [vllm-ascend] [observability] - [runtime_guard] bus worker started name=runtime-guard-bus
+(EngineCore pid=150815) INFO 12-23 17:55:39 [model_runner.py:421] Loading model from scratch...
+(EngineCore pid=150815) INFO 12-23 17:55:40 [platform.py:2383] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+(EngineCore pid=150815) WARNING 12-23 17:55:40 [mla_attention.py:702] Sparse MLA layer has no dense-MHA prefill path; using the top-k MQA path only.
+(EngineCore pid=150815) INFO 12-23 17:55:40 [base_loader.py:149] Initializing model took 0.158341 seconds
+(EngineCore pid=150815) INFO 12-23 17:55:41 [utils.py:415] Backends selected for DeepseekV3ForEmbedding (/evidence/models/sfa-tiny4):
+(EngineCore pid=150815) INFO 12-23 17:55:41 [utils.py:415]   layer     | count | backend                 | modules
+(EngineCore pid=150815) INFO 12-23 17:55:41 [utils.py:415]   attention |     8 | ASCEND_SFA_INDEXER      | model.layers.[0-3].self_attn.indexer.k_cache, model.layers.[0-3].self_attn.indexer.indexer_op.k_cache
+(EngineCore pid=150815) INFO 12-23 17:55:41 [utils.py:415]   attention |     4 | ASCEND_SFA              | model.layers.[0-3].self_attn.mla_attn.mla_attn
+(EngineCore pid=150815) INFO 12-23 17:55:41 [utils.py:415]   linear    |    43 | unquantized [w=float16] | model.embed_tokens, model.layers.[0-3].self_attn.{fused_qkv_a_proj,q_b_proj,kv_b_proj,o_proj}, model.layers.[0-3].self_attn.indexer.{wq_b,wk,weights_proj,wk_weights_proj}, model.layers.[0-2].mlp.{gate_up_proj,down_proj}, model.layers.[3].mlp.gate, model.layers.[3].mlp.shared_experts.{gate_up_proj,down_proj}, lm_head
+(EngineCore pid=150815) INFO 12-23 17:55:41 [utils.py:415]   moe       |     1 | unquantized             | model.layers.[3].mlp.experts.routed_experts
+(EngineCore pid=150815) INFO 12-23 17:55:42 [model_runner.py:461] Model loading took 0.18 GiB memory and 3.136488 seconds
+(EngineCore pid=150815) INFO 12-23 17:55:42 [interface.py:816] Setting kv cache block size to 128 for ASCEND_SFA_INDEXER/ASCEND_SFA backend(s).
+(EngineCore pid=150815) INFO 12-23 17:55:42 [utils.py:428] Using LBNHC KV cache layout.
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808] EngineCore failed to start.
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808] Traceback (most recent call last):
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 1779, in run_engine_core
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     return func(*args, **kwargs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 1443, in __init__
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     super().__init__(
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 181, in __init__
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     kv_cache_config = self._initialize_kv_caches(vllm_config)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     return func(*args, **kwargs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 342, in _initialize_kv_caches
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     available_gpu_memory = self.model_executor.determine_available_memory()
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm/vllm/v1/executor/abstract.py", line 196, in determine_available_memory
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     return self.collective_rpc("determine_available_memory")
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm/vllm/v1/executor/uniproc_executor.py", line 103, in collective_rpc
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     result = run_method(self.driver_worker, method, args, kwargs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm/vllm/v1/serial_utils.py", line 508, in run_method
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     return func(*args, **kwargs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     return func(*args, **kwargs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm-ascend/vllm_ascend/worker/worker.py", line 876, in determine_available_memory
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     self.model_runner.profile_run(randomize_inputs=randomize_inputs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     return func(*args, **kwargs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm-ascend/vllm_ascend/worker/v2/model_runner.py", line 1082, in profile_run
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     super().profile_run(**profile_kwargs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     return func(*args, **kwargs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm/vllm/v1/worker/gpu/model_runner.py", line 1116, in profile_run
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     hidden_states, sample_hidden_states = self._dummy_run(
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]                                           ^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm/vllm/v1/worker/gpu/eplb_utils.py", line 58, in wrapper
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     result = fn(self, *args, **kwargs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]              ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm-ascend/vllm_ascend/worker/v2/model_runner.py", line 1590, in _dummy_run
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     output = super()._dummy_run(
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]              ^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     return func(*args, **kwargs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm/vllm/v1/worker/gpu/eplb_utils.py", line 56, in wrapper
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     return fn(self, *args, **kwargs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm/vllm/v1/worker/gpu/model_runner.py", line 996, in _dummy_run
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     self.execute_model(
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     return func(*args, **kwargs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm-ascend/vllm_ascend/observability/runtime_guard/hooks.py", line 78, in wrapper
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     return execute_model_fn(self, scheduler_output, *args, **kwargs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm-ascend/vllm_ascend/worker/v2/model_runner.py", line 978, in execute_model
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     output = super().execute_model(
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]              ^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     return func(*args, **kwargs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm/vllm/v1/worker/gpu/model_runner.py", line 2219, in execute_model
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     model_output = self.model(**model_inputs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     return self._call_impl(*args, **kwargs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     return forward_call(*args, **kwargs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm/vllm/model_executor/models/deepseek_v2.py", line 1906, in forward
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     hidden_states = self.model(
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]                     ^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm/vllm/compilation/decorators.py", line 534, in __call__
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     return self.forward(*args, **kwargs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm-ascend/vllm_ascend/patch/worker/patch_deepseek_v2.py", line 445, in _patched_forward
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     hidden_states, residual = layer(positions, hidden_states, residual, llama_4_scaling)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     return self._call_impl(*args, **kwargs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     return forward_call(*args, **kwargs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm/vllm/model_executor/models/deepseek_v2.py", line 1356, in forward
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     hidden_states = self.mlp(hidden_states)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]                     ^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     return self._call_impl(*args, **kwargs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     return forward_call(*args, **kwargs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm/vllm/model_executor/models/deepseek_v2.py", line 427, in forward
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     final_hidden_states = self.experts(
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]                           ^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     return self._call_impl(*args, **kwargs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     return forward_call(*args, **kwargs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/fused_moe.py", line 324, in forward
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     result = self._forward_entry(
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]              ^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/_ops.py", line 1279, in __call__
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     return self._op(*args, **kwargs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm/vllm/model_executor/layers/fused_moe/runner/moe_runner.py", line 177, in _moe_forward_shared
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     layer._forward_impl(
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/fused_moe.py", line 859, in _forward_impl
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     routed_out, milestones = self.routed_experts.forward_impl(
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/routed_experts.py", line 674, in forward_impl
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     return self._forward_with_preselected_comm(
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/routed_experts.py", line 775, in _forward_with_preselected_comm
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     topk_weights, topk_ids = self._select_experts(
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]                              ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/routed_experts.py", line 536, in _select_experts
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     topk_weights, topk_ids = self.router._select_experts(
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm/vllm/model_executor/layers/fused_moe/router/base_router.py", line 279, in _select_experts
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     topk_weights, topk_ids = self._compute_routing(
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]                              ^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/router/fused_topk_router.py", line 223, in _compute_routing
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     return self._compute_native_routing(hidden_states, router_logits, indices_type, input_ids=input_ids)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/router/fused_topk_router.py", line 330, in _compute_native_routing
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     topk_weights, topk_ids, _ = torch_npu.npu_moe_gating_top_k(
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/_ops.py", line 1279, in __call__
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]     return self._op(*args, **kwargs)
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808] RuntimeError: npu_moe_gating_top_k:../third_party/op-plugin/op_plugin/ops/opapi/MoeGatingTopKKernelNpuOpApi.cpp:104 NPU function error: call aclnnMoeGatingTopK failed, error code is 561103
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808] [ERROR] 2026-12-23-17:55:44 (PID:150815, Device:0, RankID:-1) ERR00100 PTA call acl api failed.
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808] [PID: 150815] 2026-12-23-17:55:44.262.409 Invalid_Argument(EZ0024): Parameter k of MoeGatingTopK has incorrect value 8. It should be less than or equal to expert num.
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]         Solution: Check whether the parameter value is correct.
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808] TraceBack (most recent call last):
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]         Failed to execute operator aclnnMoeGatingTopK_402_MoeGatingTopK. Reason: Failed to execute tiling.
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]         Kernel GetWorkspace failed. opType: 29
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808]         MoeGatingTopK ADD_TO_LAUNCHER_LIST_AICORE failed.
+(EngineCore pid=150815) ERROR 12-23 17:55:44 [core.py:1808] 
+Process EngineCore:
+Traceback (most recent call last):
+  File "/usr/local/python3.12.13/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/local/python3.12.13/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/patch/platform/patch_engine_core.py", line 53, in _run_engine_core_patch_func
+    return _OriginalRunEngineCore(*args, dp_rank=dp_rank, local_dp_rank=local_dp_rank, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 1812, in run_engine_core
+    raise e
+  File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 1779, in run_engine_core
+    engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 1443, in __init__
+    super().__init__(
+  File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 181, in __init__
+    kv_cache_config = self._initialize_kv_caches(vllm_config)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 342, in _initialize_kv_caches
+    available_gpu_memory = self.model_executor.determine_available_memory()
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/executor/abstract.py", line 196, in determine_available_memory
+    return self.collective_rpc("determine_available_memory")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/executor/uniproc_executor.py", line 103, in collective_rpc
+    result = run_method(self.driver_worker, method, args, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/serial_utils.py", line 508, in run_method
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/worker/worker.py", line 876, in determine_available_memory
+    self.model_runner.profile_run(randomize_inputs=randomize_inputs)
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/worker/v2/model_runner.py", line 1082, in profile_run
+    super().profile_run(**profile_kwargs)
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/worker/gpu/model_runner.py", line 1116, in profile_run
+    hidden_states, sample_hidden_states = self._dummy_run(
+                                          ^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/worker/gpu/eplb_utils.py", line 58, in wrapper
+    result = fn(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/worker/v2/model_runner.py", line 1590, in _dummy_run
+    output = super()._dummy_run(
+             ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/worker/gpu/eplb_utils.py", line 56, in wrapper
+    return fn(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/worker/gpu/model_runner.py", line 996, in _dummy_run
+    self.execute_model(
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/observability/runtime_guard/hooks.py", line 78, in wrapper
+    return execute_model_fn(self, scheduler_output, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/worker/v2/model_runner.py", line 978, in execute_model
+    output = super().execute_model(
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/worker/gpu/model_runner.py", line 2219, in execute_model
+    model_output = self.model(**model_inputs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/model_executor/models/deepseek_v2.py", line 1906, in forward
+    hidden_states = self.model(
+                    ^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/compilation/decorators.py", line 534, in __call__
+    return self.forward(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/patch/worker/patch_deepseek_v2.py", line 445, in _patched_forward
+    hidden_states, residual = layer(positions, hidden_states, residual, llama_4_scaling)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/model_executor/models/deepseek_v2.py", line 1356, in forward
+    hidden_states = self.mlp(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/model_executor/models/deepseek_v2.py", line 427, in forward
+    final_hidden_states = self.experts(
+                          ^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/fused_moe.py", line 324, in forward
+    result = self._forward_entry(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/_ops.py", line 1279, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/model_executor/layers/fused_moe/runner/moe_runner.py", line 177, in _moe_forward_shared
+    layer._forward_impl(
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/fused_moe.py", line 859, in _forward_impl
+    routed_out, milestones = self.routed_experts.forward_impl(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/routed_experts.py", line 674, in forward_impl
+    return self._forward_with_preselected_comm(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/routed_experts.py", line 775, in _forward_with_preselected_comm
+    topk_weights, topk_ids = self._select_experts(
+                             ^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/routed_experts.py", line 536, in _select_experts
+    topk_weights, topk_ids = self.router._select_experts(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/model_executor/layers/fused_moe/router/base_router.py", line 279, in _select_experts
+    topk_weights, topk_ids = self._compute_routing(
+                             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/router/fused_topk_router.py", line 223, in _compute_routing
+    return self._compute_native_routing(hidden_states, router_logits, indices_type, input_ids=input_ids)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/router/fused_topk_router.py", line 330, in _compute_native_routing
+    topk_weights, topk_ids, _ = torch_npu.npu_moe_gating_top_k(
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/_ops.py", line 1279, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: npu_moe_gating_top_k:../third_party/op-plugin/op_plugin/ops/opapi/MoeGatingTopKKernelNpuOpApi.cpp:104 NPU function error: call aclnnMoeGatingTopK failed, error code is 561103
+[ERROR] 2026-12-23-17:55:44 (PID:150815, Device:0, RankID:-1) ERR00100 PTA call acl api failed.
+[PID: 150815] 2026-12-23-17:55:44.262.409 Invalid_Argument(EZ0024): Parameter k of MoeGatingTopK has incorrect value 8. It should be less than or equal to expert num.
+        Solution: Check whether the parameter value is correct.
+TraceBack (most recent call last):
+        Failed to execute operator aclnnMoeGatingTopK_402_MoeGatingTopK. Reason: Failed to execute tiling.
+        Kernel GetWorkspace failed. opType: 29
+        MoeGatingTopK ADD_TO_LAUNCHER_LIST_AICORE failed.
+
+(APIServer pid=150792) INFO 12-23 17:55:49 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore
+Traceback (most recent call last):
+  File "/usr/local/python3.12.13/bin/vllm", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/vllm-workspace/vllm/vllm/entrypoints/cli/main.py", line 117, in main
+    args.dispatch_function(args)
+  File "/vllm-workspace/vllm/vllm/entrypoints/cli/serve.py", line 157, in cmd
+    uvloop.run(run_server(args))
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/uvloop/__init__.py", line 96, in run
+    return __asyncio.run(
+           ^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "uvloop/loop.pyx", line 1515, in uvloop.loop.Loop.run_until_complete
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/uvloop/__init__.py", line 48, in wrapper
+    return await main
+           ^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/entrypoints/launchers/api_server/entry.py", line 176, in run_server
+    await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+  File "/vllm-workspace/vllm/vllm/entrypoints/launchers/api_server/entry.py", line 190, in run_server_worker
+    async with build_async_engine_client(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/entrypoints/launchers/api_server/entry.py", line 60, in build_async_engine_client
+    async with build_async_engine_client_from_engine_args(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/entrypoints/launchers/api_server/entry.py", line 94, in build_async_engine_client_from_engine_args
+    async_llm = AsyncLLM.from_vllm_config(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/engine/async_llm.py", line 278, in from_vllm_config
+    return cls(
+           ^^^^
+  File "/vllm-workspace/vllm/vllm/v1/engine/async_llm.py", line 206, in __init__
+    self.engine_core = EngineCoreClient.make_async_mp_client(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/engine/core_client.py", line 184, in make_async_mp_client
+    return AsyncMPClient(
+           ^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/engine/core_client.py", line 1205, in __init__
+    super().__init__(
+  File "/vllm-workspace/vllm/vllm/v1/engine/core_client.py", line 738, in __init__
+    with launch_core_engines(
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/vllm-workspace/vllm/vllm/v1/engine/utils.py", line 1410, in launch_core_engines
+    wait_for_engine_startup(
+  File "/vllm-workspace/vllm/vllm/v1/engine/utils.py", line 1494, in wait_for_engine_startup
+    raise RuntimeError(
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[ERROR] 2026-12-23-17:55:50 (PID:150792, Device:-1, RankID:-1) ERR99999 UNKNOWN application exception
+Starting mooncake KV pool: mooncake_master --port 43351 --metrics_port 37069 --eviction_high_watermark_ratio 0.9 --eviction_ratio 0.1 --default_kv_lease_ttl 11000
+KV pool service log: /tmp/vllm_ascend_single_node_kv_pool/lw14144-af-layerwise/mooncake.log
+mooncake KV pool is ready
+[layerwise] done error=RuntimeError: Server at 0.0.0.0 exited unexpectedly.
+[nonlayerwise] starting
+[2026-12-23 17:55:57] [INFO] Starting server with command: vllm serve /evidence/models/sfa-tiny4 --trust-remote-code --load-format dummy --served-model-name attention-family-probe --max-model-len 2048 --max-num-batched-tokens 2048 --max-num-seqs 2 --gpu-memory-utilization 0.4 --seed 42 --enforce-eager --no-enable-prefix-caching --port 35455 --kv-transfer-config {"kv_connector": "AscendStoreConnector", "kv_role": "kv_both", "kv_connector_extra_config": {"lookup_rpc_port": "0", "backend": "mooncake", "use_layerwise": false}}
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+Module torchcodec.decoders was found but failed to import
+Traceback (most recent call last):
+  File "/vllm-workspace/vllm/vllm/utils/import_utils.py", line 413, in _has_module
+    if importlib.util.find_spec(module_name) is None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib.util>", line 91, in find_spec
+ModuleNotFoundError: No module named 'torchcodec'
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+The kv-cache-dtype 'fp8' already exists and will be overwritten by handler <class 'vllm_ascend.core.kv_cache_dtype_handlers.Fp8AscendHandler'>.
+(APIServer pid=151193) INFO 12-23 17:56:19 [startup.py:38] 
+(APIServer pid=151193) INFO 12-23 17:56:19 [startup.py:38]        █     █     █▄   ▄█
+(APIServer pid=151193) INFO 12-23 17:56:19 [startup.py:38]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.35.0
+(APIServer pid=151193) INFO 12-23 17:56:19 [startup.py:38]   █▄█▀ █     █     █     █  model   /evidence/models/sfa-tiny4
+(APIServer pid=151193) INFO 12-23 17:56:19 [startup.py:38]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=151193) INFO 12-23 17:56:19 [startup.py:38] 
+(APIServer pid=151193) INFO 12-23 17:56:19 [startup.py:96] non-default args: {'model_tag': '/evidence/models/sfa-tiny4', 'port': 35455, 'model': '/evidence/models/sfa-tiny4', 'trust_remote_code': True, 'seed': 42, 'max_model_len': 2048, 'enforce_eager': True, 'served_model_name': ['attention-family-probe'], 'load_format': 'dummy', 'gpu_memory_utilization': 0.4, 'enable_prefix_caching': False, 'max_num_batched_tokens': 2048, 'max_num_seqs': 2, 'kv_transfer_config': KVTransferConfig(kv_connector='AscendStoreConnector', engine_id='abf41de2-efa8-401a-98e2-983f447201db', kv_buffer_device='npu', kv_role='kv_both', kv_port=14579, kv_connector_extra_config={'lookup_rpc_port': '0', 'backend': 'mooncake', 'use_layerwise': False}, kv_connector_module_path=None, enable_permute_local_kv=False, kv_load_failure_policy='fail')}
+(APIServer pid=151193) INFO 12-23 17:56:19 [model.py:1408] Resolved `--runner auto` to `--runner pooling`. Pass the value explicitly to silence this message.
+(APIServer pid=151193) INFO 12-23 17:56:19 [model.py:1460] Resolved `--convert auto` to `--convert embed`. Pass the value explicitly to silence this message.
+(APIServer pid=151193) INFO 12-23 17:56:19 [model.py:788] Resolved architecture: DeepseekV32Model
+(APIServer pid=151193) INFO 12-23 17:56:19 [model.py:2778] Downcasting torch.float32 to torch.float16.
+(APIServer pid=151193) INFO 12-23 17:56:19 [model.py:2434] Using max model len 2048
+(APIServer pid=151193) WARNING 12-23 17:56:19 [vllm.py:1912] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(APIServer pid=151193) WARNING 12-23 17:56:19 [vllm.py:1936] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(APIServer pid=151193) INFO 12-23 17:56:19 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(APIServer pid=151193) INFO 12-23 17:56:19 [vllm.py:2125] Cudagraph is disabled under eager mode
+(APIServer pid=151193) INFO 12-23 17:56:19 [utils.py:232] No ModelSlim quantization signature detected from model files for "/evidence/models/sfa-tiny4". To force a quantization method, pass "--quantization <method>" explicitly.
+(APIServer pid=151193) INFO 12-23 17:56:19 [platform.py:1377] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+INFO 12-23 17:56:19 [config.py:642] [vllm-ascend] [observability] - [runtime_config] bootstrap defaults (+ overlay) path=/vllm-workspace/vllm-ascend/runtime/config/runtime_config.json will_persist=False (overwrites existing file when persisting)
+INFO 12-23 17:56:19 [config.py:549] [vllm-ascend] [observability] - [runtime_config] path=/vllm-workspace/vllm-ascend/runtime/config/runtime_config.json explicit_path=False report_dir=/vllm-workspace/vllm-ascend/runtime/report hot_reload=False persisted=False
+INFO 12-23 17:56:19 [config.py:563] [vllm-ascend] [observability] - [runtime_config] hot-reload disabled (set additional_config.runtime_config_hot_reload=true to enable; dump.manual_dump also requires hot-reload)
+INFO 12-23 17:56:19 [logger.py:158] [vllm-ascend] - [ascend_log] applied level=INFO debug=[] modules={}
+(APIServer pid=151193) INFO 12-23 17:56:19 [ascend_config.py:1065] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+(APIServer pid=151193) INFO 12-23 17:56:19 [platform.py:1679] Compilation disabled, using eager mode by default
+(APIServer pid=151193) INFO 12-23 17:56:19 [utils.py:1796] Block size is set to 128 if prefix cache or chunked prefill is enabled.
+(APIServer pid=151193) INFO 12-23 17:56:23 [platform.py:2131] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(APIServer pid=151193) INFO 12-23 17:56:23 [compilation.py:446] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=151193) INFO 12-23 17:56:26 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+Module torchcodec.decoders was found but failed to import
+Traceback (most recent call last):
+  File "/vllm-workspace/vllm/vllm/utils/import_utils.py", line 413, in _has_module
+    if importlib.util.find_spec(module_name) is None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib.util>", line 91, in find_spec
+ModuleNotFoundError: No module named 'torchcodec'
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+INFO 12-23 17:56:44 [logger.py:158] [vllm-ascend] - [ascend_log] applied level=INFO debug=[] modules={}
+(EngineCore pid=151216) INFO 12-23 17:56:44 [__init__.py:116] Registered model loader `<class 'vllm_ascend.model_loader.bigtensorloader.bigtensorloader.BigTensorLoader'>` with load format `bigtensorloader`
+(EngineCore pid=151216) INFO 12-23 17:56:44 [__init__.py:116] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+(EngineCore pid=151216) INFO 12-23 17:56:44 [__init__.py:116] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+(EngineCore pid=151216) INFO 12-23 17:56:44 [core.py:156] Initializing a V1 LLM engine (v0.35.0) with config: model='/evidence/models/sfa-tiny4', speculative_config=None, tokenizer='/evidence/models/sfa-tiny4', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.float16, max_seq_len=2048, download_dir=None, load_format=dummy, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=npu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=42, served_model_name=attention-family-probe, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=PoolerConfig(task=None, pooling_type=None, seq_pooling_type='LAST', tok_pooling_type='ALL', use_activation=None, enable_flash_late_interaction=True, dimensions=None, enable_chunked_processing=False, max_embed_len=None, logit_mean=None, logit_sigma=None, step_tag_id=None, returned_token_ids=None), compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'], rotary_embedding=['native'], rotary_embedding_query_only=['native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)
+/vllm-workspace/vllm/vllm/triton_utils/dispatcher.py:219: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead
+  instance_dict = vars(value)
+INFO 12-23 17:56:47 [triton_kernel_overrides.py:300] [vllm-ascend] - Registered 28 NPU Triton kernel overrides
+(EngineCore pid=151216) WARNING 12-23 17:56:47 [cache.py:144] The kv-cache-dtype 'fp8' already exists and will be overwritten by handler <class 'vllm_ascend.core.kv_cache_dtype_handlers.Fp8AscendHandler'>.
+(EngineCore pid=151216) INFO 12-23 17:56:54 [parallel_state.py:1981] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_992fe24b835f46428c89fb2686b24da9 backend=hccl
+[rank0]:[W1223 17:56:54.175886545 ProcessGroupGloo.cpp:524] Warning: Unable to resolve hostname to a (local) address. Using the loopback address as fallback. Manually set the network interface to bind to with GLOO_SOCKET_IFNAME. (function operator())
+(EngineCore pid=151216) INFO 12-23 17:56:54 [parallel_state.py:2461] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank 0, EPLB rank N/A
+(EngineCore pid=151216) INFO 12-23 17:56:54 [worker.py:736] Static kernel compilation is disabled. SuperKernel is disabled.
+(EngineCore pid=151216) INFO 12-23 17:56:54 [utils.py:207] Wrapping torch.cuda with torch.npu.
+[rank0]:[W1223 17:56:54.278521639 NPUCachingAllocator.cpp:193] Warning: The current CANN and Soc versions require processing for 32 padding size, with memory allocation. (function operator())
+INFO 12-23 17:56:55 [config.py:722] [vllm-ascend] [observability] - [runtime_config] worker leader persisted path=/vllm-workspace/vllm-ascend/runtime/config/runtime_config.json explicit_path=False (overwrote)
+INFO 12-23 17:56:55 [queue.py:78] [vllm-ascend] [observability] - [runtime_guard] action worker started name=runtime-guard-actions maxsize=64
+INFO 12-23 17:56:55 [bus_worker.py:109] [vllm-ascend] [observability] - [runtime_guard] bus worker started name=runtime-guard-bus
+(EngineCore pid=151216) INFO 12-23 17:56:55 [model_runner.py:421] Loading model from scratch...
+(EngineCore pid=151216) INFO 12-23 17:56:55 [platform.py:2383] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+(EngineCore pid=151216) WARNING 12-23 17:56:55 [mla_attention.py:702] Sparse MLA layer has no dense-MHA prefill path; using the top-k MQA path only.
+(EngineCore pid=151216) INFO 12-23 17:56:55 [base_loader.py:149] Initializing model took 0.146803 seconds
+(EngineCore pid=151216) INFO 12-23 17:56:57 [utils.py:415] Backends selected for DeepseekV3ForEmbedding (/evidence/models/sfa-tiny4):
+(EngineCore pid=151216) INFO 12-23 17:56:57 [utils.py:415]   layer     | count | backend                 | modules
+(EngineCore pid=151216) INFO 12-23 17:56:57 [utils.py:415]   attention |     8 | ASCEND_SFA_INDEXER      | model.layers.[0-3].self_attn.indexer.k_cache, model.layers.[0-3].self_attn.indexer.indexer_op.k_cache
+(EngineCore pid=151216) INFO 12-23 17:56:57 [utils.py:415]   attention |     4 | ASCEND_SFA              | model.layers.[0-3].self_attn.mla_attn.mla_attn
+(EngineCore pid=151216) INFO 12-23 17:56:57 [utils.py:415]   linear    |    43 | unquantized [w=float16] | model.embed_tokens, model.layers.[0-3].self_attn.{fused_qkv_a_proj,q_b_proj,kv_b_proj,o_proj}, model.layers.[0-3].self_attn.indexer.{wq_b,wk,weights_proj,wk_weights_proj}, model.layers.[0-2].mlp.{gate_up_proj,down_proj}, model.layers.[3].mlp.gate, model.layers.[3].mlp.shared_experts.{gate_up_proj,down_proj}, lm_head
+(EngineCore pid=151216) INFO 12-23 17:56:57 [utils.py:415]   moe       |     1 | unquantized             | model.layers.[3].mlp.experts.routed_experts
+(EngineCore pid=151216) INFO 12-23 17:56:58 [model_runner.py:461] Model loading took 0.18 GiB memory and 3.132174 seconds
+(EngineCore pid=151216) INFO 12-23 17:56:58 [interface.py:816] Setting kv cache block size to 128 for ASCEND_SFA_INDEXER/ASCEND_SFA backend(s).
+(EngineCore pid=151216) INFO 12-23 17:56:58 [utils.py:428] Using LBNHC KV cache layout.
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808] EngineCore failed to start.
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808] Traceback (most recent call last):
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 1779, in run_engine_core
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     return func(*args, **kwargs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 1443, in __init__
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     super().__init__(
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 181, in __init__
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     kv_cache_config = self._initialize_kv_caches(vllm_config)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     return func(*args, **kwargs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 342, in _initialize_kv_caches
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     available_gpu_memory = self.model_executor.determine_available_memory()
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm/vllm/v1/executor/abstract.py", line 196, in determine_available_memory
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     return self.collective_rpc("determine_available_memory")
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm/vllm/v1/executor/uniproc_executor.py", line 103, in collective_rpc
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     result = run_method(self.driver_worker, method, args, kwargs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm/vllm/v1/serial_utils.py", line 508, in run_method
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     return func(*args, **kwargs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     return func(*args, **kwargs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm-ascend/vllm_ascend/worker/worker.py", line 876, in determine_available_memory
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     self.model_runner.profile_run(randomize_inputs=randomize_inputs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     return func(*args, **kwargs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm-ascend/vllm_ascend/worker/v2/model_runner.py", line 1082, in profile_run
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     super().profile_run(**profile_kwargs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     return func(*args, **kwargs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm/vllm/v1/worker/gpu/model_runner.py", line 1116, in profile_run
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     hidden_states, sample_hidden_states = self._dummy_run(
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]                                           ^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm/vllm/v1/worker/gpu/eplb_utils.py", line 58, in wrapper
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     result = fn(self, *args, **kwargs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]              ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm-ascend/vllm_ascend/worker/v2/model_runner.py", line 1590, in _dummy_run
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     output = super()._dummy_run(
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]              ^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     return func(*args, **kwargs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm/vllm/v1/worker/gpu/eplb_utils.py", line 56, in wrapper
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     return fn(self, *args, **kwargs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm/vllm/v1/worker/gpu/model_runner.py", line 996, in _dummy_run
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     self.execute_model(
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     return func(*args, **kwargs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm-ascend/vllm_ascend/observability/runtime_guard/hooks.py", line 78, in wrapper
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     return execute_model_fn(self, scheduler_output, *args, **kwargs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm-ascend/vllm_ascend/worker/v2/model_runner.py", line 978, in execute_model
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     output = super().execute_model(
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]              ^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     return func(*args, **kwargs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm/vllm/v1/worker/gpu/model_runner.py", line 2219, in execute_model
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     model_output = self.model(**model_inputs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     return self._call_impl(*args, **kwargs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     return forward_call(*args, **kwargs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm/vllm/model_executor/models/deepseek_v2.py", line 1906, in forward
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     hidden_states = self.model(
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]                     ^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm/vllm/compilation/decorators.py", line 534, in __call__
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     return self.forward(*args, **kwargs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm-ascend/vllm_ascend/patch/worker/patch_deepseek_v2.py", line 445, in _patched_forward
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     hidden_states, residual = layer(positions, hidden_states, residual, llama_4_scaling)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     return self._call_impl(*args, **kwargs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     return forward_call(*args, **kwargs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm/vllm/model_executor/models/deepseek_v2.py", line 1356, in forward
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     hidden_states = self.mlp(hidden_states)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]                     ^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     return self._call_impl(*args, **kwargs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     return forward_call(*args, **kwargs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm/vllm/model_executor/models/deepseek_v2.py", line 427, in forward
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     final_hidden_states = self.experts(
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]                           ^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     return self._call_impl(*args, **kwargs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     return forward_call(*args, **kwargs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/fused_moe.py", line 324, in forward
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     result = self._forward_entry(
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]              ^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/_ops.py", line 1279, in __call__
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     return self._op(*args, **kwargs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm/vllm/model_executor/layers/fused_moe/runner/moe_runner.py", line 177, in _moe_forward_shared
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     layer._forward_impl(
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/fused_moe.py", line 859, in _forward_impl
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     routed_out, milestones = self.routed_experts.forward_impl(
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/routed_experts.py", line 674, in forward_impl
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     return self._forward_with_preselected_comm(
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/routed_experts.py", line 775, in _forward_with_preselected_comm
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     topk_weights, topk_ids = self._select_experts(
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]                              ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/routed_experts.py", line 536, in _select_experts
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     topk_weights, topk_ids = self.router._select_experts(
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm/vllm/model_executor/layers/fused_moe/router/base_router.py", line 279, in _select_experts
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     topk_weights, topk_ids = self._compute_routing(
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]                              ^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/router/fused_topk_router.py", line 223, in _compute_routing
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     return self._compute_native_routing(hidden_states, router_logits, indices_type, input_ids=input_ids)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/router/fused_topk_router.py", line 330, in _compute_native_routing
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     topk_weights, topk_ids, _ = torch_npu.npu_moe_gating_top_k(
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]   File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/_ops.py", line 1279, in __call__
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]     return self._op(*args, **kwargs)
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808] RuntimeError: npu_moe_gating_top_k:../third_party/op-plugin/op_plugin/ops/opapi/MoeGatingTopKKernelNpuOpApi.cpp:104 NPU function error: call aclnnMoeGatingTopK failed, error code is 561103
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808] [ERROR] 2026-12-23-17:57:00 (PID:151216, Device:0, RankID:-1) ERR00100 PTA call acl api failed.
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808] [PID: 151216] 2026-12-23-17:57:00.120.521 Invalid_Argument(EZ0024): Parameter k of MoeGatingTopK has incorrect value 8. It should be less than or equal to expert num.
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]         Solution: Check whether the parameter value is correct.
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808] TraceBack (most recent call last):
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]         Failed to execute operator aclnnMoeGatingTopK_402_MoeGatingTopK. Reason: Failed to execute tiling.
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]         Kernel GetWorkspace failed. opType: 29
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808]         MoeGatingTopK ADD_TO_LAUNCHER_LIST_AICORE failed.
+(EngineCore pid=151216) ERROR 12-23 17:57:00 [core.py:1808] 
+Process EngineCore:
+Traceback (most recent call last):
+  File "/usr/local/python3.12.13/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/local/python3.12.13/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/patch/platform/patch_engine_core.py", line 53, in _run_engine_core_patch_func
+    return _OriginalRunEngineCore(*args, dp_rank=dp_rank, local_dp_rank=local_dp_rank, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 1812, in run_engine_core
+    raise e
+  File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 1779, in run_engine_core
+    engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 1443, in __init__
+    super().__init__(
+  File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 181, in __init__
+    kv_cache_config = self._initialize_kv_caches(vllm_config)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 342, in _initialize_kv_caches
+    available_gpu_memory = self.model_executor.determine_available_memory()
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/executor/abstract.py", line 196, in determine_available_memory
+    return self.collective_rpc("determine_available_memory")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/executor/uniproc_executor.py", line 103, in collective_rpc
+    result = run_method(self.driver_worker, method, args, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/serial_utils.py", line 508, in run_method
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/worker/worker.py", line 876, in determine_available_memory
+    self.model_runner.profile_run(randomize_inputs=randomize_inputs)
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/worker/v2/model_runner.py", line 1082, in profile_run
+    super().profile_run(**profile_kwargs)
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/worker/gpu/model_runner.py", line 1116, in profile_run
+    hidden_states, sample_hidden_states = self._dummy_run(
+                                          ^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/worker/gpu/eplb_utils.py", line 58, in wrapper
+    result = fn(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/worker/v2/model_runner.py", line 1590, in _dummy_run
+    output = super()._dummy_run(
+             ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/worker/gpu/eplb_utils.py", line 56, in wrapper
+    return fn(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/worker/gpu/model_runner.py", line 996, in _dummy_run
+    self.execute_model(
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/observability/runtime_guard/hooks.py", line 78, in wrapper
+    return execute_model_fn(self, scheduler_output, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/worker/v2/model_runner.py", line 978, in execute_model
+    output = super().execute_model(
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/worker/gpu/model_runner.py", line 2219, in execute_model
+    model_output = self.model(**model_inputs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/model_executor/models/deepseek_v2.py", line 1906, in forward
+    hidden_states = self.model(
+                    ^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/compilation/decorators.py", line 534, in __call__
+    return self.forward(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/patch/worker/patch_deepseek_v2.py", line 445, in _patched_forward
+    hidden_states, residual = layer(positions, hidden_states, residual, llama_4_scaling)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/model_executor/models/deepseek_v2.py", line 1356, in forward
+    hidden_states = self.mlp(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/model_executor/models/deepseek_v2.py", line 427, in forward
+    final_hidden_states = self.experts(
+                          ^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/fused_moe.py", line 324, in forward
+    result = self._forward_entry(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/_ops.py", line 1279, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/model_executor/layers/fused_moe/runner/moe_runner.py", line 177, in _moe_forward_shared
+    layer._forward_impl(
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/fused_moe.py", line 859, in _forward_impl
+    routed_out, milestones = self.routed_experts.forward_impl(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/routed_experts.py", line 674, in forward_impl
+    return self._forward_with_preselected_comm(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/routed_experts.py", line 775, in _forward_with_preselected_comm
+    topk_weights, topk_ids = self._select_experts(
+                             ^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/routed_experts.py", line 536, in _select_experts
+    topk_weights, topk_ids = self.router._select_experts(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/model_executor/layers/fused_moe/router/base_router.py", line 279, in _select_experts
+    topk_weights, topk_ids = self._compute_routing(
+                             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/router/fused_topk_router.py", line 223, in _compute_routing
+    return self._compute_native_routing(hidden_states, router_logits, indices_type, input_ids=input_ids)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/router/fused_topk_router.py", line 330, in _compute_native_routing
+    topk_weights, topk_ids, _ = torch_npu.npu_moe_gating_top_k(
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/torch/_ops.py", line 1279, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: npu_moe_gating_top_k:../third_party/op-plugin/op_plugin/ops/opapi/MoeGatingTopKKernelNpuOpApi.cpp:104 NPU function error: call aclnnMoeGatingTopK failed, error code is 561103
+[ERROR] 2026-12-23-17:57:00 (PID:151216, Device:0, RankID:-1) ERR00100 PTA call acl api failed.
+[PID: 151216] 2026-12-23-17:57:00.120.521 Invalid_Argument(EZ0024): Parameter k of MoeGatingTopK has incorrect value 8. It should be less than or equal to expert num.
+        Solution: Check whether the parameter value is correct.
+TraceBack (most recent call last):
+        Failed to execute operator aclnnMoeGatingTopK_402_MoeGatingTopK. Reason: Failed to execute tiling.
+        Kernel GetWorkspace failed. opType: 29
+        MoeGatingTopK ADD_TO_LAUNCHER_LIST_AICORE failed.
+
+(APIServer pid=151193) INFO 12-23 17:57:05 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore
+Traceback (most recent call last):
+  File "/usr/local/python3.12.13/bin/vllm", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/vllm-workspace/vllm/vllm/entrypoints/cli/main.py", line 117, in main
+    args.dispatch_function(args)
+  File "/vllm-workspace/vllm/vllm/entrypoints/cli/serve.py", line 157, in cmd
+    uvloop.run(run_server(args))
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/uvloop/__init__.py", line 96, in run
+    return __asyncio.run(
+           ^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "uvloop/loop.pyx", line 1515, in uvloop.loop.Loop.run_until_complete
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/uvloop/__init__.py", line 48, in wrapper
+    return await main
+           ^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/entrypoints/launchers/api_server/entry.py", line 176, in run_server
+    await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+  File "/vllm-workspace/vllm/vllm/entrypoints/launchers/api_server/entry.py", line 190, in run_server_worker
+    async with build_async_engine_client(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/entrypoints/launchers/api_server/entry.py", line 60, in build_async_engine_client
+    async with build_async_engine_client_from_engine_args(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/entrypoints/launchers/api_server/entry.py", line 94, in build_async_engine_client_from_engine_args
+    async_llm = AsyncLLM.from_vllm_config(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/engine/async_llm.py", line 278, in from_vllm_config
+    return cls(
+           ^^^^
+  File "/vllm-workspace/vllm/vllm/v1/engine/async_llm.py", line 206, in __init__
+    self.engine_core = EngineCoreClient.make_async_mp_client(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/engine/core_client.py", line 184, in make_async_mp_client
+    return AsyncMPClient(
+           ^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/engine/core_client.py", line 1205, in __init__
+    super().__init__(
+  File "/vllm-workspace/vllm/vllm/v1/engine/core_client.py", line 738, in __init__
+    with launch_core_engines(
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/vllm-workspace/vllm/vllm/v1/engine/utils.py", line 1410, in launch_core_engines
+    wait_for_engine_startup(
+  File "/vllm-workspace/vllm/vllm/v1/engine/utils.py", line 1494, in wait_for_engine_startup
+    raise RuntimeError(
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[ERROR] 2026-12-23-17:57:06 (PID:151193, Device:-1, RankID:-1) ERR99999 UNKNOWN application exception
+Starting mooncake KV pool: mooncake_master --port 58623 --metrics_port 49371 --eviction_high_watermark_ratio 0.9 --eviction_ratio 0.1 --default_kv_lease_ttl 11000
+KV pool service log: /tmp/vllm_ascend_single_node_kv_pool/lw14144-af-nonlayerwise/mooncake.log
+mooncake KV pool is ready
+[nonlayerwise] done error=RuntimeError: Server at 0.0.0.0 exited unexpectedly.
+[done] raw measurements in /evidence/runs/20261223T175405Z-A-SFA-V32/result.json

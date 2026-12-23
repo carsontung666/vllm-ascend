@@ -1,0 +1,89 @@
+{
+  "case": "C-REJECT",
+  "cases": [
+    {
+      "elapsed_seconds": 23.6,
+      "engine_overrides": {
+        "additional_config": {
+          "enable_kvpp": true
+        },
+        "decode_context_parallel_size": 2,
+        "load_format": "dummy",
+        "model": "/evidence/models/mla-tiny4",
+        "tensor_parallel_size": 2
+      },
+      "engine_started_marker": false,
+      "expected_message": "KVPP and DCP cannot be enabled at the same time.",
+      "expected_message_present": true,
+      "extra": {
+        "backend": "mooncake",
+        "lookup_rpc_port": "0",
+        "use_layerwise": true
+      },
+      "kv_role": "kv_both",
+      "name": "R10-kvpp-mooncake-dcp",
+      "output_tail": "LM\n(MainProcess pid=145893) INFO 12-23 13:32:23 [model.py:2434] Using max model len 512\n(MainProcess pid=145893) INFO 12-23 13:32:24 [scheduler.py:394] Chunked prefill is enabled with max_num_batched_tokens=512.\n(MainProcess pid=145893) WARNING 12-23 13:32:24 [vllm.py:1912] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False\n(MainProcess pid=145893) WARNING 12-23 13:32:24 [vllm.py:1936] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.\n(MainProcess pid=145893) INFO 12-23 13:32:24 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])\n(MainProcess pid=145893) INFO 12-23 13:32:24 [vllm.py:2125] Cudagraph is disabled under eager mode\n[ERROR] 2026-12-23-13:32:24 (PID:145893, Device:-1, RankID:-1) ERR99999 UNKNOWN application exception\n/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.\n  @_deprecated(replacement=\"triton.language.extra.cann.libdevice.atan2\")\n/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.\n  @_deprecated(replacement=\"triton.language.extra.cann.libdevice.isfinited\")\n/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.\n  @_deprecated(replacement=\"triton.language.extra.cann.libdevice.finitef\")\nModule torchcodec.decoders was found but failed to import\nTraceback (most recent call last):\n  File \"/vllm-workspace/vllm/vllm/utils/import_utils.py\", line 413, in _has_module\n    if importlib.util.find_spec(module_name) is None:\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib.util>\", line 91, in find_spec\nModuleNotFoundError: No module named 'torchcodec'\nFlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.\nTraceback (most recent call last):\n  File \"<string>\", line 13, in <module>\n  File \"/vllm-workspace/vllm/vllm/entrypoints/llm.py\", line 362, in __init__\n    self.llm_engine = LLMEngine.from_engine_args(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/llm_engine.py\", line 187, in from_engine_args\n    vllm_config = engine_args.create_engine_config(usage_context)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/engine/arg_utils.py\", line 2948, in create_engine_config\n    config = VllmConfig(\n             ^^^^^^^^^^^\n  File \"/usr/local/python3.12.13/lib/python3.12/site-packages/pydantic/_internal/_dataclasses.py\", line 121, in __init__\n    s.__pydantic_validator__.validate_python(ArgsKwargs(args, kwargs), self_instance=s)\npydantic_core._pydantic_core.ValidationError: 1 validation error for VllmConfig\n  Value error, KVPP and DCP cannot be enabled at the same time. [type=value_error, input_value=ArgsKwargs((), {'model_co... 'shutdown_timeout': 0}), input_type=ArgsKwargs]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error\n",
+      "probes": [
+        {
+          "argv": [
+            "-c",
+            "{\"engine\": {\"model\": \"/evidence/models/mla-tiny4\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false, \"load_format\": \"dummy\", \"tensor_parallel_size\": 2, \"decode_context_parallel_size\": 2, \"additional_config\": {\"enable_kvpp\": true}}, \"kv_role\": \"kv_both\", \"extra\": {\"backend\": \"mooncake\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\"}}"
+          ],
+          "counts": {},
+          "patched_modules": [],
+          "pid": 145893,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        }
+      ],
+      "returncode": 1,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 25.5,
+      "engine_overrides": {
+        "attention_config": {
+          "hisparse_config": {
+            "eager_host_mirror": true
+          }
+        },
+        "load_format": "dummy",
+        "model": "/evidence/models/dsv41-tiny"
+      },
+      "engine_started_marker": false,
+      "expected_message": "HiSparse with AscendStore has incompatible configuration",
+      "expected_message_present": false,
+      "extra": {
+        "backend": "mooncake",
+        "load_async": true,
+        "lookup_rpc_port": "0",
+        "use_layerwise": true
+      },
+      "kv_role": "kv_both",
+      "name": "R11-hisparse-layerwise",
+      "output_tail": " last):\n  File \"<string>\", line 13, in <module>\n  File \"/vllm-workspace/vllm/vllm/entrypoints/llm.py\", line 362, in __init__\n    self.llm_engine = LLMEngine.from_engine_args(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/llm_engine.py\", line 187, in from_engine_args\n    vllm_config = engine_args.create_engine_config(usage_context)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/engine/arg_utils.py\", line 2318, in create_engine_config\n    model_config = self.create_model_config()\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/engine/arg_utils.py\", line 2032, in create_model_config\n    return ModelConfig(\n           ^^^^^^^^^^^^\n  File \"/usr/local/python3.12.13/lib/python3.12/site-packages/pydantic/_internal/_dataclasses.py\", line 121, in __init__\n    s.__pydantic_validator__.validate_python(ArgsKwargs(args, kwargs), self_instance=s)\n  File \"/vllm-workspace/vllm/vllm/config/model.py\", line 720, in __post_init__\n    hf_config = get_config(\n                ^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/transformers_utils/config.py\", line 1020, in get_config\n    config_dict, config = with_retry(\n                          ^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/transformers_utils/repo_utils.py\", line 119, in with_retry\n    return func()\n           ^^^^^^\n  File \"/vllm-workspace/vllm/vllm/transformers_utils/config.py\", line 1021, in <lambda>\n    lambda: config_parser.parse(\n            ^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/transformers_utils/config.py\", line 534, in parse\n    config = AutoConfig.from_pretrained(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/python3.12.13/lib/python3.12/site-packages/transformers/models/auto/configuration_auto.py\", line 440, in from_pretrained\n    return config_class.from_dict(config_dict, **unused_kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/python3.12.13/lib/python3.12/site-packages/transformers/configuration_utils.py\", line 946, in from_dict\n    config = cls(**config_dict)\n             ^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/transformers_utils/configs/deepseek_v41.py\", line 38, in __init__\n    super().__init__(**kwargs)\n  File \"/usr/local/python3.12.13/lib/python3.12/site-packages/huggingface_hub/dataclasses.py\", line 275, in init_with_validate\n    initial_init(self, *args, **kwargs)  # type: ignore [call-arg]\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/python3.12.13/lib/python3.12/site-packages/huggingface_hub/dataclasses.py\", line 190, in __init__\n    self.__post_init__(**additional_kwargs)\n  File \"/usr/local/python3.12.13/lib/python3.12/site-packages/transformers/configuration_utils.py\", line 356, in __post_init__\n    kwargs = self.convert_rope_params_to_dict(**kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/python3.12.13/lib/python3.12/site-packages/transformers/modeling_rope_utils.py\", line 780, in convert_rope_params_to_dict\n    self.standardize_rope_params()\n  File \"/usr/local/python3.12.13/lib/python3.12/site-packages/transformers/modeling_rope_utils.py\", line 820, in standardize_rope_params\n    self.rope_parameters.setdefault(\"original_max_position_embeddings\", self.max_position_embeddings)\n                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/python3.12.13/lib/python3.12/site-packages/transformers/configuration_utils.py\", line 525, in __getattribute__\n    return super().__getattribute__(key)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/python3.12.13/lib/python3.12/site-packages/transformers/integrations/heterogeneity/configuration_utils.py\", line 312, in __getattribute__\n    return super().__getattribute__(key)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'DeepseekV41Config' object has no attribute 'max_position_embeddings'\n",
+      "probes": [
+        {
+          "argv": [
+            "-c",
+            "{\"engine\": {\"model\": \"/evidence/models/dsv41-tiny\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false, \"load_format\": \"dummy\", \"attention_config\": {\"hisparse_config\": {\"eager_host_mirror\": true}}}, \"kv_role\": \"kv_both\", \"extra\": {\"backend\": \"mooncake\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\", \"load_async\": true}}"
+          ],
+          "counts": {},
+          "patched_modules": [],
+          "pid": 145989,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        }
+      ],
+      "returncode": 1,
+      "timed_out": false
+    }
+  ],
+  "finished_utc": "2026-12-23T13:32:53Z",
+  "model": "Qwen/Qwen3-0.6B",
+  "started_utc": "2026-12-23T13:32:02Z"
+}

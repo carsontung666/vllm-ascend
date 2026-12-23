@@ -1,0 +1,8 @@
+case: A-ATTENTION-FAMILY  family: hybrid_multigroup  model: /evidence/models/hyb-tiny  load_format: dummy
+flags: --block-size 256
+run : /evidence/runs/20261223T132234Z-A-HYBRID-BS256
+------------------------------------------------------------------------------------------
+layerwise     BLOCKED       RuntimeError: Server at 0.0.0.0 exited unexpectedly.
+nonlayerwise  CONTROL-FAIL  RuntimeError: Server at 0.0.0.0 exited unexpectedly.
+------------------------------------------------------------------------------------------
+OVERALL: FAIL (nonlayerwise)

@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "-c"
+  ],
+  "ascend_store_modules": [],
+  "calls": {},
+  "first_call_stacks": {},
+  "patched": false,
+  "patched_methods": [],
+  "pid": 24506,
+  "target_module_imported": false
+}

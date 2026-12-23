@@ -1,0 +1,250 @@
+=== captured_utc ===
+2026-12-23T18:36:07Z
+=== host ===
+Linux <host> 5.10.0-136.12.0.86.r1526_92.hce2.aarch64 #1 SMP Tue Mar 26 03:00:47 UTC 2024 aarch64 aarch64 aarch64 GNU/Linux
+=== driver ===
+Version=25.5.1
+ascendhal_version=7.35.23
+aicpu_version=1.0
+tdt_version=1.0
+log_version=1.0
+prof_version=2.0
+dvppkernels_version=1.1
+tsfw_version=1.0
+Innerversion=V100R001C23SPC006B220
+compatible_version=[V100R001C19],[V100R001C20],[V100R001C21],[V100R001C22],[V100R001C23]
+compatible_version_fw=[7.0.0,8.9.9]
+package_version=25.5.1
+=== ascend_install ===
+UserName=HwHiAiUser
+UserGroup=HwHiAiUser
+Firmware_Install_Type=full
+Firmware_Install_Path_Param=/usr/local/Ascend
+Driver_Install_Type=full
+Driver_Install_Path_Param=/usr/local/Ascend
+Driver_Install_For_All=yes
+Driver_Install_Mode=normal
+Driver_Install_Status=complete
+=== npu ===
++------------------------------------------------------------------------------------------------+
+| npu-smi 25.5.1                   Version: 25.5.1                                               |
++---------------------------+---------------+----------------------------------------------------+
+| NPU   Name                | Health        | Power(W)    Temp(C)           Hugepages-Usage(page)|
+| Chip                      | Bus-Id        | AICore(%)   Memory-Usage(MB)  HBM-Usage(MB)        |
++===========================+===============+====================================================+
+| 0     910B3               | OK            | 96.3        38                0    / 0             |
+| 0                         | 0000:C1:00.0  | 0           0    / 0          3458 / 65536         |
++===========================+===============+====================================================+
+| 1     910B3               | OK            | 92.7        37                0    / 0             |
+| 0                         | 0000:C2:00.0  | 0           0    / 0          3456 / 65536         |
++===========================+===============+====================================================+
+| 2     910B3               | OK            | 94.2        36                0    / 0             |
+| 0                         | 0000:81:00.0  | 0           0    / 0          3451 / 65536         |
++===========================+===============+====================================================+
+| 3     910B3               | OK            | 96.0        37                0    / 0             |
+| 0                         | 0000:82:00.0  | 0           0    / 0          3450 / 65536         |
++===========================+===============+====================================================+
+| 4     910B3               | OK            | 96.2        41                0    / 0             |
+| 0                         | 0000:01:00.0  | 0           0    / 0          3425 / 65536         |
++===========================+===============+====================================================+
+| 5     910B3               | OK            | 90.5        41                0    / 0             |
+| 0                         | 0000:02:00.0  | 0           0    / 0          3425 / 65536         |
++===========================+===============+====================================================+
+| 6     910B3               | OK            | 92.0        41                0    / 0             |
+| 0                         | 0000:41:00.0  | 0           0    / 0          3452 / 65536         |
++===========================+===============+====================================================+
+| 7     910B3               | OK            | 93.8        42                0    / 0             |
+| 0                         | 0000:42:00.0  | 0           0    / 0          3453 / 65536         |
++===========================+===============+====================================================+
++---------------------------+---------------+----------------------------------------------------+
+| NPU     Chip              | Process id    | Process name             | Process memory(MB)      |
++===========================+===============+====================================================+
+| No running processes found in NPU 0                                                            |
++===========================+===============+====================================================+
+| No running processes found in NPU 1                                                            |
++===========================+===============+====================================================+
+| No running processes found in NPU 2                                                            |
++===========================+===============+====================================================+
+| No running processes found in NPU 3                                                            |
+=== npu count (torch) ===
+8
+=== pip (vllm / torch / mooncake) ===
+mooncake-transfer-engine-npu             0.3.14.post1
+torch                                    2.13.0+cpu
+torch_npu                                2.13.0.post1
+torchaudio                               2.11.0+cpu
+torchvision                              0.28.0+cpu
+vllm                                     0.35.0+empty                   /vllm-workspace/vllm
+vllm_ascend                              0.30.0.post2.dev163+g5cb3ae89a
+=== vllm commit ===
+4cc0dd4c [CI] Fix DeepSeek-V2-Lite EPLB and >50GB DeepSeek-V4.1 Xet downloads under pod isolation (#72261)
+=== vllm-ascend base commit ===
+bb0a34b9b [BugFix][EPLB] Match flattened DeepGEMM expert weights with ND receive buffers (#26300)
+=== vllm-ascend working tree (patch under test) ===
+ M vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/layerwise_cache_layout.py
+ M vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py
+ M vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/shared_transfer.py
+?? runtime/
+=== applied patch sha256 ===
+15fd6b5ebdc412bc75e13f6d805a3c774febaf2e45c9f4e248847eda9de8e65f  /evidence/scripts/pr26704-source.patch
+=== applied patch diff (live) ===
+diff --git a/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/layerwise_cache_layout.py b/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/layerwise_cache_layout.py
+index a0bd7cee8..5b810bab0 100644
+--- a/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/layerwise_cache_layout.py
++++ b/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/layerwise_cache_layout.py
+@@ -238,12 +238,10 @@ class LayerwiseCacheConfig:
+                 raise ValueError(f"{_NUM_SHARED_BUFFERS} must be at least 1")
+ 
+         prefetch_value = extra_config.get(_PREFETCH_LAYERS) if extra_config else None
+-        if prefetch_value is None:
+-            num_prefetch_layers = min(num_shared_buffers or max(1, stage_num_layers), _DEFAULT_MAX_PREFETCH_LAYERS)
+-        else:
+-            num_prefetch_layers = _parse_int_config(prefetch_value, _PREFETCH_LAYERS)
+-            if num_prefetch_layers < 1:
+-                raise ValueError(f"{_PREFETCH_LAYERS} must be at least 1")
++        num_prefetch_layers = parse_layerwise_prefetch_layers(
++            prefetch_value,
++            default=min(num_shared_buffers or max(1, stage_num_layers), _DEFAULT_MAX_PREFETCH_LAYERS),
++        )
+ 
+         independent_value = extra_config.get(_INDEPENDENT_LAYERS) if extra_config else None
+         if independent_value is None:
+@@ -295,6 +293,30 @@ def _parse_int_config(value: Any, name: str) -> int:
+         raise TypeError(f"{name} must be an integer, got {value!r}") from err
+ 
+ 
++def parse_layerwise_prefetch_layers(value: Any, *, default: int) -> int:
++    """Resolve ``layerwise_prefetch_layers`` for every layerwise path.
++
++    Accepts a positive ``int`` or, for legacy string configs, a decimal
++    string that parses losslessly to a positive integer. Bool, float, empty
++    or non-decimal strings, zero and negatives are rejected here so that an
++    invalid value never reaches a transfer thread; the resolved default is
++    validated the same way.
++    """
++    if value is None:
++        value = default
++    if isinstance(value, bool):
++        raise TypeError(f"{_PREFETCH_LAYERS} must be a positive integer, got bool")
++    if isinstance(value, str):
++        if not re.fullmatch(r"[0-9]+", value.strip()):
++            raise ValueError(f"{_PREFETCH_LAYERS} must be a positive integer, got {value!r}")
++        value = int(value)
++    elif not isinstance(value, int):
++        raise TypeError(f"{_PREFETCH_LAYERS} must be a positive integer, got {value!r}")
++    if value < 1:
++        raise ValueError(f"{_PREFETCH_LAYERS} must be at least 1")
++    return value
++
++
+ def get_layerwise_kv_cache_specs(
+     kv_cache_config: KVCacheConfig,
+ ) -> dict[str, KVCacheSpec]:
+diff --git a/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py b/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py
+index 158d52f90..6e8b64b8d 100644
+--- a/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py
++++ b/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py
+@@ -26,7 +26,7 @@ from vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.attention_fence im
+     reset_attention_load_gate,
+ )
+ from vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.backend import (
+-    get_backend_class,
++    resolve_backend,
+ )
+ from vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.backend.base import (
+     require_aligned_batch_results,
+@@ -57,6 +57,7 @@ from vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.layerwise.layerwis
+     get_layerwise_kv_cache_specs,
+     get_layerwise_reuse_layout,
+     has_shared_kv_sources,
++    parse_layerwise_prefetch_layers,
+ )
+ from vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.layerwise.metadata import (
+     LayerBlockRange,
+@@ -111,11 +112,20 @@ class LayerwiseKVPoolWorker(BaseKVPoolWorker):
+         self._init_layerwise_config()
+ 
+     def _init_kv_transfer_config(self, vllm_config, extra_config, use_layerwise, kv_cache_config) -> None:
+-        backend_name = extra_config.get("backend", "mooncake").lower()
+-        self.layerwise_backend = get_backend_class(backend_name)
++        backend_name, self.layerwise_backend = resolve_backend(extra_config)
+         self.layerwise_data_plane = (
+             self.layerwise_backend.layerwise_data_plane if self.layerwise_backend is not None else None
+         )
++        if use_layerwise:
++            if self.layerwise_data_plane not in ("block_key", "gva"):
++                raise ValueError(
++                    f"Backend {backend_name!r} does not support layerwise KV pooling: "
++                    f"unsupported layerwise_data_plane={self.layerwise_data_plane!r}"
++                )
++            # Validate the user value before the base init reaches the
++            # backend; each branch of _init_layerwise_config resolves its
++            # own default later.
++            parse_layerwise_prefetch_layers(extra_config.get("layerwise_prefetch_layers"), default=1)
+         self.use_block_key_layerwise = self.layerwise_data_plane == "block_key"
+         self.use_layerwise_transfer = self.layerwise_data_plane == "gva"
+         self.has_shared_kv = has_shared_kv_sources(vllm_config)
+@@ -361,17 +371,17 @@ class LayerwiseKVPoolWorker(BaseKVPoolWorker):
+             )
+             self.num_prefetch_layers = layerwise_settings.num_prefetch_layers
+         else:
+-            self.num_prefetch_layers = 2
++            # Supported non-GVA key-based layerwise without buffer reuse
++            # submits one layer ahead by default. With a reuse layout the
++            # first branch applies min(layerwise_num_shared_buffers, 8) on
++            # either data plane, and the GVA branch derives its default from
++            # the stage layer count.
++            self.num_prefetch_layers = 1
+             if self.use_layerwise:
+-                prefetch_layers = self._extra_config.get("layerwise_prefetch_layers", 2)
+-                if isinstance(prefetch_layers, bool):
+-                    raise ValueError("layerwise_prefetch_layers must be a positive integer")
+-                try:
+-                    self.num_prefetch_layers = int(prefetch_layers)
+-                except (TypeError, ValueError) as exc:
+-                    raise ValueError("layerwise_prefetch_layers must be a positive integer") from exc
+-                if self.num_prefetch_layers <= 0:
+-                    raise ValueError("layerwise_prefetch_layers must be a positive integer")
++                self.num_prefetch_layers = parse_layerwise_prefetch_layers(
++                    self._extra_config.get("layerwise_prefetch_layers"),
++                    default=1,
++                )
+         self._stagger_gva_reads = (
+             self.pcp_size > 1
+             and self.pcp_rank > 0
+diff --git a/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/shared_transfer.py b/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/shared_transfer.py
+index decce6970..2a3fdd475 100644
+--- a/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/shared_transfer.py
++++ b/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/shared_transfer.py
+@@ -148,7 +148,7 @@ def validate_shared_pool(config, cache_config, *, worker=True):
+         raise ValueError("Shared pool currently publishes complete cache blocks only")
+     if config.kv_events_config and config.kv_events_config.enable_kv_cache_events:
+         raise ValueError("Shared pool KV events are not implemented")
+-    if extra.get("layerwise_num_shared_buffers", 0) or extra.get("layerwise_prefetch_layers", 0):
++    if "layerwise_num_shared_buffers" in extra or "layerwise_prefetch_layers" in extra:
+         raise ValueError("Shared pool buffer reuse requires separate lifetime validation")
+     if not worker:
+         # Per-owner validation belongs to the worker, before registration.
+=== verification scripts sha256 ===
+c1e34c43aa9b3c6414d3513ed2f61bf5a15cecb3d92a120bdd45a5ee2c0aef61  /evidence/scripts/build_report.py
+8046b0c08c47437d9dc67002e5086b5610543b58c1df7ff2d61563471095d5ce  /evidence/scripts/case_attention_family.py
+247ed74765f044164c2a82cd7b57471301fc8eed55c1f61a285d8d2566c71fa5  /evidence/scripts/case_gqa_layerwise.py
+07118f5943b501652a81ecdb9ef83f8423a761796ce233d4416f36887a3ec52e  /evidence/scripts/case_hybrid_xinstance.py
+6d406ae0406ac78c98ffba2fb1b86e1be0d41b43997a35d8abba5aedaa5595e7  /evidence/scripts/case_memcache.py
+a690cc478f2cfbac3edd8f37b6613a6a61efde7f2aff4189ff92f2b839111c09  /evidence/scripts/case_parallel.py
+1d13fa3a3920dd4e93b562ec536cd96d2cd2f53c76f107e82cf6c13bca328fe9  /evidence/scripts/case_prefetch_ab.py
+7da013ecd05f83c53d42f5409ec38f1287e94c294e028a9cd9c77011088b54cb  /evidence/scripts/case_rejections.py
+304335a79568272d3e9d8473b8cd02907a1583433984da2be39d450ec26335a0  /evidence/scripts/case_roles.py
+eb11287adadd828bc40d3c43c5f551d15b66cf046eca4322df8a54cd8355c392  /evidence/scripts/judge_attention_family.py
+5bba9a61737af1b67930296d9c435583a1b5ae7696c0108675810950d60b56f3  /evidence/scripts/judge_gqa.py
+38df09a77af87a1ac5e221f0c9f6afacd3f64a0c17f9e4c4f3d551546522b78f  /evidence/scripts/judge_hybrid_xinstance.py
+d05c4325141d0384ad95bad19e2e2de7251998182ef163cf2ce79d9fa6673125  /evidence/scripts/judge_memcache.py
+aaea9fe736bcaf3e953fea80f58b8eaf683510bdb402eba6982ce602cce57de2  /evidence/scripts/judge_parallel.py
+6dcf6c300c7d2858dcf1bdb0bf9d0d4866e9a86c684cadaa7e7b3dcc9ee53576  /evidence/scripts/judge_prefetch_ab.py
+5a373c856b91a0373c8aa2b2523fffe5818253e813e15b9e5ae735b1c970890b  /evidence/scripts/judge_rejections.py
+fd8da49d4cf6fc3741df4e6c74e84fb6f7730d0a3047dc1efc33a12d8b15a509  /evidence/scripts/judge_roles.py
+1fd883b045f3cbe211c59e7bd1c5c2868693c708301f632b2bbbe953f9763390  /evidence/scripts/lw_hook_trace.py
+08be21573e7f3658fd2e8d215cafe8085ed076e5a0be5507a4323a55d825619e  /evidence/scripts/lw_reject_probe.py
+f46266860bc5fa9bce594d5328d5a3bf94d97e4b0a88be5d7caec1d4fe2a30b6  /evidence/scripts/make_model_config.py
+bf511fcb9ebc7df72605e4a739e0fc36456c27ee0ff163566c406782a53cebf9  /evidence/scripts/sanitize_artifacts.py
+4119245904600972f88fe5f8e4e399cb79d9747b6778432bb23de0895c9935ed  /evidence/scripts/sitecustomize.py

@@ -1,0 +1,8 @@
+case: A-ATTENTION-FAMILY  family: mtp_draft_cache  model: /evidence/models/mtp-tiny  load_format: dummy
+flags: (none)
+run : /evidence/runs/20261223T132753Z-A-MTP
+------------------------------------------------------------------------------------------
+layerwise     PASS          load=370 save=370 keys=0.0->3.0 bytes_per_key=589824 external=+384.0 local=0.0 output_checked=False
+nonlayerwise  CONTROL-OK    use_layerwise=false; keys=3.0 bytes_per_key=589824 warm external hits=+384.0 local=0.0
+------------------------------------------------------------------------------------------
+OVERALL: PASS

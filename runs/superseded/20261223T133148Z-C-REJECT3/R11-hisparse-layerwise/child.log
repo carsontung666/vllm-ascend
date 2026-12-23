@@ -1,0 +1,80 @@
+(MainProcess pid=145989) INFO 12-23 13:32:45 [startup.py:96] non-default args: {'trust_remote_code': True, 'load_format': 'dummy', 'max_model_len': 512, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.4, 'max_num_batched_tokens': 512, 'disable_log_stats': True, 'enforce_eager': True, 'renderer_num_workers': 1, 'attention_config': AttentionConfig(backend=None, minimax_m3_msa_decode_backend='cutlass', backend_per_kind={}, flash_attn_version=None, flash_attn_max_num_splits_for_cuda_graph=32, tokenspeed_mla_min_split_kv=1, tq_max_kv_splits_for_cuda_graph=32, use_trtllm_attention=None, disable_flashinfer_q_quantization=False, mla_prefill_backend=None, use_prefill_query_quantization=False, trtllm_ragged_backend='trtllm-gen', indexer_kv_dtype='auto', indexer_decode_cp=False, indexer_sparse_logits=None, indexer_logits_dtype='auto', sparse_mla_shard_q=True, sparse_mla_shard_q_mode='default', sparse_mla_shard_q_min_tokens=1024, minimax_m3_indexer_cp=False, hisparse_config=HiSparseConfig(device_buffer_size=None, eager_host_mirror=True), use_non_causal=False, sparse_mla_force_mqa=False, sparse_mla_prefill_workspace_factor=None, flex_attn_block_m=None, flex_attn_block_n=None, flex_attn_q_block_size=None, flex_attn_kv_block_size=None), 'kv_transfer_config': KVTransferConfig(kv_connector='AscendStoreConnector', engine_id='f6b45098-a62e-466f-ae8c-b7eba4e97ec4', kv_buffer_device='npu', kv_role='kv_both', kv_port=14579, kv_connector_extra_config={'backend': 'mooncake', 'use_layerwise': True, 'lookup_rpc_port': '0', 'load_async': True}, kv_connector_module_path=None, enable_permute_local_kv=False, kv_load_failure_policy='fail'), 'model': '/evidence/models/dsv41-tiny'}
+(MainProcess pid=145989) WARNING 12-23 13:32:45 [cache.py:144] The kv-cache-dtype 'fp8' already exists and will be overwritten by handler <class 'vllm_ascend.core.kv_cache_dtype_handlers.Fp8AscendHandler'>.
+(MainProcess pid=145989) ERROR 12-23 13:32:47 [repo_utils.py:126] Error parsing config for /evidence/models/dsv41-tiny: 'DeepseekV41Config' object has no attribute 'max_position_embeddings', retrying 1 of 2
+(MainProcess pid=145989) ERROR 12-23 13:32:49 [repo_utils.py:124] Error parsing config for /evidence/models/dsv41-tiny: 'DeepseekV41Config' object has no attribute 'max_position_embeddings'
+[ERROR] 2026-12-23-13:32:50 (PID:145989, Device:-1, RankID:-1) ERR99999 UNKNOWN application exception
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+Module torchcodec.decoders was found but failed to import
+Traceback (most recent call last):
+  File "/vllm-workspace/vllm/vllm/utils/import_utils.py", line 413, in _has_module
+    if importlib.util.find_spec(module_name) is None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib.util>", line 91, in find_spec
+ModuleNotFoundError: No module named 'torchcodec'
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+[transformers] DeepseekV41Config got `key=rope_scaling` in kwargs but hasn't set it as attribute. For RoPE standardization you need to set `self.rope_parameters` in model's config. 
+[transformers] DeepseekV41Config got `key=rope_scaling` in kwargs but hasn't set it as attribute. For RoPE standardization you need to set `self.rope_parameters` in model's config. 
+Traceback (most recent call last):
+  File "<string>", line 13, in <module>
+  File "/vllm-workspace/vllm/vllm/entrypoints/llm.py", line 362, in __init__
+    self.llm_engine = LLMEngine.from_engine_args(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/v1/engine/llm_engine.py", line 187, in from_engine_args
+    vllm_config = engine_args.create_engine_config(usage_context)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/engine/arg_utils.py", line 2318, in create_engine_config
+    model_config = self.create_model_config()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/engine/arg_utils.py", line 2032, in create_model_config
+    return ModelConfig(
+           ^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/pydantic/_internal/_dataclasses.py", line 121, in __init__
+    s.__pydantic_validator__.validate_python(ArgsKwargs(args, kwargs), self_instance=s)
+  File "/vllm-workspace/vllm/vllm/config/model.py", line 720, in __post_init__
+    hf_config = get_config(
+                ^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/transformers_utils/config.py", line 1020, in get_config
+    config_dict, config = with_retry(
+                          ^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/transformers_utils/repo_utils.py", line 119, in with_retry
+    return func()
+           ^^^^^^
+  File "/vllm-workspace/vllm/vllm/transformers_utils/config.py", line 1021, in <lambda>
+    lambda: config_parser.parse(
+            ^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/transformers_utils/config.py", line 534, in parse
+    config = AutoConfig.from_pretrained(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/transformers/models/auto/configuration_auto.py", line 440, in from_pretrained
+    return config_class.from_dict(config_dict, **unused_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/transformers/configuration_utils.py", line 946, in from_dict
+    config = cls(**config_dict)
+             ^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/transformers_utils/configs/deepseek_v41.py", line 38, in __init__
+    super().__init__(**kwargs)
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/huggingface_hub/dataclasses.py", line 275, in init_with_validate
+    initial_init(self, *args, **kwargs)  # type: ignore [call-arg]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/huggingface_hub/dataclasses.py", line 190, in __init__
+    self.__post_init__(**additional_kwargs)
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/transformers/configuration_utils.py", line 356, in __post_init__
+    kwargs = self.convert_rope_params_to_dict(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/transformers/modeling_rope_utils.py", line 780, in convert_rope_params_to_dict
+    self.standardize_rope_params()
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/transformers/modeling_rope_utils.py", line 820, in standardize_rope_params
+    self.rope_parameters.setdefault("original_max_position_embeddings", self.max_position_embeddings)
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/transformers/configuration_utils.py", line 525, in __getattribute__
+    return super().__getattribute__(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/transformers/integrations/heterogeneity/configuration_utils.py", line 312, in __getattribute__
+    return super().__getattribute__(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'DeepseekV41Config' object has no attribute 'max_position_embeddings'

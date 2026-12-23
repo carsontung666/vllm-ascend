@@ -1,0 +1,6 @@
+case_name=B5-ROLES
+case_script=case_roles.py
+case_exit=1
+judge_script=judge_roles.py
+judge_exit=1
+finished_utc=2026-12-22T12:09:07Z

@@ -1,0 +1,11 @@
+case: A-HYBRID-XINSTANCE  model: /evidence/models/mla-tiny4  block_size: 128
+run : /evidence/runs/20261223T191519Z-X-XINST-MLA
+control: fresh reader process on a shared pool, not a warm round
+cache groups seen in run.log: [1]  multi-group: False
+------------------------------------------------------------------------------------------------
+writer_layerwise     FAIL         keys 0.0->20.0 external +0.0 local +0.0 load=199 save=199
+reader_layerwise     FAIL         keys 20.0->20.0 external +0.0 local +0.0 load=80 save=79
+writer_nonlayerwise  CONTROL-OK   keys 0.0->20.0 external +0.0 local +0.0 load=0 save=0
+reader_nonlayerwise  CONTROL-WEAK keys 20.0->20.0 external +0.0 local +0.0 load=0 save=0
+------------------------------------------------------------------------------------------------
+OVERALL: FAIL (no multi-group cache was built, so this does not back the hybrid row)

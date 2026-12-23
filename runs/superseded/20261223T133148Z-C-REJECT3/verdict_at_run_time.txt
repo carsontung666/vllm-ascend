@@ -1,0 +1,7 @@
+case: C-REJECT  model: Qwen/Qwen3-0.6B
+run : /evidence/runs/20261223T133148Z-C-REJECT3
+----------------------------------------------------------------------------------
+R10-kvpp-mooncake-dcp   FAIL   rc=1 matched=True threads=0 hooks=0 init_backend=0 probes=1  | no process reported instrumentation
+R11-hisparse-layerwise  FAIL   rc=1 matched=False threads=0 hooks=0 init_backend=0 probes=1  | error text missing 'HiSparse with AscendStore has incompatible configuration'; no process reported instrumentation
+----------------------------------------------------------------------------------
+OVERALL: FAIL (R10-kvpp-mooncake-dcp, R11-hisparse-layerwise)

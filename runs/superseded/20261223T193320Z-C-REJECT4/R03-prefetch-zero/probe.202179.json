@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "-c",
+    "{\"engine\": {\"model\": \"Qwen/Qwen3-0.6B\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false}, \"kv_role\": \"kv_both\", \"extra\": {\"backend\": \"mooncake\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\", \"layerwise_prefetch_layers\": 0}}"
+  ],
+  "counts": {},
+  "patched_modules": [
+    "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector",
+    "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.kv_transfer",
+    "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.pool_worker"
+  ],
+  "pid": 202179,
+  "threads_at_exit": [
+    "MainThread",
+    "lw-probe-flusher"
+  ]
+}

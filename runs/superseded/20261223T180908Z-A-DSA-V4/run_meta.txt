@@ -1,0 +1,6 @@
+case_name=A-DSA-V4
+case_script=case_attention_family.py
+case_exit=0
+judge_script=judge_attention_family.py
+judge_exit=1
+finished_utc=2026-12-23T18:13:00Z

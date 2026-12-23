@@ -1,0 +1,14 @@
+case: A-GQA-01  model: Qwen/Qwen3-0.6B
+run : /evidence/runs/20261222T111516Z-A-GQA-01
+-------------------------------------------------------------------
+J-wait_for_layer_load-fired  NO_DATA  method absent from every trace file
+J-save_kv_layer-fired        NO_DATA  method absent from every trace file
+J-layer-coverage             NO_DATA  no save_kv_layer trace
+J-wait_for_layer_load-stack  NO_DATA  no recorded stack
+J-save_kv_layer-stack        NO_DATA  no recorded stack
+J-external-hit               PASS     delta_external_hits=384.0 local_prefix_hits_total=0.0
+J-dedup                      REVIEW   master body identical across r1/r2: False
+J-control                    PASS     per-layer hook calls=0 tracer_installed=True
+J-output-equality            PASS     r1==baseline:True r2==baseline:True
+-------------------------------------------------------------------
+OVERALL: FAIL (J-wait_for_layer_load-fired, J-save_kv_layer-fired, J-layer-coverage, J-wait_for_layer_load-stack, J-save_kv_layer-stack)

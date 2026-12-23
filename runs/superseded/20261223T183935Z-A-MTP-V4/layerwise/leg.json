@@ -1,0 +1,139 @@
+{
+  "connector_extra": {},
+  "error": "HTTPError: 500 Server Error: Internal Server Error for url: http://0.0.0.0:36471/v1/completions",
+  "flags": [
+    "--speculative-config",
+    "{\"method\":\"mtp\",\"num_speculative_tokens\":1}"
+  ],
+  "kv_role": "kv_both",
+  "leg": "layerwise",
+  "load_format": "dummy",
+  "master_before": {
+    "master_allocated_bytes": 0.0,
+    "master_batch_put_end_items_total": 0.0,
+    "master_key_count": 0.0
+  },
+  "model": "/evidence/models/dsa4-tiny4",
+  "traces": [
+    {
+      "argv": [
+        "/usr/local/python3.12.13/bin/vllm",
+        "serve",
+        "/evidence/models/dsa4-tiny4",
+        "--trust-remote-code",
+        "--load-format",
+        "dummy",
+        "--served-model-name",
+        "attention-family-probe",
+        "--max-model-len",
+        "2048",
+        "--max-num-batched-tokens",
+        "2048",
+        "--max-num-seqs",
+        "2",
+        "--gpu-memory-utilization",
+        "0.4",
+        "--seed",
+        "42",
+        "--enforce-eager",
+        "--no-enable-prefix-caching",
+        "--port",
+        "36471",
+        "--speculative-config",
+        "{\"method\":\"mtp\",\"num_speculative_tokens\":1}",
+        "--kv-transfer-config",
+        "{\"kv_connector\": \"AscendStoreConnector\", \"kv_role\": \"kv_both\", \"kv_connector_extra_config\": {\"lookup_rpc_port\": \"0\", \"backend\": \"mooncake\", \"use_layerwise\": true}}"
+      ],
+      "calls": {},
+      "first_call_stacks": {},
+      "modules_imported": {
+        "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector": true,
+        "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.layerwise.pool_worker": true
+      },
+      "patched_modules": [
+        "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector",
+        "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.layerwise.pool_worker"
+      ],
+      "pid": 173907,
+      "wrapper_evidence": {}
+    },
+    {
+      "argv": [
+        "-c"
+      ],
+      "calls": {},
+      "first_call_stacks": {},
+      "modules_imported": {
+        "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector": false,
+        "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.layerwise.pool_worker": false
+      },
+      "patched_modules": [],
+      "pid": 173929,
+      "wrapper_evidence": {}
+    },
+    {
+      "argv": [
+        "/usr/local/python3.12.13/bin/vllm",
+        "serve",
+        "/evidence/models/dsa4-tiny4",
+        "--trust-remote-code",
+        "--load-format",
+        "dummy",
+        "--served-model-name",
+        "attention-family-probe",
+        "--max-model-len",
+        "2048",
+        "--max-num-batched-tokens",
+        "2048",
+        "--max-num-seqs",
+        "2",
+        "--gpu-memory-utilization",
+        "0.4",
+        "--seed",
+        "42",
+        "--enforce-eager",
+        "--no-enable-prefix-caching",
+        "--port",
+        "36471",
+        "--speculative-config",
+        "{\"method\":\"mtp\",\"num_speculative_tokens\":1}",
+        "--kv-transfer-config",
+        "{\"kv_connector\": \"AscendStoreConnector\", \"kv_role\": \"kv_both\", \"kv_connector_extra_config\": {\"lookup_rpc_port\": \"0\", \"backend\": \"mooncake\", \"use_layerwise\": true}}"
+      ],
+      "calls": {},
+      "first_call_stacks": {},
+      "modules_imported": {
+        "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector": true,
+        "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.layerwise.pool_worker": true
+      },
+      "patched_modules": [
+        "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector",
+        "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.layerwise.pool_worker"
+      ],
+      "pid": 173930,
+      "wrapper_evidence": {}
+    },
+    {
+      "argv": [
+        "/usr/local/python3.12.13/lib/python3.12/site-packages/cpuinfo/cpuinfo.py",
+        "--json"
+      ],
+      "calls": {},
+      "first_call_stacks": {},
+      "modules_imported": {
+        "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector": false,
+        "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.layerwise.pool_worker": false
+      },
+      "patched_modules": [],
+      "pid": 174094,
+      "wrapper_evidence": {}
+    }
+  ],
+  "use_layerwise": true,
+  "vllm_start": {
+    "vllm:external_prefix_cache_hits_total": 0.0,
+    "vllm:external_prefix_cache_queries_total": 0.0,
+    "vllm:prefix_cache_hits_total": 0.0,
+    "vllm:prefix_cache_queries_total": 0.0
+  }
+}

@@ -1,0 +1,16 @@
+case: C-REJECT  model: Qwen/Qwen3-0.6B
+run : /evidence/runs/20261223T193320Z-C-REJECT4
+----------------------------------------------------------------------------------------------------
+R01-yuanrong-layerwise                    PASS   rc=1 matched=True threads=0 hooks=0 init_backend=0 probes=4
+R02-memfabric-layerwise                   PASS   rc=1 matched=True threads=0 hooks=0 init_backend=0 probes=4
+R03-prefetch-zero                         PASS   rc=1 matched=True threads=0 hooks=0 init_backend=0 probes=4
+R04-prefetch-float-string                 PASS   rc=1 matched=True threads=0 hooks=0 init_backend=0 probes=4
+R05-prefetch-bool                         PASS   rc=1 matched=True threads=0 hooks=0 init_backend=0 probes=4
+R06-tp-mismatch-layerwise                 PASS   rc=1 matched=True threads=0 hooks=0 init_backend=0 probes=4
+R07-dcp-mismatch-layerwise                PASS   rc=1 matched=True threads=0 hooks=0 init_backend=0 probes=4
+R08-reuse-on-non-producer                 PASS   rc=1 matched=True threads=0 hooks=0 init_backend=0 probes=4
+R09-shared-pool-carries-layerwise-config  PASS   rc=1 matched=True threads=0 hooks=0 init_backend=0 probes=4
+R10-kvpp-mooncake-dcp                     PASS   rc=1 matched=True threads=0 hooks=0 init_backend=0 probes=1 refused-before-pool-import
+R11-hisparse-layerwise                    FAIL   rc=1 matched=False threads=0 hooks=0 init_backend=0 probes=1  | error text missing 'HiSparse with AscendStore has incompatible configuration'
+----------------------------------------------------------------------------------------------------
+OVERALL: FAIL (R11-hisparse-layerwise)

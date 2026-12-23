@@ -1,0 +1,822 @@
+{
+  "case": "C-REJECT",
+  "cases": [
+    {
+      "elapsed_seconds": 86.3,
+      "engine_overrides": {},
+      "engine_started_marker": false,
+      "expected_message": "does not support layerwise KV pooling",
+      "expected_message_present": true,
+      "extra": {
+        "backend": "yuanrong",
+        "lookup_rpc_port": "0",
+        "use_layerwise": true
+      },
+      "kv_role": "kv_both",
+      "name": "R01-yuanrong-layerwise",
+      "output_tail": "_rpc(\"initialize_from_config\", args=(kv_cache_configs,))\n  File \"/vllm-workspace/vllm/vllm/v1/executor/uniproc_executor.py\", line 103, in collective_rpc\n    result = run_method(self.driver_worker, method, args, kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/serial_utils.py\", line 508, in run_method\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/worker/worker_base.py\", line 410, in initialize_from_config\n    self.worker.initialize_from_config(kv_cache_config)  # type: ignore\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/worker/worker.py\", line 1546, in initialize_from_config\n    ensure_kv_transfer_initialized(self.vllm_config, kv_cache_config)\n  File \"/vllm-workspace/vllm/vllm/distributed/kv_transfer/kv_transfer_state.py\", line 86, in ensure_kv_transfer_initialized\n    _KV_CONNECTOR_AGENT = KVConnectorFactory.create_connector(\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/distributed/kv_transfer/kv_connector/factory.py\", line 84, in create_connector\n    return connector_cls(config, role, kv_cache_config)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/ascend_store_connector.py\", line 274, in __init__\n    self.connector_worker = create_kv_pool_worker(\n                            ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/ascend_store_connector.py\", line 92, in create_kv_pool_worker\n    return worker_class(\n           ^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py\", line 97, in __init__\n    super().__init__(vllm_config, use_layerwise, kv_cache_config)\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/pool_worker.py\", line 154, in __init__\n    self._init_kv_transfer_config(vllm_config, extra_config, use_layerwise, kv_cache_config)\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py\", line 121, in _init_kv_transfer_config\n    raise ValueError(\nValueError: Backend 'yuanrong' does not support layerwise KV pooling: unsupported layerwise_data_plane=None\nTraceback (most recent call last):\n  File \"<string>\", line 13, in <module>\n  File \"/vllm-workspace/vllm/vllm/entrypoints/llm.py\", line 362, in __init__\n    self.llm_engine = LLMEngine.from_engine_args(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/llm_engine.py\", line 195, in from_engine_args\n    return cls(\n           ^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/llm_engine.py\", line 120, in __init__\n    self.engine_core = EngineCoreClient.make_client(\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 143, in make_client\n    return SyncMPClient(\n           ^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/tracing/otel.py\", line 175, in sync_wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 1006, in __init__\n    super().__init__(\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 738, in __init__\n    with launch_core_engines(\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/python3.12.13/lib/python3.12/contextlib.py\", line 144, in __exit__\n    next(self.gen)\n  File \"/vllm-workspace/vllm/vllm/v1/engine/utils.py\", line 1410, in launch_core_engines\n    wait_for_engine_startup(\n  File \"/vllm-workspace/vllm/vllm/v1/engine/utils.py\", line 1494, in wait_for_engine_startup\n    raise RuntimeError(\nRuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}\n",
+      "probes": [
+        {
+          "argv": [
+            "-c",
+            "{\"engine\": {\"model\": \"Qwen/Qwen3-0.6B\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false}, \"kv_role\": \"kv_both\", \"extra\": {\"backend\": \"yuanrong\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\"}}"
+          ],
+          "counts": {},
+          "patched_modules": [
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.kv_transfer",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.pool_worker"
+          ],
+          "pid": 28401,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        },
+        {
+          "argv": [
+            "-c"
+          ],
+          "counts": {},
+          "patched_modules": [],
+          "pid": 28430,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        },
+        {
+          "argv": [
+            "-c",
+            "{\"engine\": {\"model\": \"Qwen/Qwen3-0.6B\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false}, \"kv_role\": \"kv_both\", \"extra\": {\"backend\": \"yuanrong\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\"}}"
+          ],
+          "counts": {},
+          "patched_modules": [
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.kv_transfer",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.pool_worker"
+          ],
+          "pid": 28431,
+          "threads_at_exit": [
+            "MainThread",
+            "Thread-1 (_report_usage_worker)",
+            "lw-probe-flusher",
+            "runtime-guard-actions",
+            "runtime-guard-bus"
+          ]
+        },
+        {
+          "argv": [
+            "/usr/local/python3.12.13/lib/python3.12/site-packages/cpuinfo/cpuinfo.py",
+            "--json"
+          ],
+          "counts": {},
+          "patched_modules": [],
+          "pid": 28590,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        }
+      ],
+      "returncode": 1,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 83.6,
+      "engine_overrides": {},
+      "engine_started_marker": false,
+      "expected_message": "does not support layerwise KV pooling",
+      "expected_message_present": true,
+      "extra": {
+        "backend": "mooncake_memfabric",
+        "lookup_rpc_port": "0",
+        "use_layerwise": true
+      },
+      "kv_role": "kv_both",
+      "name": "R02-memfabric-layerwise",
+      "output_tail": "ialize_from_config\", args=(kv_cache_configs,))\n  File \"/vllm-workspace/vllm/vllm/v1/executor/uniproc_executor.py\", line 103, in collective_rpc\n    result = run_method(self.driver_worker, method, args, kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/serial_utils.py\", line 508, in run_method\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/worker/worker_base.py\", line 410, in initialize_from_config\n    self.worker.initialize_from_config(kv_cache_config)  # type: ignore\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/worker/worker.py\", line 1546, in initialize_from_config\n    ensure_kv_transfer_initialized(self.vllm_config, kv_cache_config)\n  File \"/vllm-workspace/vllm/vllm/distributed/kv_transfer/kv_transfer_state.py\", line 86, in ensure_kv_transfer_initialized\n    _KV_CONNECTOR_AGENT = KVConnectorFactory.create_connector(\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/distributed/kv_transfer/kv_connector/factory.py\", line 84, in create_connector\n    return connector_cls(config, role, kv_cache_config)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/ascend_store_connector.py\", line 274, in __init__\n    self.connector_worker = create_kv_pool_worker(\n                            ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/ascend_store_connector.py\", line 92, in create_kv_pool_worker\n    return worker_class(\n           ^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py\", line 97, in __init__\n    super().__init__(vllm_config, use_layerwise, kv_cache_config)\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/pool_worker.py\", line 154, in __init__\n    self._init_kv_transfer_config(vllm_config, extra_config, use_layerwise, kv_cache_config)\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py\", line 121, in _init_kv_transfer_config\n    raise ValueError(\nValueError: Backend 'mooncake_memfabric' does not support layerwise KV pooling: unsupported layerwise_data_plane=None\nTraceback (most recent call last):\n  File \"<string>\", line 13, in <module>\n  File \"/vllm-workspace/vllm/vllm/entrypoints/llm.py\", line 362, in __init__\n    self.llm_engine = LLMEngine.from_engine_args(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/llm_engine.py\", line 195, in from_engine_args\n    return cls(\n           ^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/llm_engine.py\", line 120, in __init__\n    self.engine_core = EngineCoreClient.make_client(\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 143, in make_client\n    return SyncMPClient(\n           ^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/tracing/otel.py\", line 175, in sync_wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 1006, in __init__\n    super().__init__(\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 738, in __init__\n    with launch_core_engines(\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/python3.12.13/lib/python3.12/contextlib.py\", line 144, in __exit__\n    next(self.gen)\n  File \"/vllm-workspace/vllm/vllm/v1/engine/utils.py\", line 1410, in launch_core_engines\n    wait_for_engine_startup(\n  File \"/vllm-workspace/vllm/vllm/v1/engine/utils.py\", line 1494, in wait_for_engine_startup\n    raise RuntimeError(\nRuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}\n",
+      "probes": [
+        {
+          "argv": [
+            "-c",
+            "{\"engine\": {\"model\": \"Qwen/Qwen3-0.6B\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false}, \"kv_role\": \"kv_both\", \"extra\": {\"backend\": \"mooncake_memfabric\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\"}}"
+          ],
+          "counts": {},
+          "patched_modules": [
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.kv_transfer",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.pool_worker"
+          ],
+          "pid": 28615,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        },
+        {
+          "argv": [
+            "-c"
+          ],
+          "counts": {},
+          "patched_modules": [],
+          "pid": 28644,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        },
+        {
+          "argv": [
+            "-c",
+            "{\"engine\": {\"model\": \"Qwen/Qwen3-0.6B\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false}, \"kv_role\": \"kv_both\", \"extra\": {\"backend\": \"mooncake_memfabric\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\"}}"
+          ],
+          "counts": {},
+          "patched_modules": [
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.kv_transfer",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.pool_worker"
+          ],
+          "pid": 28645,
+          "threads_at_exit": [
+            "MainThread",
+            "Thread-1 (_report_usage_worker)",
+            "lw-probe-flusher",
+            "runtime-guard-actions",
+            "runtime-guard-bus"
+          ]
+        },
+        {
+          "argv": [
+            "/usr/local/python3.12.13/lib/python3.12/site-packages/cpuinfo/cpuinfo.py",
+            "--json"
+          ],
+          "counts": {},
+          "patched_modules": [],
+          "pid": 28884,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        }
+      ],
+      "returncode": 1,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 84.8,
+      "engine_overrides": {},
+      "engine_started_marker": false,
+      "expected_message": "layerwise_prefetch_layers must be at least 1",
+      "expected_message_present": true,
+      "extra": {
+        "backend": "mooncake",
+        "layerwise_prefetch_layers": 0,
+        "lookup_rpc_port": "0",
+        "use_layerwise": true
+      },
+      "kv_role": "kv_both",
+      "name": "R03-prefetch-zero",
+      "output_tail": "^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/serial_utils.py\", line 508, in run_method\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/worker/worker_base.py\", line 410, in initialize_from_config\n    self.worker.initialize_from_config(kv_cache_config)  # type: ignore\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/worker/worker.py\", line 1546, in initialize_from_config\n    ensure_kv_transfer_initialized(self.vllm_config, kv_cache_config)\n  File \"/vllm-workspace/vllm/vllm/distributed/kv_transfer/kv_transfer_state.py\", line 86, in ensure_kv_transfer_initialized\n    _KV_CONNECTOR_AGENT = KVConnectorFactory.create_connector(\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/distributed/kv_transfer/kv_connector/factory.py\", line 84, in create_connector\n    return connector_cls(config, role, kv_cache_config)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/ascend_store_connector.py\", line 274, in __init__\n    self.connector_worker = create_kv_pool_worker(\n                            ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/ascend_store_connector.py\", line 92, in create_kv_pool_worker\n    return worker_class(\n           ^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py\", line 97, in __init__\n    super().__init__(vllm_config, use_layerwise, kv_cache_config)\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/pool_worker.py\", line 154, in __init__\n    self._init_kv_transfer_config(vllm_config, extra_config, use_layerwise, kv_cache_config)\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py\", line 128, in _init_kv_transfer_config\n    parse_layerwise_prefetch_layers(extra_config.get(\"layerwise_prefetch_layers\"), default=1)\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/layerwise_cache_layout.py\", line 316, in parse_layerwise_prefetch_layers\n    raise ValueError(f\"{_PREFETCH_LAYERS} must be at least 1\")\nValueError: layerwise_prefetch_layers must be at least 1\nTraceback (most recent call last):\n  File \"<string>\", line 13, in <module>\n  File \"/vllm-workspace/vllm/vllm/entrypoints/llm.py\", line 362, in __init__\n    self.llm_engine = LLMEngine.from_engine_args(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/llm_engine.py\", line 195, in from_engine_args\n    return cls(\n           ^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/llm_engine.py\", line 120, in __init__\n    self.engine_core = EngineCoreClient.make_client(\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 143, in make_client\n    return SyncMPClient(\n           ^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/tracing/otel.py\", line 175, in sync_wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 1006, in __init__\n    super().__init__(\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 738, in __init__\n    with launch_core_engines(\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/python3.12.13/lib/python3.12/contextlib.py\", line 144, in __exit__\n    next(self.gen)\n  File \"/vllm-workspace/vllm/vllm/v1/engine/utils.py\", line 1410, in launch_core_engines\n    wait_for_engine_startup(\n  File \"/vllm-workspace/vllm/vllm/v1/engine/utils.py\", line 1494, in wait_for_engine_startup\n    raise RuntimeError(\nRuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}\n",
+      "probes": [
+        {
+          "argv": [
+            "-c",
+            "{\"engine\": {\"model\": \"Qwen/Qwen3-0.6B\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false}, \"kv_role\": \"kv_both\", \"extra\": {\"backend\": \"mooncake\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\", \"layerwise_prefetch_layers\": 0}}"
+          ],
+          "counts": {},
+          "patched_modules": [
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.kv_transfer",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.pool_worker"
+          ],
+          "pid": 28963,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        },
+        {
+          "argv": [
+            "-c"
+          ],
+          "counts": {},
+          "patched_modules": [],
+          "pid": 28992,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        },
+        {
+          "argv": [
+            "-c",
+            "{\"engine\": {\"model\": \"Qwen/Qwen3-0.6B\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false}, \"kv_role\": \"kv_both\", \"extra\": {\"backend\": \"mooncake\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\", \"layerwise_prefetch_layers\": 0}}"
+          ],
+          "counts": {},
+          "patched_modules": [
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.kv_transfer",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.pool_worker"
+          ],
+          "pid": 28993,
+          "threads_at_exit": [
+            "MainThread",
+            "Thread-1 (_report_usage_worker)",
+            "lw-probe-flusher",
+            "runtime-guard-actions",
+            "runtime-guard-bus"
+          ]
+        },
+        {
+          "argv": [
+            "/usr/local/python3.12.13/lib/python3.12/site-packages/cpuinfo/cpuinfo.py",
+            "--json"
+          ],
+          "counts": {},
+          "patched_modules": [],
+          "pid": 29153,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        }
+      ],
+      "returncode": 1,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 83.6,
+      "engine_overrides": {},
+      "engine_started_marker": false,
+      "expected_message": "layerwise_prefetch_layers must be a positive integer",
+      "expected_message_present": true,
+      "extra": {
+        "backend": "mooncake",
+        "layerwise_prefetch_layers": "1.5",
+        "lookup_rpc_port": "0",
+        "use_layerwise": true
+      },
+      "kv_role": "kv_both",
+      "name": "R04-prefetch-float-string",
+      "output_tail": "kspace/vllm/vllm/v1/serial_utils.py\", line 508, in run_method\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/worker/worker_base.py\", line 410, in initialize_from_config\n    self.worker.initialize_from_config(kv_cache_config)  # type: ignore\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/worker/worker.py\", line 1546, in initialize_from_config\n    ensure_kv_transfer_initialized(self.vllm_config, kv_cache_config)\n  File \"/vllm-workspace/vllm/vllm/distributed/kv_transfer/kv_transfer_state.py\", line 86, in ensure_kv_transfer_initialized\n    _KV_CONNECTOR_AGENT = KVConnectorFactory.create_connector(\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/distributed/kv_transfer/kv_connector/factory.py\", line 84, in create_connector\n    return connector_cls(config, role, kv_cache_config)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/ascend_store_connector.py\", line 274, in __init__\n    self.connector_worker = create_kv_pool_worker(\n                            ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/ascend_store_connector.py\", line 92, in create_kv_pool_worker\n    return worker_class(\n           ^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py\", line 97, in __init__\n    super().__init__(vllm_config, use_layerwise, kv_cache_config)\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/pool_worker.py\", line 154, in __init__\n    self._init_kv_transfer_config(vllm_config, extra_config, use_layerwise, kv_cache_config)\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py\", line 128, in _init_kv_transfer_config\n    parse_layerwise_prefetch_layers(extra_config.get(\"layerwise_prefetch_layers\"), default=1)\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/layerwise_cache_layout.py\", line 311, in parse_layerwise_prefetch_layers\n    raise ValueError(f\"{_PREFETCH_LAYERS} must be a positive integer, got {value!r}\")\nValueError: layerwise_prefetch_layers must be a positive integer, got '1.5'\nTraceback (most recent call last):\n  File \"<string>\", line 13, in <module>\n  File \"/vllm-workspace/vllm/vllm/entrypoints/llm.py\", line 362, in __init__\n    self.llm_engine = LLMEngine.from_engine_args(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/llm_engine.py\", line 195, in from_engine_args\n    return cls(\n           ^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/llm_engine.py\", line 120, in __init__\n    self.engine_core = EngineCoreClient.make_client(\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 143, in make_client\n    return SyncMPClient(\n           ^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/tracing/otel.py\", line 175, in sync_wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 1006, in __init__\n    super().__init__(\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 738, in __init__\n    with launch_core_engines(\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/python3.12.13/lib/python3.12/contextlib.py\", line 144, in __exit__\n    next(self.gen)\n  File \"/vllm-workspace/vllm/vllm/v1/engine/utils.py\", line 1410, in launch_core_engines\n    wait_for_engine_startup(\n  File \"/vllm-workspace/vllm/vllm/v1/engine/utils.py\", line 1494, in wait_for_engine_startup\n    raise RuntimeError(\nRuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}\n",
+      "probes": [
+        {
+          "argv": [
+            "-c",
+            "{\"engine\": {\"model\": \"Qwen/Qwen3-0.6B\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false}, \"kv_role\": \"kv_both\", \"extra\": {\"backend\": \"mooncake\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\", \"layerwise_prefetch_layers\": \"1.5\"}}"
+          ],
+          "counts": {},
+          "patched_modules": [
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.kv_transfer",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.pool_worker"
+          ],
+          "pid": 29232,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        },
+        {
+          "argv": [
+            "-c"
+          ],
+          "counts": {},
+          "patched_modules": [],
+          "pid": 29341,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        },
+        {
+          "argv": [
+            "-c",
+            "{\"engine\": {\"model\": \"Qwen/Qwen3-0.6B\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false}, \"kv_role\": \"kv_both\", \"extra\": {\"backend\": \"mooncake\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\", \"layerwise_prefetch_layers\": \"1.5\"}}"
+          ],
+          "counts": {},
+          "patched_modules": [
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.kv_transfer",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.pool_worker"
+          ],
+          "pid": 29342,
+          "threads_at_exit": [
+            "MainThread",
+            "Thread-1 (_report_usage_worker)",
+            "lw-probe-flusher",
+            "runtime-guard-actions",
+            "runtime-guard-bus"
+          ]
+        },
+        {
+          "argv": [
+            "/usr/local/python3.12.13/lib/python3.12/site-packages/cpuinfo/cpuinfo.py",
+            "--json"
+          ],
+          "counts": {},
+          "patched_modules": [],
+          "pid": 29502,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        }
+      ],
+      "returncode": 1,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 83.2,
+      "engine_overrides": {},
+      "engine_started_marker": false,
+      "expected_message": "layerwise_prefetch_layers must be a positive integer, got bool",
+      "expected_message_present": true,
+      "extra": {
+        "backend": "mooncake",
+        "layerwise_prefetch_layers": true,
+        "lookup_rpc_port": "0",
+        "use_layerwise": true
+      },
+      "kv_role": "kv_both",
+      "name": "R05-prefetch-bool",
+      "output_tail": "vllm-workspace/vllm/vllm/v1/serial_utils.py\", line 508, in run_method\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/worker/worker_base.py\", line 410, in initialize_from_config\n    self.worker.initialize_from_config(kv_cache_config)  # type: ignore\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/worker/worker.py\", line 1546, in initialize_from_config\n    ensure_kv_transfer_initialized(self.vllm_config, kv_cache_config)\n  File \"/vllm-workspace/vllm/vllm/distributed/kv_transfer/kv_transfer_state.py\", line 86, in ensure_kv_transfer_initialized\n    _KV_CONNECTOR_AGENT = KVConnectorFactory.create_connector(\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/distributed/kv_transfer/kv_connector/factory.py\", line 84, in create_connector\n    return connector_cls(config, role, kv_cache_config)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/ascend_store_connector.py\", line 274, in __init__\n    self.connector_worker = create_kv_pool_worker(\n                            ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/ascend_store_connector.py\", line 92, in create_kv_pool_worker\n    return worker_class(\n           ^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py\", line 97, in __init__\n    super().__init__(vllm_config, use_layerwise, kv_cache_config)\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/pool_worker.py\", line 154, in __init__\n    self._init_kv_transfer_config(vllm_config, extra_config, use_layerwise, kv_cache_config)\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py\", line 128, in _init_kv_transfer_config\n    parse_layerwise_prefetch_layers(extra_config.get(\"layerwise_prefetch_layers\"), default=1)\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/layerwise_cache_layout.py\", line 308, in parse_layerwise_prefetch_layers\n    raise TypeError(f\"{_PREFETCH_LAYERS} must be a positive integer, got bool\")\nTypeError: layerwise_prefetch_layers must be a positive integer, got bool\nTraceback (most recent call last):\n  File \"<string>\", line 13, in <module>\n  File \"/vllm-workspace/vllm/vllm/entrypoints/llm.py\", line 362, in __init__\n    self.llm_engine = LLMEngine.from_engine_args(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/llm_engine.py\", line 195, in from_engine_args\n    return cls(\n           ^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/llm_engine.py\", line 120, in __init__\n    self.engine_core = EngineCoreClient.make_client(\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 143, in make_client\n    return SyncMPClient(\n           ^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/tracing/otel.py\", line 175, in sync_wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 1006, in __init__\n    super().__init__(\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 738, in __init__\n    with launch_core_engines(\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/python3.12.13/lib/python3.12/contextlib.py\", line 144, in __exit__\n    next(self.gen)\n  File \"/vllm-workspace/vllm/vllm/v1/engine/utils.py\", line 1410, in launch_core_engines\n    wait_for_engine_startup(\n  File \"/vllm-workspace/vllm/vllm/v1/engine/utils.py\", line 1494, in wait_for_engine_startup\n    raise RuntimeError(\nRuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}\n",
+      "probes": [
+        {
+          "argv": [
+            "-c",
+            "{\"engine\": {\"model\": \"Qwen/Qwen3-0.6B\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false}, \"kv_role\": \"kv_both\", \"extra\": {\"backend\": \"mooncake\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\", \"layerwise_prefetch_layers\": true}}"
+          ],
+          "counts": {},
+          "patched_modules": [
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.kv_transfer",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.pool_worker"
+          ],
+          "pid": 29581,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        },
+        {
+          "argv": [
+            "-c"
+          ],
+          "counts": {},
+          "patched_modules": [],
+          "pid": 29610,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        },
+        {
+          "argv": [
+            "-c",
+            "{\"engine\": {\"model\": \"Qwen/Qwen3-0.6B\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false}, \"kv_role\": \"kv_both\", \"extra\": {\"backend\": \"mooncake\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\", \"layerwise_prefetch_layers\": true}}"
+          ],
+          "counts": {},
+          "patched_modules": [
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.kv_transfer",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.pool_worker"
+          ],
+          "pid": 29611,
+          "threads_at_exit": [
+            "MainThread",
+            "Thread-1 (_report_usage_worker)",
+            "lw-probe-flusher",
+            "runtime-guard-actions",
+            "runtime-guard-bus"
+          ]
+        },
+        {
+          "argv": [
+            "/usr/local/python3.12.13/lib/python3.12/site-packages/cpuinfo/cpuinfo.py",
+            "--json"
+          ],
+          "counts": {},
+          "patched_modules": [],
+          "pid": 29852,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        }
+      ],
+      "returncode": 1,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 83.3,
+      "engine_overrides": {},
+      "engine_started_marker": false,
+      "expected_message": "is not supported with layerwise KV transfer",
+      "expected_message_present": true,
+      "extra": {
+        "backend": "mooncake",
+        "lookup_rpc_port": "0",
+        "prefill_tp_size": 2,
+        "use_layerwise": true
+      },
+      "kv_role": "kv_consumer",
+      "name": "R06-tp-mismatch-layerwise",
+      "output_tail": "_from_config\", args=(kv_cache_configs,))\n  File \"/vllm-workspace/vllm/vllm/v1/executor/uniproc_executor.py\", line 103, in collective_rpc\n    result = run_method(self.driver_worker, method, args, kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/serial_utils.py\", line 508, in run_method\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/worker/worker_base.py\", line 410, in initialize_from_config\n    self.worker.initialize_from_config(kv_cache_config)  # type: ignore\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/worker/worker.py\", line 1546, in initialize_from_config\n    ensure_kv_transfer_initialized(self.vllm_config, kv_cache_config)\n  File \"/vllm-workspace/vllm/vllm/distributed/kv_transfer/kv_transfer_state.py\", line 86, in ensure_kv_transfer_initialized\n    _KV_CONNECTOR_AGENT = KVConnectorFactory.create_connector(\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/distributed/kv_transfer/kv_connector/factory.py\", line 84, in create_connector\n    return connector_cls(config, role, kv_cache_config)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/ascend_store_connector.py\", line 274, in __init__\n    self.connector_worker = create_kv_pool_worker(\n                            ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/ascend_store_connector.py\", line 92, in create_kv_pool_worker\n    return worker_class(\n           ^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py\", line 97, in __init__\n    super().__init__(vllm_config, use_layerwise, kv_cache_config)\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/pool_worker.py\", line 156, in __init__\n    self._init_key_head_config(model_config)\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py\", line 193, in _init_key_head_config\n    raise ValueError(\nValueError: TP mismatch (local_tp=1, peer_tp=2) is not supported with layerwise KV transfer (use_layerwise=True). The layerwise threads do not implement TP-mismatch handling.\nTraceback (most recent call last):\n  File \"<string>\", line 13, in <module>\n  File \"/vllm-workspace/vllm/vllm/entrypoints/llm.py\", line 362, in __init__\n    self.llm_engine = LLMEngine.from_engine_args(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/llm_engine.py\", line 195, in from_engine_args\n    return cls(\n           ^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/llm_engine.py\", line 120, in __init__\n    self.engine_core = EngineCoreClient.make_client(\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 143, in make_client\n    return SyncMPClient(\n           ^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/tracing/otel.py\", line 175, in sync_wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 1006, in __init__\n    super().__init__(\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 738, in __init__\n    with launch_core_engines(\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/python3.12.13/lib/python3.12/contextlib.py\", line 144, in __exit__\n    next(self.gen)\n  File \"/vllm-workspace/vllm/vllm/v1/engine/utils.py\", line 1410, in launch_core_engines\n    wait_for_engine_startup(\n  File \"/vllm-workspace/vllm/vllm/v1/engine/utils.py\", line 1494, in wait_for_engine_startup\n    raise RuntimeError(\nRuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}\n",
+      "probes": [
+        {
+          "argv": [
+            "-c",
+            "{\"engine\": {\"model\": \"Qwen/Qwen3-0.6B\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false}, \"kv_role\": \"kv_consumer\", \"extra\": {\"backend\": \"mooncake\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\", \"prefill_tp_size\": 2}}"
+          ],
+          "counts": {},
+          "patched_modules": [
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.kv_transfer",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.pool_worker"
+          ],
+          "pid": 29931,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        },
+        {
+          "argv": [
+            "-c"
+          ],
+          "counts": {},
+          "patched_modules": [],
+          "pid": 29960,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        },
+        {
+          "argv": [
+            "-c",
+            "{\"engine\": {\"model\": \"Qwen/Qwen3-0.6B\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false}, \"kv_role\": \"kv_consumer\", \"extra\": {\"backend\": \"mooncake\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\", \"prefill_tp_size\": 2}}"
+          ],
+          "counts": {},
+          "patched_modules": [
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.kv_transfer",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.pool_worker"
+          ],
+          "pid": 29961,
+          "threads_at_exit": [
+            "MainThread",
+            "Thread-1 (_report_usage_worker)",
+            "lw-probe-flusher",
+            "runtime-guard-actions",
+            "runtime-guard-bus"
+          ]
+        },
+        {
+          "argv": [
+            "/usr/local/python3.12.13/lib/python3.12/site-packages/cpuinfo/cpuinfo.py",
+            "--json"
+          ],
+          "counts": {},
+          "patched_modules": [],
+          "pid": 30121,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        }
+      ],
+      "returncode": 1,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 84.0,
+      "engine_overrides": {},
+      "engine_started_marker": false,
+      "expected_message": "Decode-context-parallel mismatch in PD-disaggregation",
+      "expected_message_present": true,
+      "extra": {
+        "backend": "mooncake",
+        "lookup_rpc_port": "0",
+        "prefill_dcp_size": 2,
+        "use_layerwise": true
+      },
+      "kv_role": "kv_consumer",
+      "name": "R07-dcp-mismatch-layerwise",
+      "output_tail": " line 103, in collective_rpc\n    result = run_method(self.driver_worker, method, args, kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/serial_utils.py\", line 508, in run_method\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/worker/worker_base.py\", line 410, in initialize_from_config\n    self.worker.initialize_from_config(kv_cache_config)  # type: ignore\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/worker/worker.py\", line 1546, in initialize_from_config\n    ensure_kv_transfer_initialized(self.vllm_config, kv_cache_config)\n  File \"/vllm-workspace/vllm/vllm/distributed/kv_transfer/kv_transfer_state.py\", line 86, in ensure_kv_transfer_initialized\n    _KV_CONNECTOR_AGENT = KVConnectorFactory.create_connector(\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/distributed/kv_transfer/kv_connector/factory.py\", line 84, in create_connector\n    return connector_cls(config, role, kv_cache_config)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/ascend_store_connector.py\", line 274, in __init__\n    self.connector_worker = create_kv_pool_worker(\n                            ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/ascend_store_connector.py\", line 92, in create_kv_pool_worker\n    return worker_class(\n           ^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py\", line 97, in __init__\n    super().__init__(vllm_config, use_layerwise, kv_cache_config)\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/pool_worker.py\", line 156, in __init__\n    self._init_key_head_config(model_config)\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py\", line 211, in _init_key_head_config\n    raise ValueError(\nValueError: Decode-context-parallel mismatch in PD-disaggregation (local dcp_size=1, local pcp_size=1, peer role=prefill) is not supported with layerwise KV transfer. Both the producer and consumer must use the same dcp_size/pcp_size so the layerwise GVA shard layout is consistent.\nTraceback (most recent call last):\n  File \"<string>\", line 13, in <module>\n  File \"/vllm-workspace/vllm/vllm/entrypoints/llm.py\", line 362, in __init__\n    self.llm_engine = LLMEngine.from_engine_args(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/llm_engine.py\", line 195, in from_engine_args\n    return cls(\n           ^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/llm_engine.py\", line 120, in __init__\n    self.engine_core = EngineCoreClient.make_client(\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 143, in make_client\n    return SyncMPClient(\n           ^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/tracing/otel.py\", line 175, in sync_wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 1006, in __init__\n    super().__init__(\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 738, in __init__\n    with launch_core_engines(\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/python3.12.13/lib/python3.12/contextlib.py\", line 144, in __exit__\n    next(self.gen)\n  File \"/vllm-workspace/vllm/vllm/v1/engine/utils.py\", line 1410, in launch_core_engines\n    wait_for_engine_startup(\n  File \"/vllm-workspace/vllm/vllm/v1/engine/utils.py\", line 1494, in wait_for_engine_startup\n    raise RuntimeError(\nRuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}\n",
+      "probes": [
+        {
+          "argv": [
+            "-c",
+            "{\"engine\": {\"model\": \"Qwen/Qwen3-0.6B\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false}, \"kv_role\": \"kv_consumer\", \"extra\": {\"backend\": \"mooncake\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\", \"prefill_dcp_size\": 2}}"
+          ],
+          "counts": {},
+          "patched_modules": [
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.kv_transfer",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.pool_worker"
+          ],
+          "pid": 30199,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        },
+        {
+          "argv": [
+            "-c"
+          ],
+          "counts": {},
+          "patched_modules": [],
+          "pid": 30309,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        },
+        {
+          "argv": [
+            "-c",
+            "{\"engine\": {\"model\": \"Qwen/Qwen3-0.6B\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false}, \"kv_role\": \"kv_consumer\", \"extra\": {\"backend\": \"mooncake\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\", \"prefill_dcp_size\": 2}}"
+          ],
+          "counts": {},
+          "patched_modules": [
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.kv_transfer",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.pool_worker"
+          ],
+          "pid": 30310,
+          "threads_at_exit": [
+            "MainThread",
+            "Thread-1 (_report_usage_worker)",
+            "lw-probe-flusher",
+            "runtime-guard-actions",
+            "runtime-guard-bus"
+          ]
+        },
+        {
+          "argv": [
+            "/usr/local/python3.12.13/lib/python3.12/site-packages/cpuinfo/cpuinfo.py",
+            "--json"
+          ],
+          "counts": {},
+          "patched_modules": [],
+          "pid": 30470,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        }
+      ],
+      "returncode": 1,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 83.4,
+      "engine_overrides": {},
+      "engine_started_marker": false,
+      "expected_message": "requires kv_role=kv_producer",
+      "expected_message_present": true,
+      "extra": {
+        "backend": "mooncake",
+        "layerwise_num_shared_buffers": 4,
+        "lookup_rpc_port": "0",
+        "use_layerwise": true
+      },
+      "kv_role": "kv_consumer",
+      "name": "R08-reuse-on-non-producer",
+      "output_tail": "   ^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core.py\", line 1443, in __init__\n    super().__init__(\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core.py\", line 181, in __init__\n    kv_cache_config = self._initialize_kv_caches(vllm_config)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/tracing/otel.py\", line 175, in sync_wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core.py\", line 353, in _initialize_kv_caches\n    kv_cache_configs = get_kv_cache_configs(\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/patch/platform/patch_kv_cache_owner_map.py\", line 73, in _get_kv_cache_configs\n    configs = _OriginalGetKVCacheConfigs(vllm_config, *args, **kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/core/kv_cache_planning.py\", line 1415, in get_kv_cache_configs\n    avail_mem - _pool_bytes_per_block_from_builder(builder, vllm_config, groups)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/core/kv_cache_planning.py\", line 195, in _pool_bytes_per_block_from_builder\n    pool_bytes = builder._get_pool_bytes_per_block(vllm_config, kv_cache_groups)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/core/kv_cache_config_builder.py\", line 252, in _get_pool_bytes_per_block\n    extra_config = get_layerwise_offload_config(getattr(vllm_config, \"kv_transfer_config\", None))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/cache_planner.py\", line 87, in get_layerwise_offload_config\n    extra_config = get_layerwise_ascend_store_config(kv_transfer_config)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/cache_planner.py\", line 68, in get_layerwise_ascend_store_config\n    assert getattr(kv_transfer_config, \"kv_role\", None) == \"kv_producer\", (\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Layerwise shared-buffer KV reuse requires kv_role=kv_producer\nTraceback (most recent call last):\n  File \"<string>\", line 13, in <module>\n  File \"/vllm-workspace/vllm/vllm/entrypoints/llm.py\", line 362, in __init__\n    self.llm_engine = LLMEngine.from_engine_args(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/llm_engine.py\", line 195, in from_engine_args\n    return cls(\n           ^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/llm_engine.py\", line 120, in __init__\n    self.engine_core = EngineCoreClient.make_client(\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 143, in make_client\n    return SyncMPClient(\n           ^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/tracing/otel.py\", line 175, in sync_wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 1006, in __init__\n    super().__init__(\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 738, in __init__\n    with launch_core_engines(\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/python3.12.13/lib/python3.12/contextlib.py\", line 144, in __exit__\n    next(self.gen)\n  File \"/vllm-workspace/vllm/vllm/v1/engine/utils.py\", line 1410, in launch_core_engines\n    wait_for_engine_startup(\n  File \"/vllm-workspace/vllm/vllm/v1/engine/utils.py\", line 1494, in wait_for_engine_startup\n    raise RuntimeError(\nRuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}\n",
+      "probes": [
+        {
+          "argv": [
+            "-c",
+            "{\"engine\": {\"model\": \"Qwen/Qwen3-0.6B\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false}, \"kv_role\": \"kv_consumer\", \"extra\": {\"backend\": \"mooncake\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\", \"layerwise_num_shared_buffers\": 4}}"
+          ],
+          "counts": {},
+          "patched_modules": [
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.kv_transfer",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.pool_worker"
+          ],
+          "pid": 30549,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        },
+        {
+          "argv": [
+            "-c"
+          ],
+          "counts": {},
+          "patched_modules": [],
+          "pid": 30577,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        },
+        {
+          "argv": [
+            "-c",
+            "{\"engine\": {\"model\": \"Qwen/Qwen3-0.6B\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false}, \"kv_role\": \"kv_consumer\", \"extra\": {\"backend\": \"mooncake\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\", \"layerwise_num_shared_buffers\": 4}}"
+          ],
+          "counts": {},
+          "patched_modules": [
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.kv_transfer",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.pool_worker"
+          ],
+          "pid": 30578,
+          "threads_at_exit": [
+            "MainThread",
+            "Thread-1 (_report_usage_worker)",
+            "lw-probe-flusher",
+            "runtime-guard-actions",
+            "runtime-guard-bus"
+          ]
+        },
+        {
+          "argv": [
+            "/usr/local/python3.12.13/lib/python3.12/site-packages/cpuinfo/cpuinfo.py",
+            "--json"
+          ],
+          "counts": {},
+          "patched_modules": [],
+          "pid": 30738,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        }
+      ],
+      "returncode": 1,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 84.8,
+      "engine_overrides": {},
+      "engine_started_marker": false,
+      "expected_message": "Shared pool buffer reuse requires separate lifetime validation",
+      "expected_message_present": true,
+      "extra": {
+        "backend": "memcache",
+        "cache_prefix": "lw14144-probe",
+        "layerwise_prefetch_layers": 2,
+        "lookup_rpc_port": "0",
+        "store_tp_size": 1
+      },
+      "kv_role": "kv_producer",
+      "name": "R09-shared-pool-carries-layerwise-config",
+      "output_tail": "nit__(\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core.py\", line 181, in __init__\n    kv_cache_config = self._initialize_kv_caches(vllm_config)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/tracing/otel.py\", line 175, in sync_wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core.py\", line 408, in _initialize_kv_caches\n    self.model_executor.initialize_from_config(kv_cache_configs)\n  File \"/vllm-workspace/vllm/vllm/v1/executor/abstract.py\", line 134, in initialize_from_config\n    self.collective_rpc(\"initialize_from_config\", args=(kv_cache_configs,))\n  File \"/vllm-workspace/vllm/vllm/v1/executor/uniproc_executor.py\", line 103, in collective_rpc\n    result = run_method(self.driver_worker, method, args, kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/serial_utils.py\", line 508, in run_method\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/worker/worker_base.py\", line 410, in initialize_from_config\n    self.worker.initialize_from_config(kv_cache_config)  # type: ignore\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/worker/worker.py\", line 1546, in initialize_from_config\n    ensure_kv_transfer_initialized(self.vllm_config, kv_cache_config)\n  File \"/vllm-workspace/vllm/vllm/distributed/kv_transfer/kv_transfer_state.py\", line 86, in ensure_kv_transfer_initialized\n    _KV_CONNECTOR_AGENT = KVConnectorFactory.create_connector(\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/distributed/kv_transfer/kv_connector/factory.py\", line 84, in create_connector\n    return connector_cls(config, role, kv_cache_config)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/ascend_store_connector.py\", line 206, in __init__\n    validate_shared_pool(vllm_config, kv_cache_config, worker=role != KVConnectorRole.SCHEDULER)\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/shared_transfer.py\", line 152, in validate_shared_pool\n    raise ValueError(\"Shared pool buffer reuse requires separate lifetime validation\")\nValueError: Shared pool buffer reuse requires separate lifetime validation\nTraceback (most recent call last):\n  File \"<string>\", line 13, in <module>\n  File \"/vllm-workspace/vllm/vllm/entrypoints/llm.py\", line 362, in __init__\n    self.llm_engine = LLMEngine.from_engine_args(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/llm_engine.py\", line 195, in from_engine_args\n    return cls(\n           ^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/llm_engine.py\", line 120, in __init__\n    self.engine_core = EngineCoreClient.make_client(\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 143, in make_client\n    return SyncMPClient(\n           ^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/tracing/otel.py\", line 175, in sync_wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 1006, in __init__\n    super().__init__(\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 738, in __init__\n    with launch_core_engines(\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/python3.12.13/lib/python3.12/contextlib.py\", line 144, in __exit__\n    next(self.gen)\n  File \"/vllm-workspace/vllm/vllm/v1/engine/utils.py\", line 1410, in launch_core_engines\n    wait_for_engine_startup(\n  File \"/vllm-workspace/vllm/vllm/v1/engine/utils.py\", line 1494, in wait_for_engine_startup\n    raise RuntimeError(\nRuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}\n",
+      "probes": [
+        {
+          "argv": [
+            "-c",
+            "{\"engine\": {\"model\": \"Qwen/Qwen3-0.6B\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false}, \"kv_role\": \"kv_producer\", \"extra\": {\"backend\": \"memcache\", \"lookup_rpc_port\": \"0\", \"store_tp_size\": 1, \"cache_prefix\": \"lw14144-probe\", \"layerwise_prefetch_layers\": 2}}"
+          ],
+          "counts": {},
+          "patched_modules": [
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.kv_transfer",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.pool_worker"
+          ],
+          "pid": 30763,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        },
+        {
+          "argv": [
+            "-c"
+          ],
+          "counts": {},
+          "patched_modules": [],
+          "pid": 30873,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        },
+        {
+          "argv": [
+            "-c",
+            "{\"engine\": {\"model\": \"Qwen/Qwen3-0.6B\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false}, \"kv_role\": \"kv_producer\", \"extra\": {\"backend\": \"memcache\", \"lookup_rpc_port\": \"0\", \"store_tp_size\": 1, \"cache_prefix\": \"lw14144-probe\", \"layerwise_prefetch_layers\": 2}}"
+          ],
+          "counts": {},
+          "patched_modules": [
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.kv_transfer",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.pool_worker"
+          ],
+          "pid": 30874,
+          "threads_at_exit": [
+            "MainThread",
+            "Thread-1 (_report_usage_worker)",
+            "lw-probe-flusher",
+            "runtime-guard-actions",
+            "runtime-guard-bus"
+          ]
+        },
+        {
+          "argv": [
+            "/usr/local/python3.12.13/lib/python3.12/site-packages/cpuinfo/cpuinfo.py",
+            "--json"
+          ],
+          "counts": {},
+          "patched_modules": [],
+          "pid": 31034,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        }
+      ],
+      "returncode": 1,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 25.3,
+      "engine_overrides": {
+        "additional_config": {
+          "enable_kvpp": true
+        },
+        "decode_context_parallel_size": 2,
+        "tensor_parallel_size": 2
+      },
+      "engine_started_marker": false,
+      "expected_message": "Mooncake layerwise DCP does not support enable_kvpp layer-sharded caches",
+      "expected_message_present": false,
+      "extra": {
+        "backend": "mooncake",
+        "lookup_rpc_port": "0",
+        "use_layerwise": true
+      },
+      "kv_role": "kv_both",
+      "name": "R10-kvpp-mooncake-dcp",
+      "output_tail": ", kv_buffer_device='npu', kv_role='kv_both', kv_port=14579, kv_connector_extra_config={'backend': 'mooncake', 'use_layerwise': True, 'lookup_rpc_port': '0'}, kv_connector_module_path=None, enable_permute_local_kv=False, kv_load_failure_policy='fail'), 'additional_config': {'enable_kvpp': True}}\n(MainProcess pid=31059) WARNING 12-22 11:58:27 [cache.py:144] The kv-cache-dtype 'fp8' already exists and will be overwritten by handler <class 'vllm_ascend.core.kv_cache_dtype_handlers.Fp8AscendHandler'>.\n(MainProcess pid=31059) INFO 12-22 11:58:30 [model.py:788] Resolved architecture: Qwen3ForCausalLM\n(MainProcess pid=31059) INFO 12-22 11:58:30 [model.py:2434] Using max model len 512\n(MainProcess pid=31059) INFO 12-22 11:58:30 [scheduler.py:394] Chunked prefill is enabled with max_num_batched_tokens=512.\n[ERROR] 2026-12-22-11:58:30 (PID:31059, Device:-1, RankID:-1) ERR99999 UNKNOWN application exception\n/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.\n  @_deprecated(replacement=\"triton.language.extra.cann.libdevice.atan2\")\n/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.\n  @_deprecated(replacement=\"triton.language.extra.cann.libdevice.isfinited\")\n/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.\n  @_deprecated(replacement=\"triton.language.extra.cann.libdevice.finitef\")\nModule torchcodec.decoders was found but failed to import\nTraceback (most recent call last):\n  File \"/vllm-workspace/vllm/vllm/utils/import_utils.py\", line 413, in _has_module\n    if importlib.util.find_spec(module_name) is None:\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib.util>\", line 91, in find_spec\nModuleNotFoundError: No module named 'torchcodec'\nFlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.\nTraceback (most recent call last):\n  File \"<string>\", line 13, in <module>\n  File \"/vllm-workspace/vllm/vllm/entrypoints/llm.py\", line 362, in __init__\n    self.llm_engine = LLMEngine.from_engine_args(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/llm_engine.py\", line 187, in from_engine_args\n    vllm_config = engine_args.create_engine_config(usage_context)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/engine/arg_utils.py\", line 2948, in create_engine_config\n    config = VllmConfig(\n             ^^^^^^^^^^^\n  File \"/usr/local/python3.12.13/lib/python3.12/site-packages/pydantic/_internal/_dataclasses.py\", line 121, in __init__\n    s.__pydantic_validator__.validate_python(ArgsKwargs(args, kwargs), self_instance=s)\npydantic_core._pydantic_core.ValidationError: 1 validation error for VllmConfig\n  Value error, Decode context parallelism for GQA/MQA requires `--tensor-parallel-size` (2) to be greater than the model's total number of KV heads (8) when `--decode-context-parallel-size` (2) > `--prefill-context-parallel-size` (1). Increase `--tensor-parallel-size` or reduce `--decode-context-parallel-size`. [type=value_error, input_value=ArgsKwargs((), {'model_co... 'shutdown_timeout': 0}), input_type=ArgsKwargs]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error\n",
+      "probes": [
+        {
+          "argv": [
+            "-c",
+            "{\"engine\": {\"model\": \"Qwen/Qwen3-0.6B\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false, \"tensor_parallel_size\": 2, \"decode_context_parallel_size\": 2, \"additional_config\": {\"enable_kvpp\": true}}, \"kv_role\": \"kv_both\", \"extra\": {\"backend\": \"mooncake\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\"}}"
+          ],
+          "counts": {},
+          "patched_modules": [],
+          "pid": 31059,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        }
+      ],
+      "returncode": 1,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 25.6,
+      "engine_overrides": {
+        "attention_config": {
+          "hisparse_config": {
+            "eager_host_mirror": true
+          }
+        }
+      },
+      "engine_started_marker": false,
+      "expected_message": "HiSparse with AscendStore has incompatible configuration",
+      "expected_message_present": false,
+      "extra": {
+        "backend": "mooncake",
+        "load_async": true,
+        "lookup_rpc_port": "0",
+        "use_layerwise": true
+      },
+      "kv_role": "kv_both",
+      "name": "R11-hisparse-layerwise",
+      "output_tail": " len 512\n(MainProcess pid=31072) INFO 12-22 11:58:55 [scheduler.py:394] Chunked prefill is enabled with max_num_batched_tokens=512.\n(MainProcess pid=31072) WARNING 12-22 11:58:56 [vllm.py:1912] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False\n(MainProcess pid=31072) WARNING 12-22 11:58:56 [vllm.py:1936] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.\n(MainProcess pid=31072) INFO 12-22 11:58:56 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])\n[ERROR] 2026-12-22-11:58:56 (PID:31072, Device:-1, RankID:-1) ERR99999 UNKNOWN application exception\n/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.\n  @_deprecated(replacement=\"triton.language.extra.cann.libdevice.atan2\")\n/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.\n  @_deprecated(replacement=\"triton.language.extra.cann.libdevice.isfinited\")\n/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.\n  @_deprecated(replacement=\"triton.language.extra.cann.libdevice.finitef\")\nModule torchcodec.decoders was found but failed to import\nTraceback (most recent call last):\n  File \"/vllm-workspace/vllm/vllm/utils/import_utils.py\", line 413, in _has_module\n    if importlib.util.find_spec(module_name) is None:\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib.util>\", line 91, in find_spec\nModuleNotFoundError: No module named 'torchcodec'\nFlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.\nWarning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\nTraceback (most recent call last):\n  File \"<string>\", line 13, in <module>\n  File \"/vllm-workspace/vllm/vllm/entrypoints/llm.py\", line 362, in __init__\n    self.llm_engine = LLMEngine.from_engine_args(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/llm_engine.py\", line 187, in from_engine_args\n    vllm_config = engine_args.create_engine_config(usage_context)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/engine/arg_utils.py\", line 2948, in create_engine_config\n    config = VllmConfig(\n             ^^^^^^^^^^^\n  File \"/usr/local/python3.12.13/lib/python3.12/site-packages/pydantic/_internal/_dataclasses.py\", line 121, in __init__\n    s.__pydantic_validator__.validate_python(ArgsKwargs(args, kwargs), self_instance=s)\npydantic_core._pydantic_core.ValidationError: 1 validation error for VllmConfig\n  Value error, HiSparse is only supported for DSA models with index_topk and QSA models with indexer_budget. [type=value_error, input_value=ArgsKwargs((), {'model_co... 'shutdown_timeout': 0}), input_type=ArgsKwargs]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error\n",
+      "probes": [
+        {
+          "argv": [
+            "-c",
+            "{\"engine\": {\"model\": \"Qwen/Qwen3-0.6B\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false, \"attention_config\": {\"hisparse_config\": {\"eager_host_mirror\": true}}}, \"kv_role\": \"kv_both\", \"extra\": {\"backend\": \"mooncake\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\", \"load_async\": true}}"
+          ],
+          "counts": {},
+          "patched_modules": [],
+          "pid": 31072,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        }
+      ],
+      "returncode": 1,
+      "timed_out": false
+    }
+  ],
+  "finished_utc": "2026-12-22T11:59:00Z",
+  "model": "Qwen/Qwen3-0.6B",
+  "started_utc": "2026-12-22T11:45:30Z"
+}

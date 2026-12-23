@@ -1,0 +1,21 @@
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+Starting mooncake KV pool: mooncake_master --port 50639 --metrics_port 54075 --eviction_high_watermark_ratio 0.9 --eviction_ratio 0.1 --default_kv_lease_ttl 11000
+KV pool service log: /tmp/vllm_ascend_single_node_kv_pool/lw14144-reject/mooncake.log
+mooncake KV pool is ready
+[R01-yuanrong-layerwise] rc=1 matched=True started=False 84.5s
+[R02-memfabric-layerwise] rc=1 matched=True started=False 90.2s
+[R03-prefetch-zero] rc=1 matched=True started=False 89.0s
+[R04-prefetch-float-string] rc=1 matched=True started=False 85.9s
+[R05-prefetch-bool] rc=1 matched=True started=False 87.5s
+[R06-tp-mismatch-layerwise] rc=1 matched=True started=False 92.4s
+[R07-dcp-mismatch-layerwise] rc=1 matched=True started=False 84.7s
+[R08-reuse-on-non-producer] rc=1 matched=True started=False 85.7s
+[R09-shared-pool-carries-layerwise-config] rc=1 matched=True started=False 90.7s
+[R10-kvpp-mooncake-dcp] rc=1 matched=False started=False 23.5s
+[R11-hisparse-layerwise] rc=1 matched=False started=False 25.5s
+[done] raw measurements in /evidence/runs/20261223T130420Z-C-REJECT2/result.json

@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/vllm-workspace/vllm/vllm/model_executor/models/registry.py"
+  ],
+  "calls": {},
+  "first_call_stacks": {},
+  "modules_imported": {
+    "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector": false,
+    "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.layerwise.pool_worker": false
+  },
+  "patched_modules": [],
+  "pid": 180969,
+  "wrapper_evidence": {}
+}

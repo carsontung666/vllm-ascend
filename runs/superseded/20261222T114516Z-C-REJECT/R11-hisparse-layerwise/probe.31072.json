@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "-c",
+    "{\"engine\": {\"model\": \"Qwen/Qwen3-0.6B\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false, \"attention_config\": {\"hisparse_config\": {\"eager_host_mirror\": true}}}, \"kv_role\": \"kv_both\", \"extra\": {\"backend\": \"mooncake\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\", \"load_async\": true}}"
+  ],
+  "counts": {},
+  "patched_modules": [],
+  "pid": 31072,
+  "threads_at_exit": [
+    "MainThread",
+    "lw-probe-flusher"
+  ]
+}

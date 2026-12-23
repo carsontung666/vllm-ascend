@@ -1,0 +1,11 @@
+case: A-HYBRID-XINSTANCE  model: /evidence/models/hyb-tiny8  block_size: 128
+run : /evidence/runs/20261223T185916Z-A-HYBRID-XINST
+control: fresh reader process on a shared pool, not a warm round
+cache groups seen in run.log: [4]  multi-group: True
+------------------------------------------------------------------------------------------------
+writer_layerwise     FAIL         keys 0.0->0.0 external +0.0 local +0.0 load=451 save=450
+reader_layerwise     FAIL         keys 0.0->0.0 external +0.0 local +0.0 load=185 save=184
+writer_nonlayerwise  CONTROL-WEAK keys 0.0->0.0 external +0.0 local +0.0 load=0 save=0
+reader_nonlayerwise  CONTROL-WEAK keys 0.0->0.0 external +0.0 local +0.0 load=0 save=0
+------------------------------------------------------------------------------------------------
+OVERALL: FAIL

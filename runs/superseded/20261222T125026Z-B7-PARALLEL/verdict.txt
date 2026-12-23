@@ -1,0 +1,11 @@
+case: B7-PARALLEL  model: Qwen/Qwen3-0.6B  backend: mooncake
+run : /evidence/runs/20261222T125026Z-B7-PARALLEL
+---------------------------------------------------------------------------------------
+dcp2               BLOCKED  RuntimeError: Server at 0.0.0.0 exited unexpectedly.
+pcp2               FAIL     flags=--tensor-parallel-size 2 --prefill-context-parallel-size 2 load=20199 save=20196 keys=0.0->1.0 external=+0.0 local=0.0 warm==cold:True  | fetch external=+0.0 local=0.0
+pcp2_nonlayerwise  CONTROL-OK use_layerwise=false; keys=5.0 warm external hits=+0.0 local=0.0
+pp2                FAIL     flags=--pipeline-parallel-size 2 load=4755 save=4754 keys=0.0->3.0 external=+0.0 local=0.0 warm==cold:True  | fetch external=+0.0 local=0.0
+tp1                PASS     flags=--tensor-parallel-size 1 load=4945 save=4945 keys=0.0->9.0 external=+1152.0 local=0.0 warm==cold:True
+tp2                FAIL     flags=--tensor-parallel-size 2 load=10135 save=10135 keys=0.0->6.0 external=+0.0 local=0.0 warm==cold:True  | fetch external=+0.0 local=0.0
+---------------------------------------------------------------------------------------
+OVERALL: FAIL (pcp2, pp2, tp2)

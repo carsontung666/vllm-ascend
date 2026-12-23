@@ -1,0 +1,20 @@
+case: A4-PREFETCH-AB  model: Qwen/Qwen3-0.6B
+run : /evidence/runs/20261222T123401Z-A4-PREFETCH-AB
+shape: 8 requests/round, 2 attempts, max_tokens=32
+------------------------------------------------------------------------------
+layerwise_prefetch_layers = 1
+  cold rounds : {'rounds': 2, 'throughput_tokens_per_s': 116.32, 'mean_latency_s': 2.4518, 'elapsed_s': 19.6153, 'external_hits': 0.0, 'local_prefix_hits_total': 0.0}
+  warm rounds : {'rounds': 2, 'throughput_tokens_per_s': 119.72, 'mean_latency_s': 2.3806, 'elapsed_s': 19.0459, 'external_hits': 1024.0, 'local_prefix_hits_total': 0.0}
+  hbm idle/peak MB: 28684 / 28795  (samples=37)
+  pool at end : key_count=16.0 allocated_bytes=234881024.0 soft_pin=0.0 evicted=0.0 put_items=16.0 pool_reads=16.0
+------------------------------------------------------------------------------
+layerwise_prefetch_layers = 2
+  cold rounds : {'rounds': 2, 'throughput_tokens_per_s': 114.57, 'mean_latency_s': 2.4875, 'elapsed_s': 19.9009, 'external_hits': 0.0, 'local_prefix_hits_total': 0.0}
+  warm rounds : {'rounds': 2, 'throughput_tokens_per_s': 116.72, 'mean_latency_s': 2.4418, 'elapsed_s': 19.535, 'external_hits': 1024.0, 'local_prefix_hits_total': 0.0}
+  hbm idle/peak MB: 28684 / 28795  (samples=38)
+  pool at end : key_count=16.0 allocated_bytes=234881024.0 soft_pin=0.0 evicted=0.0 put_items=16.0 pool_reads=16.0
+------------------------------------------------------------------------------
+warm throughput  depth1=119.72  depth2=116.72  depth1 relative change=+2.6%
+peak HBM (MB)    depth1=28795  depth2=28795  delta=+0
+pool bytes held  depth1=234881024.0  depth2=234881024.0  delta=+0
+OVERALL: PASS (limit: default depth 1 must stay within 5% of pinned 2)

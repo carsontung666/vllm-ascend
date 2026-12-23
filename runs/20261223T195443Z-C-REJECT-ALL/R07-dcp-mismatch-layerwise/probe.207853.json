@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "-c"
+  ],
+  "counts": {},
+  "patched_modules": [],
+  "pid": 207853,
+  "threads_at_exit": [
+    "MainThread",
+    "lw-probe-flusher"
+  ]
+}

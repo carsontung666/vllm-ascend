@@ -1,0 +1,6 @@
+case: C-REJECT  model: Qwen/Qwen3-0.6B
+run : /evidence/runs/20261223T195251Z-C-REJECT-R11B
+----------------------------------------------------------------------------------
+R11-hisparse-layerwise  PASS   rc=1 matched=True threads=0 hooks=0 init_backend=0 probes=4
+----------------------------------------------------------------------------------
+OVERALL: PASS

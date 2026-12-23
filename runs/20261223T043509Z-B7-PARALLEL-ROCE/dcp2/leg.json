@@ -1,0 +1,60 @@
+{
+  "error": "RuntimeError: Server at 0.0.0.0 exited unexpectedly.",
+  "flags": [
+    "--tensor-parallel-size",
+    "2",
+    "--decode-context-parallel-size",
+    "2"
+  ],
+  "leg": "dcp2",
+  "master_before": {
+    "master_allocated_bytes": 0.0,
+    "master_batch_put_end_items_total": 0.0,
+    "master_key_count": 0.0,
+    "mem_cache_hit_bytes_total": 0.0,
+    "mem_cache_hit_nums_": 0.0
+  },
+  "traces": [
+    {
+      "argv": [
+        "/usr/local/python3.12.13/bin/vllm",
+        "serve",
+        "Qwen/Qwen3-0.6B",
+        "--trust-remote-code",
+        "--served-model-name",
+        "parallel-probe",
+        "--max-model-len",
+        "2048",
+        "--max-num-batched-tokens",
+        "2048",
+        "--max-num-seqs",
+        "2",
+        "--gpu-memory-utilization",
+        "0.4",
+        "--seed",
+        "42",
+        "--enforce-eager",
+        "--no-enable-prefix-caching",
+        "--port",
+        "57839",
+        "--tensor-parallel-size",
+        "2",
+        "--decode-context-parallel-size",
+        "2",
+        "--kv-transfer-config",
+        "{\"kv_connector\": \"AscendStoreConnector\", \"kv_role\": \"kv_both\", \"kv_connector_extra_config\": {\"lookup_rpc_port\": \"0\", \"backend\": \"mooncake\", \"use_layerwise\": true}}"
+      ],
+      "calls": {},
+      "first_call_stacks": {},
+      "modules_imported": {
+        "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector": false,
+        "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.layerwise.pool_worker": false
+      },
+      "patched_modules": [],
+      "pid": 121999,
+      "wrapper_evidence": {}
+    }
+  ],
+  "transport_pin": true,
+  "use_layerwise": true
+}

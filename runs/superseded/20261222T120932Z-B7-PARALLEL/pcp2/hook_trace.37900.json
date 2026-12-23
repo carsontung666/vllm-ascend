@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "-c"
+  ],
+  "calls": {},
+  "first_call_stacks": {},
+  "modules_imported": {
+    "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector": false,
+    "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.layerwise.pool_worker": false
+  },
+  "patched_modules": [],
+  "pid": 37900,
+  "wrapper_evidence": {}
+}

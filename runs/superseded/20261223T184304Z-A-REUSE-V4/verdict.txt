@@ -1,0 +1,8 @@
+case: A-ATTENTION-FAMILY  family: buffer_reuse  model: /evidence/models/dsa4-tiny4  load_format: dummy
+flags: (none)
+run : /evidence/runs/20261223T184304Z-A-REUSE-V4
+------------------------------------------------------------------------------------------
+layerwise     BLOCKED       HTTPError: 500 Server Error: Internal Server Error for url: http://0.0.0.0:45083/v1/completions
+nonlayerwise  CONTROL-FAIL  HTTPError: 500 Server Error: Internal Server Error for url: http://0.0.0.0:52965/v1/completions
+------------------------------------------------------------------------------------------
+OVERALL: FAIL (nonlayerwise)

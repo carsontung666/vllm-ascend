@@ -1,0 +1,6 @@
+case_name=C-REJECT-ALL
+case_script=case_rejections.py
+case_exit=0
+judge_script=judge_rejections.py
+judge_exit=0
+finished_utc=2026-12-23T20:09:13Z

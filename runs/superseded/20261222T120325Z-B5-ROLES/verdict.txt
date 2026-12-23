@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/evidence/scripts/judge_roles.py", line 119, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/evidence/scripts/judge_roles.py", line 27, in main
+    result = json.loads((run_dir / "result.json").read_text(encoding="utf-8"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/evidence/runs/20261222T120325Z-B5-ROLES/result.json'

@@ -1,0 +1,7 @@
+case: B7-PARALLEL  model: Qwen/Qwen3-0.6B  backend: mooncake
+run : /evidence/runs/20261223T201053Z-B7-STACKED
+--------------------------------------------------------------------------------------------------
+stacked_pcp_dcp               BLOCKED  RuntimeError: Server at 0.0.0.0 exited unexpectedly. | the use_layerwise=false control fails the same way, so this is the host
+stacked_pcp_dcp_nonlayerwise  CONTROL-FAIL use_layerwise=false; RuntimeError: Server at 0.0.0.0 exited unexpectedly.
+--------------------------------------------------------------------------------------------------
+OVERALL: PARTIAL (blocked: stacked_pcp_dcp)

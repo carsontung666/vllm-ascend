@@ -1,0 +1,11 @@
+case: B5-ROLES  model: Qwen/Qwen3-0.6B  backend: mooncake
+run : /evidence/runs/20261222T124057Z-B5-ROLES
+----------------------------------------------------------------------------------
+consumer-leg            BLOCKED  RuntimeError: Server at 0.0.0.0 exited unexpectedly.
+consumer_writeback-leg  BLOCKED  RuntimeError: Server at 0.0.0.0 exited unexpectedly.
+producer-store          FAIL     master_key_count 0.0->4.0 save_kv_layer=0
+producer-output         PASS     greedy text matches the uncached baseline
+consumer-load           NO_DATA  leg missing
+consumer-writeback      NO_DATA  leg missing
+----------------------------------------------------------------------------------
+OVERALL: FAIL (producer-store)

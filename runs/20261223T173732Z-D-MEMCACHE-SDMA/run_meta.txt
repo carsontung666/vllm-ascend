@@ -1,0 +1,6 @@
+case_name=D-MEMCACHE-SDMA
+case_script=case_memcache.py
+case_exit=0
+judge_script=judge_memcache.py
+judge_exit=1
+finished_utc=2026-12-23T17:43:19Z

@@ -1,0 +1,6 @@
+case_name=A-HYBRID-XINST2
+case_script=case_hybrid_xinstance.py
+case_exit=0
+judge_script=judge_hybrid_xinstance.py
+judge_exit=2
+finished_utc=2026-12-23T19:13:43Z

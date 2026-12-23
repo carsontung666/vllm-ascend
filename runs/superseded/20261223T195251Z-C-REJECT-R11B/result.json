@@ -1,0 +1,123 @@
+{
+  "case": "C-REJECT",
+  "cases": [
+    {
+      "elapsed_seconds": 74.4,
+      "engine_overrides": {
+        "attention_config": {
+          "hisparse_config": {
+            "eager_host_mirror": true
+          }
+        },
+        "load_format": "dummy",
+        "model": "/evidence/models/sfa-topk128"
+      },
+      "engine_started_marker": false,
+      "expected_message": "HiSparse with AscendStore has incompatible configuration",
+      "expected_message_present": true,
+      "extra": {
+        "_kv_transfer": {
+          "kv_connector": "MultiConnector",
+          "kv_connector_extra_config": {
+            "connectors": [
+              {
+                "kv_connector": "HiSparseConnector",
+                "kv_connector_extra_config": {
+                  "host_pool_gib": 1
+                },
+                "kv_role": "kv_both"
+              },
+              {
+                "kv_connector": "AscendStoreConnector",
+                "kv_connector_extra_config": {
+                  "backend": "mooncake",
+                  "load_async": true,
+                  "lookup_rpc_port": "0",
+                  "use_layerwise": true
+                },
+                "kv_role": "kv_both"
+              }
+            ]
+          },
+          "kv_role": "kv_both"
+        },
+        "backend": "mooncake",
+        "load_async": true,
+        "lookup_rpc_port": "0",
+        "use_layerwise": true
+      },
+      "kv_role": "kv_both",
+      "name": "R11-hisparse-layerwise",
+      "output_tail": "^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core.py\", line 408, in _initialize_kv_caches\n    self.model_executor.initialize_from_config(kv_cache_configs)\n  File \"/vllm-workspace/vllm/vllm/v1/executor/abstract.py\", line 134, in initialize_from_config\n    self.collective_rpc(\"initialize_from_config\", args=(kv_cache_configs,))\n  File \"/vllm-workspace/vllm/vllm/v1/executor/uniproc_executor.py\", line 103, in collective_rpc\n    result = run_method(self.driver_worker, method, args, kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/serial_utils.py\", line 508, in run_method\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/worker/worker_base.py\", line 410, in initialize_from_config\n    self.worker.initialize_from_config(kv_cache_config)  # type: ignore\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/worker/worker.py\", line 1546, in initialize_from_config\n    ensure_kv_transfer_initialized(self.vllm_config, kv_cache_config)\n  File \"/vllm-workspace/vllm/vllm/distributed/kv_transfer/kv_transfer_state.py\", line 86, in ensure_kv_transfer_initialized\n    _KV_CONNECTOR_AGENT = KVConnectorFactory.create_connector(\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/distributed/kv_transfer/kv_connector/factory.py\", line 84, in create_connector\n    return connector_cls(config, role, kv_cache_config)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/ascend_multi_connector.py\", line 170, in __init__\n    super().__init__(\n  File \"/vllm-workspace/vllm/vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py\", line 196, in __init__\n    self._connectors.append(connector_cls(temp_config, role, kv_cache_config))\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/ascend_store_connector.py\", line 235, in __init__\n    raise ValueError(\nValueError: HiSparse with AscendStore has incompatible configuration:\n- requires whole-block transfers with kv_role=kv_both\n- HiSparse with Mooncake is disabled because a timed-out PUT can overwrite another pool object (kvcache-ai/Mooncake#4491). Set backend=memcache and configure the host_tcp protocol.\nTraceback (most recent call last):\n  File \"<string>\", line 17, in <module>\n  File \"/vllm-workspace/vllm/vllm/entrypoints/llm.py\", line 362, in __init__\n    self.llm_engine = LLMEngine.from_engine_args(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/llm_engine.py\", line 195, in from_engine_args\n    return cls(\n           ^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/llm_engine.py\", line 120, in __init__\n    self.engine_core = EngineCoreClient.make_client(\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 143, in make_client\n    return SyncMPClient(\n           ^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/tracing/otel.py\", line 175, in sync_wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 1006, in __init__\n    super().__init__(\n  File \"/vllm-workspace/vllm/vllm/v1/engine/core_client.py\", line 738, in __init__\n    with launch_core_engines(\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/python3.12.13/lib/python3.12/contextlib.py\", line 144, in __exit__\n    next(self.gen)\n  File \"/vllm-workspace/vllm/vllm/v1/engine/utils.py\", line 1410, in launch_core_engines\n    wait_for_engine_startup(\n  File \"/vllm-workspace/vllm/vllm/v1/engine/utils.py\", line 1494, in wait_for_engine_startup\n    raise RuntimeError(\nRuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}\n",
+      "probes": [
+        {
+          "argv": [
+            "-c",
+            "{\"engine\": {\"model\": \"/evidence/models/sfa-topk128\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false, \"load_format\": \"dummy\", \"attention_config\": {\"hisparse_config\": {\"eager_host_mirror\": true}}}, \"kv_role\": \"kv_both\", \"extra\": {\"backend\": \"mooncake\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\", \"load_async\": true}, \"kv_transfer\": {\"kv_connector\": \"MultiConnector\", \"kv_role\": \"kv_both\", \"kv_connector_extra_config\": {\"connectors\": [{\"kv_connector\": \"HiSparseConnector\", \"kv_role\": \"kv_both\", \"kv_connector_extra_config\": {\"host_pool_gib\": 1}}, {\"kv_connector\": \"AscendStoreConnector\", \"kv_role\": \"kv_both\", \"kv_connector_extra_config\": {\"backend\": \"mooncake\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\", \"load_async\": true}}]}}}"
+          ],
+          "counts": {},
+          "patched_modules": [
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.kv_transfer",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.pool_worker"
+          ],
+          "pid": 205599,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        },
+        {
+          "argv": [
+            "-c"
+          ],
+          "counts": {},
+          "patched_modules": [],
+          "pid": 205620,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        },
+        {
+          "argv": [
+            "-c",
+            "{\"engine\": {\"model\": \"/evidence/models/sfa-topk128\", \"max_model_len\": 512, \"max_num_batched_tokens\": 512, \"gpu_memory_utilization\": 0.4, \"enforce_eager\": true, \"trust_remote_code\": true, \"enable_prefix_caching\": false, \"load_format\": \"dummy\", \"attention_config\": {\"hisparse_config\": {\"eager_host_mirror\": true}}}, \"kv_role\": \"kv_both\", \"extra\": {\"backend\": \"mooncake\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\", \"load_async\": true}, \"kv_transfer\": {\"kv_connector\": \"MultiConnector\", \"kv_role\": \"kv_both\", \"kv_connector_extra_config\": {\"connectors\": [{\"kv_connector\": \"HiSparseConnector\", \"kv_role\": \"kv_both\", \"kv_connector_extra_config\": {\"host_pool_gib\": 1}}, {\"kv_connector\": \"AscendStoreConnector\", \"kv_role\": \"kv_both\", \"kv_connector_extra_config\": {\"backend\": \"mooncake\", \"use_layerwise\": true, \"lookup_rpc_port\": \"0\", \"load_async\": true}}]}}}"
+          ],
+          "counts": {},
+          "patched_modules": [
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.kv_transfer",
+            "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.pool_worker"
+          ],
+          "pid": 205621,
+          "threads_at_exit": [
+            "MainThread",
+            "Thread-1 (_report_usage_worker)",
+            "lw-probe-flusher",
+            "runtime-guard-actions",
+            "runtime-guard-bus"
+          ]
+        },
+        {
+          "argv": [
+            "/usr/local/python3.12.13/lib/python3.12/site-packages/cpuinfo/cpuinfo.py",
+            "--json"
+          ],
+          "counts": {},
+          "patched_modules": [],
+          "pid": 205784,
+          "threads_at_exit": [
+            "MainThread",
+            "lw-probe-flusher"
+          ]
+        }
+      ],
+      "returncode": 1,
+      "timed_out": false
+    }
+  ],
+  "finished_utc": "2026-12-23T19:54:22Z",
+  "model": "Qwen/Qwen3-0.6B",
+  "started_utc": "2026-12-23T19:53:06Z"
+}

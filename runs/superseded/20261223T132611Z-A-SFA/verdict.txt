@@ -1,0 +1,8 @@
+case: A-ATTENTION-FAMILY  family: sfa_v1  model: /evidence/models/dsv41-tiny  load_format: dummy
+flags: (none)
+run : /evidence/runs/20261223T132611Z-A-SFA
+------------------------------------------------------------------------------------------
+layerwise     BLOCKED       RuntimeError: Server at 0.0.0.0 exited unexpectedly.
+nonlayerwise  CONTROL-FAIL  RuntimeError: Server at 0.0.0.0 exited unexpectedly.
+------------------------------------------------------------------------------------------
+OVERALL: FAIL (nonlayerwise)

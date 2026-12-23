@@ -1,0 +1,6 @@
+case: C-REJECT  model: Qwen/Qwen3-0.6B
+run : /evidence/runs/20261223T195030Z-C-REJECT-R11
+----------------------------------------------------------------------------------
+R11-hisparse-layerwise  FAIL   rc=1 matched=False threads=0 hooks=0 init_backend=0 probes=4  | error text missing 'HiSparse with AscendStore has incompatible configuration'
+----------------------------------------------------------------------------------
+OVERALL: FAIL (R11-hisparse-layerwise)

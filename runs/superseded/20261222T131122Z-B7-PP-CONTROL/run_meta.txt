@@ -1,0 +1,6 @@
+case_name=B7-PP-CONTROL
+case_script=case_parallel.py
+case_exit=0
+judge_script=judge_parallel.py
+judge_exit=0
+finished_utc=2026-12-22T13:14:37Z

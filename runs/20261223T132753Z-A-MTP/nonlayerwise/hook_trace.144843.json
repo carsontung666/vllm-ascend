@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/usr/local/python3.12.13/lib/python3.12/site-packages/cpuinfo/cpuinfo.py",
+    "--json"
+  ],
+  "calls": {},
+  "first_call_stacks": {},
+  "modules_imported": {
+    "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector": false,
+    "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.layerwise.pool_worker": false
+  },
+  "patched_modules": [],
+  "pid": 144843,
+  "wrapper_evidence": {}
+}

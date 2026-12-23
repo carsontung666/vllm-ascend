@@ -1,0 +1,6 @@
+case_name=A4-PREFETCH-AB
+case_script=case_prefetch_ab.py
+case_exit=1
+judge_script=judge_prefetch_ab.py
+judge_exit=1
+finished_utc=2026-12-22T12:03:00Z

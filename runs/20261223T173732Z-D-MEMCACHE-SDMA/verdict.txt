@@ -1,0 +1,8 @@
+case: D-MEMCACHE  backend: memcache  protocol: device_sdma  model: Qwen/Qwen3-0.6B
+run : /evidence/runs/20261223T173732Z-D-MEMCACHE-SDMA
+-----------------------------------------------------------------------------------------------
+layerwise          BLOCKED       RuntimeError: Server at 0.0.0.0 exited unexpectedly.
+nonlayerwise       CONTROL-FAIL  RuntimeError: Server at 0.0.0.0 exited unexpectedly.
+prefetch_override  BLOCKED       RuntimeError: Server at 0.0.0.0 exited unexpectedly.
+-----------------------------------------------------------------------------------------------
+OVERALL: FAIL (nonlayerwise)

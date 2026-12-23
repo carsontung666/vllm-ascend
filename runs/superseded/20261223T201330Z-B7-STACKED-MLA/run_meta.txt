@@ -1,0 +1,6 @@
+case_name=B7-STACKED-MLA
+case_script=case_parallel.py
+case_exit=0
+judge_script=judge_parallel.py
+judge_exit=1
+finished_utc=2026-12-23T20:19:34Z

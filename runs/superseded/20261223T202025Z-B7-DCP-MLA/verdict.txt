@@ -1,0 +1,6 @@
+case: B7-PARALLEL  model: Qwen/Qwen3-0.6B  backend: mooncake
+run : /evidence/runs/20261223T202025Z-B7-DCP-MLA
+--------------------------------------------------------------------------
+dcp2  PASS     flags=--tensor-parallel-size 2 --decode-context-parallel-size 2 load=1033 save=1032 keys=0.0->6.0 external=+768.0 local=0.0 warm==cold:True
+--------------------------------------------------------------------------
+OVERALL: PASS

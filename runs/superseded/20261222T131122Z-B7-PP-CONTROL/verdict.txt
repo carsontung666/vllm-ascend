@@ -1,0 +1,6 @@
+case: B7-PARALLEL  model: Qwen/Qwen3-0.6B  backend: mooncake
+run : /evidence/runs/20261222T131122Z-B7-PP-CONTROL
+--------------------------------------------------------------------------------------
+pp2_nonlayerwise  CONTROL-OK use_layerwise=false; keys=9.0 warm external hits=+384.0 local=0.0
+--------------------------------------------------------------------------------------
+OVERALL: PASS

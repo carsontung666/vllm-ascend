@@ -1,0 +1,6 @@
+case: B7-PARALLEL  model: /evidence/models/mla-tiny4  backend: mooncake
+run : /evidence/runs/20261223T202349Z-B7-DCP-MLA2
+--------------------------------------------------------------------------
+dcp2  PASS     flags=--tensor-parallel-size 2 --decode-context-parallel-size 2 load=1263 save=1263 keys=0.0->6.0 external=+768.0 local=0.0 warm==cold:True
+--------------------------------------------------------------------------
+OVERALL: PASS
