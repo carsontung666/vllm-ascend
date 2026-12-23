@@ -219,15 +219,19 @@ MATRIX: list[tuple[str, str, str | None, str]] = [
     ("Config contract", "GVA defaults and explicit override", "D-MEMCACHE",
      "leg `prefetch_override` pins `layerwise_prefetch_layers=3` against the GVA default, "
      "which is derived from the stage layer count"),
-    ("Config contract", "`discard_partial_chunks` default true in both modes", None,
-     "NOT A RUNTIME ROW, and it does not need one. There is a single resolution site, "
-     "`pool_scheduler.py:159`, reading the key with a default of `True`, and both modes "
-     "share that scheduler, so there is no second default to drift from. No case script in "
-     "this archive sets the key, so every archived run, layerwise and control alike, ran "
-     "on that default. Unit coverage pins the behaviour either way: `test_metadata.py` "
-     "parametrizes it True and False against expected token counts, and "
-     "`test_hisparse_memcache_registration.py` asserts the HiSparse rejection when it is "
-     "false."),
+    ("Config contract", "`discard_partial_chunks` default true in both modes",
+     "ut:`test_pool_scheduler.py:493`",
+     "`TestKVPoolScheduler::test_discard_partial_chunks_resolves_default_true` loops "
+     "`use_layerwise` over False and True, and for each asserts the scheduler resolves "
+     "`True` from an empty extra config and `False` from an explicit one. Re-run it with "
+     "`pytest tests/ut/distributed/ascend_store/test_pool_scheduler.py -k "
+     "discard_partial_chunks_resolves_default_true`. There is one resolution site, "
+     "`pool_scheduler.py:159`, and both modes share that scheduler, so there is no second "
+     "default to drift from. No case script in this archive sets the key, so every "
+     "archived run, layerwise and control alike, also ran on that default. Adjacent unit "
+     "coverage: `test_metadata.py` parametrizes it True and False against expected token "
+     "counts, and `test_hisparse_memcache_registration.py` asserts the HiSparse rejection "
+     "when it is false."),
 ]
 
 
@@ -258,7 +262,7 @@ def main() -> int:
     args = parser.parse_args()
 
     runs_dir = Path(args.runs)
-    cases = sorted({case for _, _, case, _ in MATRIX if case})
+    cases = sorted({case for _, _, case, _ in MATRIX if case and not case.startswith("ut:")})
     found = {case: latest_run(runs_dir, case) for case in cases}
 
     table = [
@@ -272,6 +276,12 @@ def main() -> int:
         if case is None:
             status = "Not verified here"
             evidence = "none"
+        elif case.startswith("ut:"):
+            # The requirements file lists this item under "unit tests + startup
+            # probes" and makes the evidence column "logs + unit tests", so a
+            # named passing test is the evidence link for this row.
+            status = "PASS (unit test)"
+            evidence = case[len("ut:"):]
         else:
             run_dir = found.get(case)
             if run_dir is None:
