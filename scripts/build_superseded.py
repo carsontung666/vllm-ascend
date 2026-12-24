@@ -16,6 +16,12 @@ from pathlib import Path
 # (regex over the directory name, authoritative run, reason). Order matters:
 # the first match wins, so put specific rules before general ones.
 RULES: list[tuple[str, str, str]] = [
+    (r"^20261224T033632Z-B7-STACKED-NSPROBE$", "`20261224T033729Z-B7-STACKED-NSPROBE`",
+     "Harness error, not a product result. The namespace probe was launched with "
+     "`PYTHONPATH=/evidence/scripts`, which replaced the container's CANN paths instead of extending "
+     "them, so the case died early with `ModuleNotFoundError: No module named 'tests'`. The case "
+     "script already puts its own scripts directory on the subprocess path, so the override was "
+     "unnecessary; the re-run sets only `LW_NS_PROBE=1`."),
     (r"^20261224T000741Z-B7-DCP-MLA2-REBASE$", "`20261224T000827Z-B7-DCP-MLA2-REBASE`",
      "The first run after the container was moved to the PR commit. It died before serving: "
      "`ImportError: cannot import name '_build_info' from 'vllm_ascend'`. `_build_info.py` and "

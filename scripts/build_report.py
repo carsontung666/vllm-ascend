@@ -199,7 +199,19 @@ MATRIX: list[tuple[str, str, str | None, str]] = [
      "the Mooncake layerwise page documents stacked PCP, which this run contradicts. The "
      "measurements support neither file as written. An earlier attempt on the default "
      "Qwen3-0.6B never started, because vLLM refuses DCP on GQA and MQA models; that run "
-     "is `B7-STACKED`."),
+     "is `B7-STACKED`. The cause is now located and measured, in three further runs "
+     "(`B7-STACKED-NSPROBE`, `B7-STACKED-NSIDENT`, `B7-STACKED-NSPARTS`) using "
+     "`scripts/lw_ns_probe.py`: the scheduler and the eight workers derive two different "
+     "layerwise key namespaces, `mooncake-cp-v1:1355c520...` against "
+     "`mooncake-cp-v1:e9053aae...`, so every key differs by its `@layout:` suffix and the "
+     "all-present hit check matches nothing. Per-component hashing isolates the field: "
+     "`cache_hash`, `group_block_sizes` and `n_groups` agree across all nine processes, "
+     "while `model_hash` is `5cdf7374...` in the scheduler and `7536b7bd...` in every "
+     "worker. `hash_config(model_config)` is not process-stable, and the pin that exists "
+     "to compensate, `_ascend_cp_pool_model_hash`, is set only in "
+     "`vllm_ascend/models/deepseek_v41/cache_config.py:96`. DeepSeek V4.1 therefore works "
+     "and every other model silently pools nothing, which is also why the four-card test "
+     "that covers this path does not catch it."),
     ("Parallelism", "KVPP with `load_async=false`", "A-KVPP-MLA-RB",
      "`--additional-config {\"enable_kvpp\":true}` on an MLA config: layerwise load=192 "
      "save=192, 3 keys at 589824 bytes, external +384, local 0, control CONTROL-OK. Scope "

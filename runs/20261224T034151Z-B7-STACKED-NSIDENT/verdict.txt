@@ -1,0 +1,6 @@
+case: B7-PARALLEL  model: /evidence/models/mla-tiny4  backend: mooncake
+run : /evidence/runs/20261224T034151Z-B7-STACKED-NSIDENT
+-------------------------------------------------------------------------------------
+stacked_pcp_dcp  FAIL     flags=--tensor-parallel-size 4 --prefill-context-parallel-size 2 --decode-context-parallel-size 2 load=5450 save=5449 keys=0.0->6.0 external=+0.0 local=0.0 warm==cold:True  | fetch external=+0.0 local=0.0
+-------------------------------------------------------------------------------------
+OVERALL: FAIL (stacked_pcp_dcp)
