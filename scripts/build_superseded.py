@@ -185,8 +185,11 @@ def main() -> int:
         "",
         f"{len(dirs)} superseded run directories, all accounted for above.",
         "",
-        "Every superseded archive still holds its raw `result.json`, so re-running the",
-        "judge script against it reproduces the verdict recorded at the time.",
+        "Every superseded archive that got far enough to measure something still holds",
+        "its raw `result.json`, so re-running the judge script against it reproduces the",
+        "verdict recorded at the time. Four do not, because the run died before writing",
+        "one; one of those has a judge traceback as its `verdict.txt`, which is what that",
+        "failure looks like. They are kept so the count of attempts stays honest.",
         "",
     ]
     Path(args.out).write_text("\n".join(lines), encoding="utf-8")

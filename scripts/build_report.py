@@ -50,14 +50,14 @@ MATRIX: list[tuple[str, str, str | None, str]] = [
     ("Attention", "`sfa_v1` representative model", "A-SFA-V32-RB",
      "Layerwise save and load on an SFA model, with the backend named in the log: "
      "`ASCEND_SFA` on 4 attention layers and `ASCEND_SFA_INDEXER` on 8, so this is not an "
-     "MLA fallback wearing a sparse config. load=260 save=260, pool keys 0 -> 3 at 720896 "
+     "MLA fallback wearing a sparse config. load=192 save=192, pool keys 0 -> 3 at 720896 "
      "bytes each, external hits +384, local 0. The control at `use_layerwise=false` reaches "
      "the same key count and byte size. The indexer `k_cache` entries also cover the "
      "sparse non-AttentionSpec cache row. `deepseek_v41` is not a registered model type; "
      "the registered sparse types are `deepseek_v32` and `deepseek_v4`, and this probe "
      "uses `deepseek_v32`."),
     ("Attention", "GLM MoE DSA representative model", "A-GLMDSA-RB",
-     "Layerwise save and load on `AscendGlmMoeDsaForCausalLM`: load=364 save=364, keys "
+     "Layerwise save and load on `AscendGlmMoeDsaForCausalLM`: load=272 save=272, keys "
      "0 -> 3 at 720896 bytes, external +384, local 0, control CONTROL-OK. Counted as a "
      "second model for the SFA row, not as DSA evidence: the log shows this build selects "
      "`ASCEND_SFA` and `ASCEND_SFA_INDEXER` for it, not a separate DSA backend."),
@@ -86,7 +86,7 @@ MATRIX: list[tuple[str, str, str | None, str]] = [
      "column belongs to that run's reader leg, covered on the hybrid row. The Qwen3-Next "
      "probe runs 6 `GDN_ATTN` layers "
      "(`model.layers.[0-2, 4-6].linear_attn`) beside 2 `CUSTOM` attention layers, and the "
-     "layerwise worker's save hook fired 360 times with 16 keys landing in the pool, so "
+     "layerwise worker's save hook fired 400 times with 16 keys landing in the pool, so "
      "GDN layers take part in the pooled layerwise path. The trace aggregates per "
      "connector method rather than per layer, so a GDN-only count cannot be separated out. "
      "QSA and KDA have no run here: QSA needs a `qwen4_exp` checkpoint and KDA a Kimi or "
@@ -103,9 +103,9 @@ MATRIX: list[tuple[str, str, str | None, str]] = [
      "(prefix caching off, therefore a warm hit can only be a pool read) is unavailable "
      "here. The substitute control was a second fresh instance on the same pool. It "
      "credits 0 external hits although its keys are identical to the stored ones: it "
-     "re-puts 20 items and `master_key_count` does not move. The same result appears on a "
-     "non-hybrid MLA model with prefix caching on and off (runs `X-XINST-MLA`, "
-     "`X-XINST-MLA-NOPC`), so this is not a hybrid property and not a layerwise one, since "
+     "re-puts 16 items, matching its 16 keys, and `master_key_count` does not move. The same result appears on a "
+     "non-hybrid MLA model with prefix caching on and off (runs `X-XINST-MLA-RB`, "
+     "`X-XINST-MLA-NOPC-RB`, 20 keys each), so this is not a hybrid property and not a layerwise one, since "
      "the `use_layerwise=false` legs behave the same. Cross-instance reuse proper goes "
      "through the producer and consumer role pair, which the HDK 25.5.1 `kv_consumer` "
      "guard blocks on this host, recorded on the roles row. An earlier attempt, "
@@ -121,7 +121,7 @@ MATRIX: list[tuple[str, str, str | None, str]] = [
      "`model.layers.[4].mtp_block.self_attn.mla_attn` and `ASCEND_SFA_INDEXER` on that "
      "block's two indexer caches, alongside the 4 main layers. Its KV reaches the pool: "
      "`bytes_per_key` is 901120 against 720896 for the same model without the draft layer, "
-     "a ratio of exactly 5/4. load=442 save=441, external +384, local 0, control "
+     "a ratio of exactly 5/4. load=290 save=290, external +384, local 0, control "
      "CONTROL-OK. The earlier `A-MTP` run in this archive also passed but is not cited, "
      "because its config carried no draft layer and the speculative flag changed nothing."),
     ("Cache layout", "HiSparse + layerwise rejected", "C-REJECT-ALL-RB",
@@ -140,7 +140,7 @@ MATRIX: list[tuple[str, str, str | None, str]] = [
      "of the model types the reuse registry carries. The layout engaged rather than being "
      "skipped, and the worker says so: `Layerwise reuse uses one 25721929728-byte device "
      "backing; independent layers=[0]`. The key scheme differs from the same model without "
-     "reuse, 51 keys against 3, and the hook count drops from 364 to 192 because the "
+     "reuse, 51 keys against 3, and the hook count drops from 272 to 236 because the "
      "buffers are shared. External hits +384, local 0, control CONTROL-OK. The count must "
      "stay strictly below the eligible layer count or `plan_layerwise_cache_reuse` returns "
      "None and the layout is skipped silently."),
@@ -166,7 +166,7 @@ MATRIX: list[tuple[str, str, str | None, str]] = [
      "host for every layerwise leg they control for. In the earlier round these controls "
      "were themselves degraded at +384, which is what made that round unreadable"),
     ("Parallelism", "DCP with matching sizes", "B7-DCP-MLA2-REBASE",
-     "leg `dcp2` at TP=2 with DCP=2 on an MLA config: load=1263 save=1263, 6 keys, 768 "
+     "leg `dcp2` at TP=2 with DCP=2 on an MLA config: load=1384 save=1384, 6 keys, 768 "
      "external hit tokens, 0 local, and the warm answers match the cold ones. The earlier "
      "attempt in `B7-PARALLEL-ROCE` was BLOCKED for a reason that belongs to the probe "
      "model, not to this patch: vLLM refuses DCP on GQA and MQA models with this attention "
@@ -181,21 +181,28 @@ MATRIX: list[tuple[str, str, str | None, str]] = [
      "which otherwise splits 14/14. The partition is not assumed: the run log records "
      "`num_layers=13` and `num_layers=15`, one per stage, and `leg.json` records the "
      "environment variable. 18 keys, 1152 external hit tokens, 0 local"),
-    ("Parallelism", "stacked PCP", "B7-STACKED-MLA2-RB",
-     "Run, and the result is split. TP=4 with PCP=2 and DCP=2 starts on an MLA config and "
-     "the layerwise hooks fire hard, load=5519 save=5516, with 6 keys written. The warm "
-     "round then credits 0 external hits. The `use_layerwise=false` control on the same "
-     "geometry reads its 6 keys back at +768 external hits, so the host and the geometry "
-     "are fine and only the layerwise read is missing. Scope this carefully: the support "
-     "matrix row about PCP and DCP sizes is about matching sizes across a prefill and a "
-     "decode instance, not about stacking both inside one instance, and the design docs "
-     "scope stacking to Ascend 950. PCP on its own with layerwise does read back, at "
-     "+1152 in `B7-PARALLEL-ROCE` leg `pcp2`. An earlier attempt on the default "
+    ("Parallelism", "PCP and DCP enabled together (documented unsupported)", "B7-STACKED-MLA2-RB",
+     "This row changed the PR. TP=4 with PCP=2 and DCP=2 starts on an MLA config and the "
+     "layerwise hooks fire hard, load=5382 save=5379, with 6 keys written, and then the "
+     "warm round credits 0 external hits. The `use_layerwise=false` control on the same "
+     "geometry reads its 6 keys back at +768, so the host and the geometry are fine and "
+     "only the layerwise read is missing. It reproduced on both bases. Nothing is raised "
+     "and nothing is logged: pooling just stops, which is the worst shape for an operator. "
+     "The PR originally carried one row reading `PCP / DCP with matching sizes across P/D: "
+     "Supported`, which this run makes an over-claim, so the matrix now splits it into PCP "
+     "or DCP alone (Supported, evidenced by `pcp2` at +1152 in B7-PARALLEL-GQA-RB and by "
+     "B7-DCP-MLA2-REBASE at +768) and the two together (Not supported), with a bullet "
+     "telling operators who need both to set `use_layerwise=false`. That also settles a "
+     "standing conflict in two files neither of which this PR touches, so the ruling is "
+     "the maintainers': `feature_matrix.md:45` restricts block-key layerwise to "
+     "`prefill_context_parallel_size=1`, which the passing `pcp2` leg contradicts, while "
+     "the Mooncake layerwise page documents stacked PCP, which this run contradicts. The "
+     "measurements support neither file as written. An earlier attempt on the default "
      "Qwen3-0.6B never started, because vLLM refuses DCP on GQA and MQA models; that run "
      "is `B7-STACKED`."),
     ("Parallelism", "KVPP with `load_async=false`", "A-KVPP-MLA-RB",
-     "`--additional-config {\"enable_kvpp\":true}` on an MLA config: layerwise load=241 "
-     "save=241, 3 keys at 589824 bytes, external +384, local 0, control CONTROL-OK. Scope "
+     "`--additional-config {\"enable_kvpp\":true}` on an MLA config: layerwise load=192 "
+     "save=192, 3 keys at 589824 bytes, external +384, local 0, control CONTROL-OK. Scope "
      "this to what it shows. vLLM's resolved arguments carry `enable_kvpp: True`, so the "
      "flag is accepted and kept, and case R10 in `C-REJECT-ALL` shows the same flag "
      "reaching the validator, because KVPP together with DCP is refused and the error "

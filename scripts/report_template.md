@@ -7,43 +7,37 @@ with the reason, instead of being claimed either way.
 
 ## 1. Code under test
 
-The runs use the nightly image's vLLM-Ascend checkout with this PR's source
-diff applied on top, so the code is pinned by a commit plus a patch:
+The runs check out this PR's commit itself. There is no base-plus-patch step,
+because an earlier round did it that way and the result had to be thrown out.
 
-- vLLM-Ascend base: `bb0a34b9b` ("[BugFix][EPLB] Match flattened DeepGEMM expert weights with ND receive buffers (#26300)")
-- Patch: `scripts/pr26704-source.patch`, the `vllm_ascend/` part of
-  `git diff origin/main..layerwise-contract-14144` (3 files, 52 insertions, 20
-  deletions). Docs, tests and the recipe are excluded because they do not
-  affect the running code.
+- vLLM-Ascend: `25b6d155ccac73f66336e8c298fe0cd56fef193c`, the PR commit, with
+  `git status --porcelain -- vllm_ascend` empty at the start of every run.
 - vLLM: `4cc0dd4c` (v0.35.0)
+- `scripts/pr26704-source.patch` is kept as the readable diff against the base
+  `bfb72e00`, with both commit ids in its header. It is not how the runs were
+  built.
 
-Each run archives the live `git diff` of the checkout and the patch's sha256 in
-`env_snapshot.txt`, so the exact code can be reconstructed from the archive.
+The first round measured `bb0a34b9b` with the change applied as a patch. The PR
+sits on `bfb72e00`, and six upstream commits touched the three files this PR
+edits in that span: `96e218c8` (#27136, which batches Mooncake layerwise GETs
+and prefetches the first layer, the same machinery this PR changes), `b876a9af`,
+`f97d7350`, `ba03c13f`, `957536a3` and `2c3618a0`. The file-level gap is
+`layerwise/pool_worker.py` +175/-51, `shared_transfer.py` +53/-31 and
+`layerwise_cache_layout.py` -36.
 
-The branch moved on after these runs, in two ways, and both are stated here so
-that nothing about the provenance has to be taken on trust.
+An earlier version of this section claimed the three files were byte-identical
+across the rebase. That is true only of the last hop, not of the gap that
+matters, so the claim was wrong and the runs it defended are superseded. Every
+verdict reproduced on the PR commit, but the counts moved, which is why the
+re-run was necessary rather than cosmetic: `dcp2` went from load=1263 to 1384,
+SFA from 260 to 192, and the prefetch A/B reversed sign.
 
-First, a docstring. `parse_layerwise_prefetch_layers` had its docstring
-tightened to state the accepted string form more precisely. The measured code
-carries the older wording. No behaviour changed: diffing the archived patch
-against the branch's `vllm_ascend/` diff shows only those comment lines.
-
-Second, a rebase. The branch was rebased onto upstream `main` after the runs
-finished, so the PR's base is newer than the base the runs measured. Two checks
-establish that the evidence still describes the code in the PR:
-
-- The three source files this PR touches are byte-identical before and after the
-  rebase. `git show <pre>:<file> | sha256sum` matches `git show HEAD:<file> |
-  sha256sum` for `layerwise_cache_layout.py`, `pool_worker.py` and
-  `shared_transfer.py`.
-- Across the commits `main` gained in that span, the only one touching
-  `vllm_ascend/distributed/kv_transfer/` is `8dda02e4`, and it changes
-  `kv_offload/native/cpu_npu.py` and `kv_offload/native/npu.py`. That is the
-  `kv_offload` subtree, not `ascend_store`, so it is not on any path these runs
-  exercise.
-
-Re-running everything against the new base would be the only way to remove the
-gap entirely. It was not done, and these two checks are offered in its place.
+Each run's `env_snapshot.txt` records the commit, the tree-state check, the
+inventory of shipped `.so` files and whether the CANN custom ops are
+registered. The last three exist because replacing the source tree once deleted
+roughly 1100 build artifacts the image ships and git does not track, which
+breaks the SFA-family models in a way no verdict line would reveal. Four runs
+made in that state are under `runs/superseded/`, two of which had passed.
 
 ## 2. Instrumentation
 
@@ -135,15 +129,21 @@ ones a reviewer is most entitled to distrust.
 - **`dsa_v41_flashmla`.** Needs the A5 packed-cache capability and Ascend 950.
   This host is A2.
 
-**Not run in this round, but not blocked either**
+**Run since that list was written**
 
-- **SFA, DSA, MTP, QSA and the positive buffer-reuse row.** Each is reachable
-  with a config-only model directory and `--load-format dummy`, the same
-  technique the MLA and hybrid rows use, because the KV-pool path moves bytes and
-  never reads a weight value. They were not built and run here, so no evidence is
-  claimed for them.
-- **Stacked PCP.** Accepted at configuration time on 4 of this host's 8 cards,
-  so it is worth running; the design docs scope stacking to Ascend 950.
+SFA, MTP, the positive buffer-reuse row and stacked PCP were all listed here as
+not run. They have since been built with config-only model directories and
+`--load-format dummy` and are in section 4 with their run directories. Two
+qualifications on that:
+
+- **QSA** still has no run, here or in the four-card suite, so the matrix row
+  that covers it carries no evidence specific to QSA.
+- **Stacked PCP with DCP** was run and it fails, which changed the PR. An
+  earlier revision of this report said the design docs scope stacking to Ascend
+  950. No document says that, and the claim was unfounded: the design doc at
+  `context_parallel.md:63` says "MLA and SFA implement both stacked layouts"
+  with no device qualifier, which is why the failing run is a finding rather
+  than an out-of-scope configuration.
 
 **Corrected since the previous revision**
 
