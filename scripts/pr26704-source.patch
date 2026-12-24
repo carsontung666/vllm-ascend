@@ -1,5 +1,15 @@
+# Source change under test for issue #14144 / PR #26704.
+# Base commit:    bfb72e00ac98fc665cffaf53376b9aca4f40d3c1
+# PR commit:      25b6d155ccac73f66336e8c298fe0cd56fef193c
+# Generated:      2026-12-24T00:24:07Z
+# Reproduce with: git checkout 25b6d155ccac73f66336e8c298fe0cd56fef193c
+#
+# The container used for every run archived under runs/ with a -RB suffix
+# checks out the PR commit itself, so this patch is the diff that commit
+# carries, not a patch applied on top of an older base.
+#
 diff --git a/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/layerwise_cache_layout.py b/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/layerwise_cache_layout.py
-index 88c55d69..76c115ce 100644
+index 88c55d69..123330dc 100644
 --- a/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/layerwise_cache_layout.py
 +++ b/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/layerwise_cache_layout.py
 @@ -202,12 +202,10 @@ class LayerwiseCacheConfig:
@@ -19,19 +29,15 @@ index 88c55d69..76c115ce 100644
  
          independent_value = extra_config.get(_INDEPENDENT_LAYERS) if extra_config else None
          if independent_value is None:
-@@ -259,6 +257,31 @@ def _parse_int_config(value: Any, name: str) -> int:
+@@ -259,6 +257,27 @@ def _parse_int_config(value: Any, name: str) -> int:
          raise TypeError(f"{name} must be an integer, got {value!r}") from err
  
  
 +def parse_layerwise_prefetch_layers(value: Any, *, default: int) -> int:
-+    """Resolve ``layerwise_prefetch_layers`` for every layerwise path.
++    """Resolve ``layerwise_prefetch_layers`` for both planes, stricter than ``int()``.
 +
-+    Accepts a positive ``int`` or, for legacy string configs, a string of
-+    ASCII digits only. That is narrower than ``int()``: a sign, underscore
-+    separators and non-ASCII digits are rejected, so the accepted set is the
-+    one a config file is expected to carry. Bool, float, empty strings, zero
-+    and negatives are rejected here too, so that an invalid value never
-+    reaches a transfer thread; the resolved default is validated the same way.
++    Strings must be ASCII digits, so a sign, underscores and non-ASCII digits
++    are refused. The resolved default is validated the same way.
 +    """
 +    if value is None:
 +        value = default
@@ -52,7 +58,7 @@ index 88c55d69..76c115ce 100644
      kv_cache_config: KVCacheConfig,
  ) -> dict[str, KVCacheSpec]:
 diff --git a/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py b/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py
-index a1546a26..4da06454 100644
+index a1546a26..17588507 100644
 --- a/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py
 +++ b/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py
 @@ -31,7 +31,7 @@ from vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.attention_fence im
@@ -72,7 +78,7 @@ index a1546a26..4da06454 100644
  )
  from vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.layerwise.metadata import (
      LayerBlockRange,
-@@ -124,11 +125,20 @@ class LayerwiseKVPoolWorker(BaseKVPoolWorker):
+@@ -124,11 +125,19 @@ class LayerwiseKVPoolWorker(BaseKVPoolWorker):
          self._init_layerwise_config()
  
      def _init_kv_transfer_config(self, vllm_config, extra_config, use_layerwise, kv_cache_config) -> None:
@@ -88,23 +94,19 @@ index a1546a26..4da06454 100644
 +                    f"Backend {backend_name!r} does not support layerwise KV pooling: "
 +                    f"unsupported layerwise_data_plane={self.layerwise_data_plane!r}"
 +                )
-+            # Validate the user value before the base init reaches the
-+            # backend; each branch of _init_layerwise_config resolves its
-+            # own default later.
++            # Reject a bad value before _init_backend; the default each
++            # branch resolves later is validated there.
 +            parse_layerwise_prefetch_layers(extra_config.get("layerwise_prefetch_layers"), default=1)
          self.use_block_key_layerwise = self.layerwise_data_plane == "block_key"
          self.use_layerwise_transfer = self.layerwise_data_plane == "gva"
          self.has_shared_kv = has_shared_kv_sources(vllm_config)
-@@ -374,17 +384,17 @@ class LayerwiseKVPoolWorker(BaseKVPoolWorker):
+@@ -374,17 +383,14 @@ class LayerwiseKVPoolWorker(BaseKVPoolWorker):
              )
              self.num_prefetch_layers = layerwise_settings.num_prefetch_layers
          else:
 -            self.num_prefetch_layers = 2
-+            # Supported non-GVA key-based layerwise without buffer reuse
-+            # submits one layer ahead by default. With a reuse layout the
-+            # first branch applies min(layerwise_num_shared_buffers, 8) on
-+            # either data plane, and the GVA branch derives its default from
-+            # the stage layer count.
++            # Block-key without a reuse layout submits one layer ahead; the
++            # two branches above resolve their own defaults.
 +            self.num_prefetch_layers = 1
              if self.use_layerwise:
 -                prefetch_layers = self._extra_config.get("layerwise_prefetch_layers", 2)

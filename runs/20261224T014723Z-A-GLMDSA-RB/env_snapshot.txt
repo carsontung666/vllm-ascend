@@ -1,0 +1,128 @@
+=== captured_utc ===
+2026-12-24T01:47:23Z
+=== host ===
+Linux <host> 5.10.0-136.12.0.86.r1526_92.hce2.aarch64 #1 SMP Tue Mar 26 03:00:47 UTC 2024 aarch64 aarch64 aarch64 GNU/Linux
+=== driver ===
+Version=25.5.1
+ascendhal_version=7.35.23
+aicpu_version=1.0
+tdt_version=1.0
+log_version=1.0
+prof_version=2.0
+dvppkernels_version=1.1
+tsfw_version=1.0
+Innerversion=V100R001C23SPC006B220
+compatible_version=[V100R001C19],[V100R001C20],[V100R001C21],[V100R001C22],[V100R001C23]
+compatible_version_fw=[7.0.0,8.9.9]
+package_version=25.5.1
+=== ascend_install ===
+UserName=HwHiAiUser
+UserGroup=HwHiAiUser
+Firmware_Install_Type=full
+Firmware_Install_Path_Param=/usr/local/Ascend
+Driver_Install_Type=full
+Driver_Install_Path_Param=/usr/local/Ascend
+Driver_Install_For_All=yes
+Driver_Install_Mode=normal
+Driver_Install_Status=complete
+=== npu ===
++------------------------------------------------------------------------------------------------+
+| npu-smi 25.5.1                   Version: 25.5.1                                               |
++---------------------------+---------------+----------------------------------------------------+
+| NPU   Name                | Health        | Power(W)    Temp(C)           Hugepages-Usage(page)|
+| Chip                      | Bus-Id        | AICore(%)   Memory-Usage(MB)  HBM-Usage(MB)        |
++===========================+===============+====================================================+
+| 0     910B3               | OK            | 96.4        38                0    / 0             |
+| 0                         | 0000:C1:00.0  | 0           0    / 0          3458 / 65536         |
++===========================+===============+====================================================+
+| 1     910B3               | OK            | 92.8        37                0    / 0             |
+| 0                         | 0000:C2:00.0  | 0           0    / 0          3456 / 65536         |
++===========================+===============+====================================================+
+| 2     910B3               | OK            | 94.2        36                0    / 0             |
+| 0                         | 0000:81:00.0  | 0           0    / 0          3451 / 65536         |
++===========================+===============+====================================================+
+| 3     910B3               | OK            | 96.1        37                0    / 0             |
+| 0                         | 0000:82:00.0  | 0           0    / 0          3452 / 65536         |
++===========================+===============+====================================================+
+| 4     910B3               | OK            | 96.3        41                0    / 0             |
+| 0                         | 0000:01:00.0  | 0           0    / 0          3451 / 65536         |
++===========================+===============+====================================================+
+| 5     910B3               | OK            | 90.7        41                0    / 0             |
+| 0                         | 0000:02:00.0  | 0           0    / 0          3451 / 65536         |
++===========================+===============+====================================================+
+| 6     910B3               | OK            | 92.0        41                0    / 0             |
+| 0                         | 0000:41:00.0  | 0           0    / 0          3450 / 65536         |
++===========================+===============+====================================================+
+| 7     910B3               | OK            | 93.8        41                0    / 0             |
+| 0                         | 0000:42:00.0  | 0           0    / 0          3454 / 65536         |
++===========================+===============+====================================================+
++---------------------------+---------------+----------------------------------------------------+
+| NPU     Chip              | Process id    | Process name             | Process memory(MB)      |
++===========================+===============+====================================================+
+| No running processes found in NPU 0                                                            |
++===========================+===============+====================================================+
+| No running processes found in NPU 1                                                            |
++===========================+===============+====================================================+
+| No running processes found in NPU 2                                                            |
++===========================+===============+====================================================+
+| No running processes found in NPU 3                                                            |
+=== npu count (torch) ===
+8
+=== pip (vllm / torch / mooncake) ===
+mooncake-transfer-engine-npu             0.3.14.post1
+torch                                    2.13.0+cpu
+torch_npu                                2.13.0.post1
+torchaudio                               2.11.0+cpu
+torchvision                              0.28.0+cpu
+vllm                                     0.35.0+empty                   /vllm-workspace/vllm
+vllm_ascend                              0.30.0.post2.dev163+g5cb3ae89a
+=== vllm commit ===
+4cc0dd4c [CI] Fix DeepSeek-V2-Lite EPLB and >50GB DeepSeek-V4.1 Xet downloads under pod isolation (#72261)
+=== vllm-ascend base commit ===
+25b6d155c docs: correct the layerwise matrix and tighten the contract notes
+=== vllm-ascend tree state (must be clean: the runs measure the commit itself) ===
+=== shipped binaries inside the package (image artifacts, untracked by git) ===
+/vllm-workspace/vllm-ascend/vllm_ascend/_cann_ops_custom/vendors/custom_transformer/op_api/lib/libcust_opapi.so
+/vllm-workspace/vllm-ascend/vllm_ascend/_cann_ops_custom/vendors/custom_transformer/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/libcust_opmaster_rt2.0.so
+/vllm-workspace/vllm-ascend/vllm_ascend/_cann_ops_custom/vendors/custom_transformer/op_impl/ai_core/tbe/op_tiling/liboptiling.so
+/vllm-workspace/vllm-ascend/vllm_ascend/_cann_ops_custom/vendors/custom_transformer/op_impl/cpu/aicpu_kernel/impl/libtransformer_aicpu_kernels.so
+/vllm-workspace/vllm-ascend/vllm_ascend/_cann_ops_custom/vendors/custom_transformer/op_proto/lib/linux/aarch64/libcust_opsproto_rt2.0.so
+/vllm-workspace/vllm-ascend/vllm_ascend/lib/libvllm_ascend_kernels.so
+/vllm-workspace/vllm-ascend/vllm_ascend/libengram_hixl.so
+/vllm-workspace/vllm-ascend/vllm_ascend/libvllm_ascend_kernels.so
+/vllm-workspace/vllm-ascend/vllm_ascend/vllm_ascend_C.cpython-312-aarch64-linux-gnu.so
+=== custom op registration ===
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+_C_ascend.npu_sparse_flash_attention: True
+=== vllm-ascend working tree (patch under test) ===
+?? runtime/
+=== applied patch sha256 ===
+ecfc393352f87e1150079e7653002b0c729d52007d3cfe3c6d16b562913fec0e  /evidence/scripts/pr26704-source.patch
+=== applied patch diff (live) ===
+=== verification scripts sha256 ===
+58cba5cac9cf20d886b10622a4a4901dc1459649b70f70bf9e803df0b6b4ae61  /evidence/scripts/build_report.py
+8046b0c08c47437d9dc67002e5086b5610543b58c1df7ff2d61563471095d5ce  /evidence/scripts/case_attention_family.py
+247ed74765f044164c2a82cd7b57471301fc8eed55c1f61a285d8d2566c71fa5  /evidence/scripts/case_gqa_layerwise.py
+50e158ac3b7bf0652b27072c8ea218826e10939801483f5b9b2c4347e49689bc  /evidence/scripts/case_hybrid_xinstance.py
+6d406ae0406ac78c98ffba2fb1b86e1be0d41b43997a35d8abba5aedaa5595e7  /evidence/scripts/case_memcache.py
+764ff94b3cb7e6a2e0e9a66ae95127120e057f491f0bcf2880111c955d4fe3e2  /evidence/scripts/case_parallel.py
+1d13fa3a3920dd4e93b562ec536cd96d2cd2f53c76f107e82cf6c13bca328fe9  /evidence/scripts/case_prefetch_ab.py
+78f286d182d9cdb4f9a27f3bda304d715cf8a7a64c23091bfb4c8c620c5fb517  /evidence/scripts/case_rejections.py
+304335a79568272d3e9d8473b8cd02907a1583433984da2be39d450ec26335a0  /evidence/scripts/case_roles.py
+eb11287adadd828bc40d3c43c5f551d15b66cf046eca4322df8a54cd8355c392  /evidence/scripts/judge_attention_family.py
+5bba9a61737af1b67930296d9c435583a1b5ae7696c0108675810950d60b56f3  /evidence/scripts/judge_gqa.py
+38df09a77af87a1ac5e221f0c9f6afacd3f64a0c17f9e4c4f3d551546522b78f  /evidence/scripts/judge_hybrid_xinstance.py
+d05c4325141d0384ad95bad19e2e2de7251998182ef163cf2ce79d9fa6673125  /evidence/scripts/judge_memcache.py
+aaea9fe736bcaf3e953fea80f58b8eaf683510bdb402eba6982ce602cce57de2  /evidence/scripts/judge_parallel.py
+6dcf6c300c7d2858dcf1bdb0bf9d0d4866e9a86c684cadaa7e7b3dcc9ee53576  /evidence/scripts/judge_prefetch_ab.py
+5a373c856b91a0373c8aa2b2523fffe5818253e813e15b9e5ae735b1c970890b  /evidence/scripts/judge_rejections.py
+fd8da49d4cf6fc3741df4e6c74e84fb6f7730d0a3047dc1efc33a12d8b15a509  /evidence/scripts/judge_roles.py
+1fd883b045f3cbe211c59e7bd1c5c2868693c708301f632b2bbbe953f9763390  /evidence/scripts/lw_hook_trace.py
+08be21573e7f3658fd2e8d215cafe8085ed076e5a0be5507a4323a55d825619e  /evidence/scripts/lw_reject_probe.py
+f46266860bc5fa9bce594d5328d5a3bf94d97e4b0a88be5d7caec1d4fe2a30b6  /evidence/scripts/make_model_config.py
+59e6f65c561dc45e64fe5e0678857f90a64f0d9ce5fcb6237f380472621ff9a3  /evidence/scripts/probe_r11.py
+bf511fcb9ebc7df72605e4a739e0fc36456c27ee0ff163566c406782a53cebf9  /evidence/scripts/sanitize_artifacts.py
+4119245904600972f88fe5f8e4e399cb79d9747b6778432bb23de0895c9935ed  /evidence/scripts/sitecustomize.py

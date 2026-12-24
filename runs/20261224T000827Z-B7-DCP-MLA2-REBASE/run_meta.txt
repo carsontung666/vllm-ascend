@@ -1,0 +1,6 @@
+case_name=B7-DCP-MLA2-REBASE
+case_script=case_parallel.py
+case_exit=0
+judge_script=judge_parallel.py
+judge_exit=0
+finished_utc=2026-12-24T00:11:57Z

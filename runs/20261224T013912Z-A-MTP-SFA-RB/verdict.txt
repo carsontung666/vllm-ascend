@@ -1,0 +1,8 @@
+case: A-ATTENTION-FAMILY  family: mtp  model: /evidence/models/sfa-mtp4  load_format: dummy
+flags: --speculative-config {"method":"mtp","num_speculative_tokens":1}
+run : /evidence/runs/20261224T013912Z-A-MTP-SFA-RB
+------------------------------------------------------------------------------------------
+layerwise     PASS          load=290 save=290 keys=0.0->3.0 bytes_per_key=901120 external=+384.0 local=0.0 output_checked=False
+nonlayerwise  CONTROL-OK    use_layerwise=false; keys=3.0 bytes_per_key=901120 warm external hits=+384.0 local=0.0
+------------------------------------------------------------------------------------------
+OVERALL: PASS

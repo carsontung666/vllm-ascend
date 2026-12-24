@@ -1,0 +1,6 @@
+case_name=A-GQA-01-RB
+case_script=case_gqa_layerwise.py
+case_exit=0
+judge_script=judge_gqa.py
+judge_exit=0
+finished_utc=2026-12-24T00:19:53Z

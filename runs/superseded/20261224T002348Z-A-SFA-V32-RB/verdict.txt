@@ -1,0 +1,8 @@
+case: A-ATTENTION-FAMILY  family: sfa_v1  model: /evidence/models/sfa-tiny4  load_format: dummy
+flags: (none)
+run : /evidence/runs/20261224T002348Z-A-SFA-V32-RB
+------------------------------------------------------------------------------------------
+layerwise     BLOCKED       HTTPError: 500 Server Error: Internal Server Error for url: http://0.0.0.0:48203/v1/completions
+nonlayerwise  CONTROL-FAIL  HTTPError: 500 Server Error: Internal Server Error for url: http://0.0.0.0:59671/v1/completions
+------------------------------------------------------------------------------------------
+OVERALL: FAIL (nonlayerwise)

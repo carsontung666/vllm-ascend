@@ -1,0 +1,6 @@
+case_name=A-SFA-V32-RB
+case_script=case_attention_family.py
+case_exit=0
+judge_script=judge_attention_family.py
+judge_exit=1
+finished_utc=2026-12-24T00:27:15Z

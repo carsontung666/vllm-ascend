@@ -1,0 +1,6 @@
+case: B7-PARALLEL  model: Qwen/Qwen3-0.6B  backend: mooncake
+run : /evidence/runs/20261224T015528Z-B7-PP-UNEVEN-RB
+--------------------------------------------------------------------------------
+pp2_uneven  PASS     flags=--pipeline-parallel-size 2 load=5287 save=5286 keys=0.0->18.0 external=+1152.0 local=0.0 warm==cold:True
+--------------------------------------------------------------------------------
+OVERALL: PASS

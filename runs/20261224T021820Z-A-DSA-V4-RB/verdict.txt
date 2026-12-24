@@ -1,0 +1,8 @@
+case: A-ATTENTION-FAMILY  family: dsa_v1  model: /evidence/models/dsa4-tiny4  load_format: dummy
+flags: (none)
+run : /evidence/runs/20261224T021820Z-A-DSA-V4-RB
+------------------------------------------------------------------------------------------
+layerwise     BLOCKED       HTTPError: 500 Server Error: Internal Server Error for url: http://0.0.0.0:47923/v1/completions
+nonlayerwise  CONTROL-FAIL  HTTPError: 500 Server Error: Internal Server Error for url: http://0.0.0.0:34939/v1/completions
+------------------------------------------------------------------------------------------
+OVERALL: FAIL (nonlayerwise)
