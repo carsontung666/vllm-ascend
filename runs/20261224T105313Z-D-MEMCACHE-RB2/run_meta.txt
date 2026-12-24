@@ -1,0 +1,6 @@
+case_name=D-MEMCACHE-RB2
+case_script=case_memcache.py
+case_exit=0
+judge_script=judge_memcache.py
+judge_exit=0
+finished_utc=2026-12-24T11:00:17Z

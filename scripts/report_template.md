@@ -7,30 +7,48 @@ with the reason, instead of being claimed either way.
 
 ## 1. Code under test
 
-The runs check out this PR's commit itself. There is no base-plus-patch step,
-because an earlier round did it that way and the result had to be thrown out.
+The runs check out a commit of this PR itself. There is no base-plus-patch
+step, because an earlier round did it that way and the result had to be thrown
+out.
 
-- vLLM-Ascend: `25b6d155ccac73f66336e8c298fe0cd56fef193c`, the PR commit, with
-  `git status --porcelain -- vllm_ascend` empty at the start of every run.
-- vLLM: `4cc0dd4c` (v0.35.0)
-- `scripts/pr26704-source.patch` is kept as the readable diff against the base
-  `bfb72e00`, with both commit ids in its header. It is not how the runs were
-  built.
+- vLLM-Ascend: `7f7c9d501d7cc0c38d8da4e6a0cf091d9d68ad79`, with
+  `git status --porcelain -- vllm_ascend` empty at the start of every run. Each
+  run's `env_snapshot.txt` carries that commit line.
+- The PR head is `bb67daf242688a9ba4b838c64cdd55b04692beef`. It differs from
+  the measured commit only in documentation and the release-note fragment:
+  `git diff 7f7c9d50 bb67daf2 -- vllm_ascend/ tests/` is empty, so the runs
+  describe the head's runtime behaviour exactly.
+- Base: `origin/main` at `9ecf6dadebb553c73905a9c9cf133f2a444e7909`.
+- vLLM: `4cc0dd4c` (the commit inside the run container, as every
+  `env_snapshot.txt` records; the host checkout is a different commit and was
+  not what ran).
+- `scripts/pr26704-source.patch` is the readable product diff,
+  `git diff 9ecf6dad 7f7c9d50 -- vllm_ascend/`, with both commit ids in its
+  header. It is not how the runs were built.
 
-The first round measured `bb0a34b9b` with the change applied as a patch. The PR
-sits on `bfb72e00`, and six upstream commits touched the three files this PR
-edits in that span: `96e218c8` (#27136, which batches Mooncake layerwise GETs
-and prefetches the first layer, the same machinery this PR changes), `b876a9af`,
-`f97d7350`, `ba03c13f`, `957536a3` and `2c3618a0`. The file-level gap is
-`layerwise/pool_worker.py` +175/-51, `shared_transfer.py` +53/-31 and
-`layerwise_cache_layout.py` -36.
+This is the third measurement round, and the first two are superseded for
+reasons worth stating plainly.
 
-An earlier version of this section claimed the three files were byte-identical
-across the rebase. That is true only of the last hop, not of the gap that
-matters, so the claim was wrong and the runs it defended are superseded. Every
-verdict reproduced on the PR commit, but the counts moved, which is why the
-re-run was necessary rather than cosmetic: `dcp2` went from load=1263 to 1384,
-SFA from 260 to 192, and the prefetch A/B reversed sign.
+Round one measured `bb0a34b9b` with the change applied as a patch, while the PR
+then sat on `bfb72e00`. Six upstream commits touched the three files this PR
+edits in that span, including `96e218c8` (#27136, which batches Mooncake
+layerwise GETs and prefetches the first layer, the same machinery this PR
+changes). An earlier version of this section claimed those files were
+byte-identical across the rebase; that was true only of the last hop, not of
+the gap that mattered.
+
+Round two measured `25b6d155`, a commit of this PR on `bfb72e00`. It is
+superseded because the PR was rebased onto current `main`, and upstream had
+moved roughly +460/-628 lines across 21 files under
+`vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/` in between,
+including three "native KVCacheGroup" refactors (`97ad71f3`, `0a17db77`,
+`c6128413`). Those figures describe code that no longer exists.
+
+Every verdict has now reproduced in all three rounds. The counts move between
+rounds, which is the reason re-running was necessary rather than cosmetic:
+`dcp2` went 1263 -> 1384, SFA went 260 -> 192 -> 307, the stacked PCP+DCP run
+went 5382 -> 4839, and the prefetch A/B changed sign twice. Superseded runs are
+kept under `runs/superseded/` with the reason recorded.
 
 Each run's `env_snapshot.txt` records the commit, the tree-state check, the
 inventory of shipped `.so` files and whether the CANN custom ops are
@@ -126,8 +144,13 @@ ones a reviewer is most entitled to distrust.
   The refusal text is archived in B5-ROLES.
 - **Cross-node 1P1D.** One host, no second node. The decode side would also hit
   the HDK guard above.
-- **`dsa_v41_flashmla`.** Needs the A5 packed-cache capability and Ascend 950.
-  This host is A2.
+- **`dsa_v41_flashmla`.** The layout is selected only when the detected hardware
+  profile grants `DSV41_PACKED_CACHE`, and that capability is listed in one
+  profile, A5. `scripts/probe_flashmla_capability.py` asks this host and gets
+  `AscendDeviceType.A2` with `dsv41_packed_cache: false`, archived as
+  `X-FLASHMLA-CAP`. An earlier revision also claimed Ascend 950 and
+  TP=PP=PCP=DCP=1 were required; only the capability gate is verified, so the
+  rest is dropped.
 
 **Run since that list was written**
 

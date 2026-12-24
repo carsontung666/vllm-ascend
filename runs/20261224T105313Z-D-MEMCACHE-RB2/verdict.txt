@@ -1,0 +1,8 @@
+case: D-MEMCACHE  backend: memcache  protocol: host_tcp  model: Qwen/Qwen3-0.6B
+run : /evidence/runs/20261224T105313Z-D-MEMCACHE-RB2
+-----------------------------------------------------------------------------------------------
+layerwise          PASS          prefetch=default load=2600 save=2600 external=+384.0 queries=+567.0 local=0.0 warm==cold:True
+nonlayerwise       CONTROL-OK    use_layerwise=false; warm external hits=+384.0 queries=+567.0 local=0.0
+prefetch_override  PASS          prefetch=3 load=2559 save=2558 external=+384.0 queries=+567.0 local=0.0 warm==cold:True
+-----------------------------------------------------------------------------------------------
+OVERALL: PASS

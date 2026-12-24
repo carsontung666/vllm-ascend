@@ -1,0 +1,7 @@
+{
+  "capability_granted_by": "vllm_ascend/device/hardware_profile.py:588, inside the AscendDeviceType.A5 profile opened at :553",
+  "device_type": "AscendDeviceType.A2",
+  "dsv41_packed_cache": false,
+  "flashmla_reachable": false,
+  "gate": "vllm_ascend/models/deepseek_v41/cache_config.py:108,115,117 via uses_a5_packed_cache() at :60"
+}

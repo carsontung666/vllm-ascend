@@ -1,0 +1,6 @@
+case_name=X-XINST-MLA-RB2
+case_script=case_hybrid_xinstance.py
+case_exit=0
+judge_script=judge_hybrid_xinstance.py
+judge_exit=2
+finished_utc=2026-12-24T11:51:57Z

@@ -1,0 +1,13 @@
+case: B7-PARALLEL  model: Qwen/Qwen3-0.6B  backend: mooncake
+run : /evidence/runs/20261224T102345Z-B7-PARALLEL-GQA-RB2
+---------------------------------------------------------------------------------------
+pcp2               PASS     flags=--tensor-parallel-size 2 --prefill-context-parallel-size 2 load=21077 save=21075 keys=0.0->18.0 external=+1152.0 local=0.0 warm==cold:True
+pcp2_nonlayerwise  CONTROL-OK use_layerwise=false; keys=18.0 bytes_per_key=7340032 warm external hits=+1152.0 local=0.0
+pp2                PASS     flags=--pipeline-parallel-size 2 load=4781 save=4780 keys=0.0->18.0 external=+1152.0 local=0.0 warm==cold:True
+pp2_nonlayerwise   CONTROL-OK use_layerwise=false; keys=18.0 bytes_per_key=7340032 warm external hits=+1152.0 local=0.0
+tp1                PASS     flags=--tensor-parallel-size 1 load=5321 save=5321 keys=0.0->9.0 external=+1152.0 local=0.0 warm==cold:True
+tp1_nonlayerwise   CONTROL-OK use_layerwise=false; keys=9.0 bytes_per_key=14680064 warm external hits=+1152.0 local=0.0
+tp2                PASS     flags=--tensor-parallel-size 2 load=10166 save=10166 keys=0.0->18.0 external=+1152.0 local=0.0 warm==cold:True
+tp2_nonlayerwise   CONTROL-OK use_layerwise=false; keys=18.0 bytes_per_key=7340032 warm external hits=+1152.0 local=0.0
+---------------------------------------------------------------------------------------
+OVERALL: PASS

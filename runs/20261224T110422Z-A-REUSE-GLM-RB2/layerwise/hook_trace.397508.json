@@ -1,0 +1,40 @@
+{
+  "argv": [
+    "/usr/local/python3.12.13/bin/vllm",
+    "serve",
+    "/evidence/models/glmdsa-tiny4",
+    "--trust-remote-code",
+    "--load-format",
+    "dummy",
+    "--served-model-name",
+    "attention-family-probe",
+    "--max-model-len",
+    "2048",
+    "--max-num-batched-tokens",
+    "2048",
+    "--max-num-seqs",
+    "2",
+    "--gpu-memory-utilization",
+    "0.4",
+    "--seed",
+    "42",
+    "--enforce-eager",
+    "--no-enable-prefix-caching",
+    "--port",
+    "43819",
+    "--kv-transfer-config",
+    "{\"kv_connector\": \"AscendStoreConnector\", \"kv_role\": \"kv_producer\", \"kv_connector_extra_config\": {\"lookup_rpc_port\": \"0\", \"backend\": \"mooncake\", \"use_layerwise\": true, \"layerwise_num_shared_buffers\": 2}}"
+  ],
+  "calls": {},
+  "first_call_stacks": {},
+  "modules_imported": {
+    "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector": true,
+    "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.layerwise.pool_worker": true
+  },
+  "patched_modules": [
+    "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.ascend_store_connector",
+    "vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.layerwise.pool_worker"
+  ],
+  "pid": 397508,
+  "wrapper_evidence": {}
+}

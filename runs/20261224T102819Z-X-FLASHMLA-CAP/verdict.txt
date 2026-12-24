@@ -1,0 +1,3 @@
+OVERALL: NOT REACHABLE ON THIS HARDWARE
+dsa_v41_flashmla needs HardwareCapability.DSV41_PACKED_CACHE, granted only by the A5 profile.
+This host reports AscendDeviceType.A2, so no launch configuration reaches the row.

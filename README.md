@@ -36,15 +36,20 @@ The runs were produced inside a container that can open `/dev/davinci*`, with
 the repo checked out at the PR commit itself:
 
 ```bash
-git checkout 25b6d155ccac73f66336e8c298fe0cd56fef193c
+git checkout 7f7c9d501d7cc0c38d8da4e6a0cf091d9d68ad79
 ```
 
-`scripts/pr26704-source.patch` is kept beside it as the readable diff against
-the base, with both commit ids in its header, but it is not how the runs were
-built. An earlier pass did apply it to an older base, and that is exactly why
-every run here was redone: six upstream commits had touched the three files
-this PR edits in the interval, so the patched tree was not the code under
-review. Those runs are under `runs/superseded/` with the full reason.
+That commit is the PR rebased onto `main` at `9ecf6dad`. The PR head,
+`bb67daf2`, differs from it only in documentation and the release-note
+fragment, so `git diff 7f7c9d50 bb67daf2 -- vllm_ascend/ tests/` is empty and
+these runs describe the head's runtime behaviour.
+
+`scripts/pr26704-source.patch` is kept beside it as the readable product diff,
+`git diff 9ecf6dad 7f7c9d50 -- vllm_ascend/`, with both commit ids in its
+header, but it is not how the runs were built. Two earlier rounds are
+superseded: the first applied the patch to an older base, and the second
+measured a commit on `bfb72e00` that upstream has since refactored out from
+under. Both sets are under `runs/superseded/` with the full reason.
 
 Each run's `env_snapshot.txt` records the commit, whether
 `git status --porcelain -- vllm_ascend` was clean, the inventory of shipped

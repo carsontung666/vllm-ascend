@@ -1,18 +1,13 @@
-# Source change under test for issue #14144 / PR #26704.
-# Base commit:    bfb72e00ac98fc665cffaf53376b9aca4f40d3c1
-# PR commit:      25b6d155ccac73f66336e8c298fe0cd56fef193c
-# Generated:      2026-12-24T00:24:07Z
-# Reproduce with: git checkout 25b6d155ccac73f66336e8c298fe0cd56fef193c
-#
-# The container used for every run archived under runs/ with a -RB suffix
-# checks out the PR commit itself, so this patch is the diff that commit
-# carries, not a patch applied on top of an older base.
+# Source diff of PR #26704 under test.
+# base:    9ecf6dad (origin/main at rebase time)
+# commit:  7f7c9d50 (PR head, rebased)
+# command: git diff 9ecf6dad 7f7c9d50 -- vllm_ascend/
 #
 diff --git a/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/layerwise_cache_layout.py b/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/layerwise_cache_layout.py
-index 88c55d69..123330dc 100644
+index 7e54a656..48dc6cd1 100644
 --- a/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/layerwise_cache_layout.py
 +++ b/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/layerwise_cache_layout.py
-@@ -202,12 +202,10 @@ class LayerwiseCacheConfig:
+@@ -197,12 +197,10 @@ class LayerwiseCacheConfig:
                  raise ValueError(f"{_NUM_SHARED_BUFFERS} must be at least 1")
  
          prefetch_value = extra_config.get(_PREFETCH_LAYERS) if extra_config else None
@@ -29,7 +24,7 @@ index 88c55d69..123330dc 100644
  
          independent_value = extra_config.get(_INDEPENDENT_LAYERS) if extra_config else None
          if independent_value is None:
-@@ -259,6 +257,27 @@ def _parse_int_config(value: Any, name: str) -> int:
+@@ -254,6 +252,27 @@ def _parse_int_config(value: Any, name: str) -> int:
          raise TypeError(f"{name} must be an integer, got {value!r}") from err
  
  
@@ -58,7 +53,7 @@ index 88c55d69..123330dc 100644
      kv_cache_config: KVCacheConfig,
  ) -> dict[str, KVCacheSpec]:
 diff --git a/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py b/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py
-index a1546a26..17588507 100644
+index 32ff7c9b..55a8f3b2 100644
 --- a/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py
 +++ b/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py
 @@ -31,7 +31,7 @@ from vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.attention_fence im
@@ -126,10 +121,10 @@ index a1546a26..17588507 100644
              self.pcp_size > 1
              and self.pcp_rank > 0
 diff --git a/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/shared_transfer.py b/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/shared_transfer.py
-index 59cd8619..7ada358d 100644
+index c27bef84..c0df4bad 100644
 --- a/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/shared_transfer.py
 +++ b/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/shared_transfer.py
-@@ -152,7 +152,7 @@ def validate_shared_pool(config, cache_config, *, worker=True):
+@@ -159,7 +159,7 @@ def validate_shared_pool(config, cache_config, *, worker=True):
          raise ValueError("Shared pool currently publishes complete cache blocks only")
      if config.kv_events_config and config.kv_events_config.enable_kv_cache_events:
          raise ValueError("Shared pool KV events are not implemented")

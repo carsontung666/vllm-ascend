@@ -37,6 +37,26 @@ RULES: list[tuple[str, str, str]] = [
      "missing a thousand files proves nothing. `scripts/rerun_on_pr_base.sh` now refuses to "
      "start unless `git status --porcelain -- vllm_ascend` is empty and the custom ops are "
      "registered."),
+    (r"^20261224T(003313|003923|004326|004728|010236|012430|013211|013912|014321|014723|015125|015528|015856|020444|021130|021820|022331|023008)Z-.*-RB$", "the matching `-RB2` run",
+     "Round two. Measured on `25b6d155`, a commit of this PR on base `bfb72e00`, in a repaired "
+     "container, so these are sound measurements of the code as it stood. They are superseded "
+     "because the PR was then rebased onto `main` at `9ecf6dad`, and upstream had moved roughly "
+     "+460/-628 lines across 21 files under "
+     "`vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/` in the interval, including "
+     "three native-KVCacheGroup refactors (`97ad71f3`, `0a17db77`, `c6128413`). Every verdict "
+     "reproduced on the rebased commit; the counts did not, which is why these are kept rather "
+     "than cited."),
+    (r"^20261224T000827Z-B7-DCP-MLA2-REBASE$", "`B7-DCP-MLA2-RB2`",
+     "Round two, same reason as the `-RB` set: a sound measurement of `25b6d155`, superseded by "
+     "the rebase onto `9ecf6dad`. It was the only measurement of the DCP-alone matrix row, so "
+     "that row was re-run separately rather than in the main queue."),
+    (r"^20261224T03(3729|4151|4543)Z-B7-STACKED-NS(PROBE|IDENT|PARTS)$", "`B7-STACKED-NSPARTS-RB2`",
+     "The three namespace probes that located the stacked PCP+DCP root cause, run on `25b6d155`. "
+     "`backend/layerwise_keys.py` is untouched by upstream across the rebase and "
+     "`_ascend_cp_pool_model_hash` is still written in exactly one place, so the finding was "
+     "expected to hold, but these were measured on code that has since moved. NSPROBE and "
+     "NSIDENT were the narrower first and second passes; NSPARTS is the per-component hash dump "
+     "that isolates `model_hash`, and it is the one re-run."),
     (r"-RB$", "re-run on a repaired container",
      "Made while the container's `vllm_ascend/` was missing the ~1100 build artifacts the image ships but git "
      "does not track, including `vllm_ascend_C` and the CANN custom-op vendor tree, because the source tree had "
@@ -187,15 +207,20 @@ def main() -> int:
     for (authoritative, reason), names in sorted(grouped.items(), key=lambda kv: min(kv[1])):
         cell = ", ".join(f"`{n}`" for n in sorted(names))
         lines.append(f"| {cell} | {authoritative} | {reason} |")
+    # Count it rather than assert it: this sentence was wrong once already,
+    # because directories were added after the number was typed.
+    without_result = sorted(d for d in dirs if not (sup / d / "result.json").is_file())
+    missing = ", ".join(f"`{d}`" for d in without_result)
     lines += [
         "",
         f"{len(dirs)} superseded run directories, all accounted for above.",
         "",
         "Every superseded archive that got far enough to measure something still holds",
         "its raw `result.json`, so re-running the judge script against it reproduces the",
-        "verdict recorded at the time. Four do not, because the run died before writing",
-        "one; one of those has a judge traceback as its `verdict.txt`, which is what that",
-        "failure looks like. They are kept so the count of attempts stays honest.",
+        f"verdict recorded at the time. {len(without_result)} do not, because the run died",
+        "before writing one; one of those has a judge traceback as its `verdict.txt`, which",
+        "is what that failure looks like. They are kept so the count of attempts stays",
+        f"honest. Without a `result.json`: {missing}.",
         "",
     ]
     Path(args.out).write_text("\n".join(lines), encoding="utf-8")

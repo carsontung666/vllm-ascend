@@ -1,0 +1,793 @@
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+Module torchcodec.decoders was found but failed to import
+Traceback (most recent call last):
+  File "/vllm-workspace/vllm/vllm/utils/import_utils.py", line 413, in _has_module
+    if importlib.util.find_spec(module_name) is None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib.util>", line 91, in find_spec
+ModuleNotFoundError: No module named 'torchcodec'
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+/usr/local/python3.12.13/lib/python3.12/site-packages/fla_npu/__init__.py:296: RuntimeWarning: fla_npu: normalized package-local ASCEND_CUSTOM_OPP_PATH entries to overlay-first vendor order and removed legacy OPP-root/op_api-lib entries.
+  _normalize_custom_opp_path(vendor_dirs)
+/vllm-workspace/vllm/vllm/triton_utils/dispatcher.py:219: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead
+  instance_dict = vars(value)
+[2026-12-24 09:55:11] [INFO] Registered 30 NPU Triton kernel overrides
+[2026-12-24 09:55:11] [INFO] Starting server with command: vllm serve Qwen/Qwen3-0.6B --trust-remote-code --served-model-name gqa-layerwise --tensor-parallel-size 1 --max-model-len 2048 --max-num-batched-tokens 2048 --max-num-seqs 2 --gpu-memory-utilization 0.4 --seed 42 --enforce-eager --port 38245
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+Module torchcodec.decoders was found but failed to import
+Traceback (most recent call last):
+  File "/vllm-workspace/vllm/vllm/utils/import_utils.py", line 413, in _has_module
+    if importlib.util.find_spec(module_name) is None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib.util>", line 91, in find_spec
+ModuleNotFoundError: No module named 'torchcodec'
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+The kv-cache-dtype 'fp8' already exists and will be overwritten by handler <class 'vllm_ascend.core.kv_cache_dtype_handlers.Fp8AscendHandler'>.
+(APIServer pid=367170) INFO 12-24 09:55:33 [startup.py:38] 
+(APIServer pid=367170) INFO 12-24 09:55:33 [startup.py:38]        █     █     █▄   ▄█
+(APIServer pid=367170) INFO 12-24 09:55:33 [startup.py:38]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.35.0
+(APIServer pid=367170) INFO 12-24 09:55:33 [startup.py:38]   █▄█▀ █     █     █     █  model   Qwen/Qwen3-0.6B
+(APIServer pid=367170) INFO 12-24 09:55:33 [startup.py:38]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=367170) INFO 12-24 09:55:33 [startup.py:38] 
+(APIServer pid=367170) INFO 12-24 09:55:33 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-0.6B', 'port': 38245, 'trust_remote_code': True, 'seed': 42, 'max_model_len': 2048, 'enforce_eager': True, 'served_model_name': ['gqa-layerwise'], 'gpu_memory_utilization': 0.4, 'max_num_batched_tokens': 2048, 'max_num_seqs': 2}
+(APIServer pid=367170) INFO 12-24 09:55:34 [model.py:788] Resolved architecture: Qwen3ForCausalLM
+(APIServer pid=367170) INFO 12-24 09:55:34 [model.py:2434] Using max model len 2048
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(APIServer pid=367170) WARNING 12-24 09:55:35 [vllm.py:1912] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(APIServer pid=367170) WARNING 12-24 09:55:35 [vllm.py:1936] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(APIServer pid=367170) INFO 12-24 09:55:35 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(APIServer pid=367170) INFO 12-24 09:55:35 [vllm.py:2125] Cudagraph is disabled under eager mode
+(APIServer pid=367170) WARNING 12-24 09:55:35 [utils.py:150] Could not download quant_model_description.json from Qwen/Qwen3-0.6B: 404 Client Error. (Request ID: Root=1-6b2cec17-5a26426920d37be63cf836d0;67a719bd-1f16-4f0f-bf31-bdd93457788b)
+(APIServer pid=367170) WARNING 12-24 09:55:35 [utils.py:150] 
+(APIServer pid=367170) WARNING 12-24 09:55:35 [utils.py:150] Entry Not Found for url: https://huggingface.co/Qwen/Qwen3-0.6B/resolve/c1899de289a04d12100db370d81485cdf75e47ca/quant_model_description.json.
+(APIServer pid=367170) INFO 12-24 09:55:35 [utils.py:232] No ModelSlim quantization signature detected from model files for "Qwen/Qwen3-0.6B". To force a quantization method, pass "--quantization <method>" explicitly.
+(APIServer pid=367170) INFO 12-24 09:55:35 [platform.py:1154] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+INFO 12-24 09:55:35 [config.py:642] [vllm-ascend] [observability] - [runtime_config] bootstrap defaults (+ overlay) path=/vllm-workspace/vllm-ascend/runtime/config/runtime_config.json will_persist=False (overwrites existing file when persisting)
+INFO 12-24 09:55:35 [config.py:549] [vllm-ascend] [observability] - [runtime_config] path=/vllm-workspace/vllm-ascend/runtime/config/runtime_config.json explicit_path=False report_dir=/vllm-workspace/vllm-ascend/runtime/report hot_reload=False persisted=False
+INFO 12-24 09:55:35 [config.py:563] [vllm-ascend] [observability] - [runtime_config] hot-reload disabled (set additional_config.runtime_config_hot_reload=true to enable; dump.manual_dump also requires hot-reload)
+INFO 12-24 09:55:35 [logger.py:158] [vllm-ascend] - [ascend_log] applied level=INFO debug=[] modules={}
+(APIServer pid=367170) INFO 12-24 09:55:35 [ascend_config.py:1082] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+(APIServer pid=367170) INFO 12-24 09:55:35 [platform.py:1596] Compilation disabled, using eager mode by default
+(APIServer pid=367170) INFO 12-24 09:55:35 [utils.py:1908] Block size is set to 128 if prefix cache or chunked prefill is enabled.
+(APIServer pid=367170) INFO 12-24 09:55:41 [platform.py:1223] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(APIServer pid=367170) INFO 12-24 09:55:41 [compilation.py:446] Enabled custom fusions: norm_quant, act_quant
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1015.52it/s]
+(APIServer pid=367170) INFO 12-24 09:55:54 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+Module torchcodec.decoders was found but failed to import
+Traceback (most recent call last):
+  File "/vllm-workspace/vllm/vllm/utils/import_utils.py", line 413, in _has_module
+    if importlib.util.find_spec(module_name) is None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib.util>", line 91, in find_spec
+ModuleNotFoundError: No module named 'torchcodec'
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+INFO 12-24 09:56:13 [logger.py:158] [vllm-ascend] - [ascend_log] applied level=INFO debug=[] modules={}
+(EngineCore pid=367198) INFO 12-24 09:56:13 [__init__.py:116] Registered model loader `<class 'vllm_ascend.model_loader.bigtensorloader.bigtensorloader.BigTensorLoader'>` with load format `bigtensorloader`
+(EngineCore pid=367198) INFO 12-24 09:56:13 [__init__.py:116] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+(EngineCore pid=367198) INFO 12-24 09:56:13 [__init__.py:116] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+(EngineCore pid=367198) INFO 12-24 09:56:13 [core.py:156] Initializing a V1 LLM engine (v0.35.0) with config: model='Qwen/Qwen3-0.6B', speculative_config=None, tokenizer='Qwen/Qwen3-0.6B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=2048, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=npu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=42, served_model_name=gqa-layerwise, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'], rotary_embedding=['native'], rotary_embedding_query_only=['native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)
+/vllm-workspace/vllm/vllm/triton_utils/dispatcher.py:219: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead
+  instance_dict = vars(value)
+INFO 12-24 09:56:16 [triton_kernel_overrides.py:321] [vllm-ascend] - Registered 30 NPU Triton kernel overrides
+(EngineCore pid=367198) WARNING 12-24 09:56:16 [cache.py:144] The kv-cache-dtype 'fp8' already exists and will be overwritten by handler <class 'vllm_ascend.core.kv_cache_dtype_handlers.Fp8AscendHandler'>.
+(EngineCore pid=367198) INFO 12-24 09:56:23 [parallel_state.py:1981] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_7fcf97935191439ba5aefd0b5a828199 backend=hccl
+[rank0]:[W1224 09:56:23.303422757 ProcessGroupGloo.cpp:524] Warning: Unable to resolve hostname to a (local) address. Using the loopback address as fallback. Manually set the network interface to bind to with GLOO_SOCKET_IFNAME. (function operator())
+(EngineCore pid=367198) INFO 12-24 09:56:23 [parallel_state.py:2461] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=367198) INFO 12-24 09:56:23 [worker.py:726] Static kernel compilation is disabled. SuperKernel is disabled.
+(EngineCore pid=367198) INFO 12-24 09:56:23 [utils.py:160] Wrapping torch.cuda with torch.npu.
+[rank0]:[W1224 09:56:23.429906055 NPUCachingAllocator.cpp:193] Warning: The current CANN and Soc versions require processing for 32 padding size, with memory allocation. (function operator())
+INFO 12-24 09:56:24 [config.py:722] [vllm-ascend] [observability] - [runtime_config] worker leader persisted path=/vllm-workspace/vllm-ascend/runtime/config/runtime_config.json explicit_path=False (overwrote)
+INFO 12-24 09:56:24 [queue.py:78] [vllm-ascend] [observability] - [runtime_guard] action worker started name=runtime-guard-actions maxsize=64
+INFO 12-24 09:56:24 [bus_worker.py:109] [vllm-ascend] [observability] - [runtime_guard] bus worker started name=runtime-guard-bus
+(EngineCore pid=367198) INFO 12-24 09:56:24 [model_runner.py:421] Loading model from scratch...
+(EngineCore pid=367198) INFO 12-24 09:56:25 [backend_selector.py:288] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+(EngineCore pid=367198) INFO 12-24 09:56:25 [base_loader.py:149] Initializing model took 0.298931 seconds
+(EngineCore pid=367198) INFO 12-24 09:56:26 [weight_utils.py:1090] Filesystem type for checkpoints: EXT4. Checkpoint size: 1.40 GiB. Available RAM: 516.62 GiB.
+(EngineCore pid=367198) INFO 12-24 09:56:26 [weight_utils.py:1113] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  2.00it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  2.00it/s]
+
+(EngineCore pid=367198) INFO 12-24 09:56:26 [default_loader.py:572] Loading weights took 0.69 seconds
+(EngineCore pid=367198) INFO 12-24 09:56:28 [utils.py:415] Backends selected for Qwen3ForCausalLM (Qwen/Qwen3-0.6B):
+(EngineCore pid=367198) INFO 12-24 09:56:28 [utils.py:415]   layer     | count | backend                  | modules
+(EngineCore pid=367198) INFO 12-24 09:56:28 [utils.py:415]   attention |    28 | CUSTOM                   | model.layers.[0-27].self_attn.attn
+(EngineCore pid=367198) INFO 12-24 09:56:28 [utils.py:415]   linear    |   114 | unquantized [w=bfloat16] | model.embed_tokens, model.layers.[0-27].self_attn.{qkv_proj,o_proj}, model.layers.[0-27].mlp.{gate_up_proj,down_proj}, lm_head
+(EngineCore pid=367198) INFO 12-24 09:56:29 [model_runner.py:461] Model loading took 1.14 GiB memory and 5.589507 seconds
+(EngineCore pid=367198) INFO 12-24 09:56:30 [interface.py:816] Setting kv cache block size to 128 for CUSTOM backend(s).
+(EngineCore pid=367198) INFO 12-24 09:56:30 [utils.py:428] Using LBNHC KV cache layout.
+(EngineCore pid=367198) INFO 12-24 09:56:33 [worker.py:898] Available KV cache memory: 23.13 GiB
+(EngineCore pid=367198) INFO 12-24 09:56:33 [kv_cache_utils.py:1218] NPU KV cache size: 216,448 tokens, Maximum concurrency for 2,048 tokens per request: 105.69x
+(EngineCore pid=367198) INFO 12-24 09:56:34 [worker.py:1350] Free memory on device (60.57/60.96 GiB) on startup. Desired GPU memory utilization is (0.4, 24.38 GiB). Actual usage: 1.14 GiB for weights, 0.06 GiB for peak activation, 0.03 GiB for non-torch memory, 0.0 GiB for NPU graph memory. Non-KV memory used for sizing: 1.25 GiB before graph capture, 1.25 GiB including NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=24677320192` (22.98 GiB) to fit into requested memory, or `--kv-cache-memory=63528814080` (59.17 GiB) to fully utilize NPU free memory. Current KV cache memory: 23.13 GiB. After warmup: torch reserved memory 24.28 GiB, torch allocated memory 24.26 GiB.
+(EngineCore pid=367198) INFO 12-24 09:56:37 [cpu_binding.py:561] [cpu_bind_mode] mode=topo_affinity rank=0 visible_npus=[0]
+(EngineCore pid=367198) INFO 12-24 09:56:37 [cpu_binding.py:645] The CPU allocation plan is as follows:
+(EngineCore pid=367198) INFO 12-24 09:56:37 [cpu_binding.py:659] NPU0: main=[146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165]  acl=[166]  release=[[167]]
+(EngineCore pid=367198) INFO 12-24 09:56:37 [cpu_binding.py:690] [migrate] NPU:0 -> NUMA [6]
+(EngineCore pid=367198) WARNING 12-24 09:56:37 [cpu_binding.py:726] /proc/irq is not writable; IRQ binding is skipped. Configure host permissions for /proc/irq/*/smp_affinity if IRQ binding is required.
+(EngineCore pid=367198) INFO 12-24 09:56:38 [core.py:452] init engine (profile, create kv cache, warmup model) took 8.45 s
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 915.70it/s]
+(EngineCore pid=367198) WARNING 12-24 09:56:39 [vllm.py:1912] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(EngineCore pid=367198) WARNING 12-24 09:56:39 [vllm.py:1936] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore pid=367198) INFO 12-24 09:56:39 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(EngineCore pid=367198) INFO 12-24 09:56:39 [vllm.py:2125] Cudagraph is disabled under eager mode
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-24 09:56:39,613 - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(EngineCore pid=367198) WARNING 12-24 09:56:39 [utils.py:150] Could not download quant_model_description.json from Qwen/Qwen3-0.6B: 404 Client Error. (Request ID: Root=1-6b2cec57-61aa61e1137d06a66a29261e;c614f5c6-1587-4f0b-9c36-17ec52dfa3bd)
+(EngineCore pid=367198) WARNING 12-24 09:56:39 [utils.py:150] 
+(EngineCore pid=367198) WARNING 12-24 09:56:39 [utils.py:150] Entry Not Found for url: https://huggingface.co/Qwen/Qwen3-0.6B/resolve/c1899de289a04d12100db370d81485cdf75e47ca/quant_model_description.json.
+(EngineCore pid=367198) INFO 12-24 09:56:39 [utils.py:232] No ModelSlim quantization signature detected from model files for "Qwen/Qwen3-0.6B". To force a quantization method, pass "--quantization <method>" explicitly.
+(EngineCore pid=367198) INFO 12-24 09:56:39 [platform.py:1154] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+(EngineCore pid=367198) INFO 12-24 09:56:39 [platform.py:1596] Compilation disabled, using eager mode by default
+(EngineCore pid=367198) INFO 12-24 09:56:39 [platform.py:1223] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(EngineCore pid=367198) INFO 12-24 09:56:39 [compilation.py:446] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=367170) INFO 12-24 09:56:39 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=367170) INFO 12-24 09:56:39 [factories.py:109] Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.
+(APIServer pid=367170) INFO 12-24 09:56:41 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=367170) WARNING 12-24 09:56:41 [model.py:2156] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 0.6, 'top_k': 20, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=367170) INFO 12-24 09:56:41 [entry.py:139] Starting vLLM server on http://0.0.0.0:38245
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:189] Available routes are:
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /openapi.json, Methods: GET, HEAD
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /docs, Methods: GET, HEAD
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /redoc, Methods: GET, HEAD
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /load, Methods: GET
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /version, Methods: GET
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /kv_event_sources, Methods: GET
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /health, Methods: GET
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /health_generate, Methods: GET
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /metrics, Methods: GET
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /tokenize, Methods: POST
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /detokenize, Methods: POST
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /set_metrics_level, Methods: POST
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /v1/models, Methods: GET
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /v1/systemone, Methods: POST
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /v1/decisions, Methods: POST
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /ping, Methods: GET
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /ping, Methods: POST
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /invocations, Methods: POST
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /v1/responses, Methods: POST
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /v1/completions, Methods: POST
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /v1/messages, Methods: POST
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /generative_scoring, Methods: POST
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /v1/chat/completions/render, Methods: POST (disabled)
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /v1/messages/render, Methods: POST (disabled)
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /v1/completions/render, Methods: POST (disabled)
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /v1/responses/render, Methods: POST (disabled)
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /v1/chat/completions/derender, Methods: POST (disabled)
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /v1/completions/derender, Methods: POST (disabled)
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /inference/v1/generate, Methods: POST (disabled)
+(APIServer pid=367170) INFO 12-24 09:56:41 [launcher.py:199] Route: /inference/v1/abort_requests, Methods: POST (disabled)
+INFO:     Started server process [367170]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:52420 - "GET /health HTTP/1.1" 200 OK
+[2026-12-24 09:56:46] [INFO] [READY] Node 0.0.0.0: http://0.0.0.0:38245/health is ready.
+INFO:     127.0.0.1:52434 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=367170) INFO 12-24 09:56:48 [launcher.py:263] [shutdown] API server: shutdown triggered
+(APIServer pid=367170) INFO 12-24 09:56:48 [launcher.py:276] [shutdown] API server: stopping engine client mode=abort timeout=0s
+(APIServer pid=367170) INFO 12-24 09:56:48 [core_client.py:832] [shutdown] MPClient: start timeout=0s
+(APIServer pid=367170) INFO 12-24 09:56:48 [core_client.py:834] [shutdown] MPClient: stopping engine manager
+(APIServer pid=367170) INFO 12-24 09:56:48 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore
+(APIServer pid=367170) WARNING 12-24 09:56:48 [utils.py:761] [shutdown] Process manager: force killing remaining processes count=1
+(APIServer pid=367170) WARNING 12-24 09:56:48 [utils.py:766] [shutdown] Process manager: force killing remaining process EngineCore pid 367198
+(EngineCore pid=367198) INFO 12-24 09:56:48 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=367198) INFO 12-24 09:56:48 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=367198) INFO 12-24 09:56:48 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=367198) INFO 12-24 09:56:48 [core.py:1797] [shutdown] EngineCore: exiting busy loop
+(APIServer pid=367170) INFO 12-24 09:56:48 [core_client.py:836] [shutdown] MPClient: engine manager stopped
+(APIServer pid=367170) INFO 12-24 09:56:48 [core_client.py:837] [shutdown] MPClient: cleaning up background resources
+(APIServer pid=367170) INFO 12-24 09:56:48 [core_client.py:839] [shutdown] MPClient: complete
+(APIServer pid=367170) INFO 12-24 09:56:48 [launcher.py:285] [shutdown] API server: engine client stopped
+(APIServer pid=367170) INFO 12-24 09:56:48 [launcher.py:288] [shutdown] API server: signalling HTTP server shutdown
+(APIServer pid=367170) INFO 12-24 09:56:49 [launcher.py:311] [shutdown] API server: shutting down FastAPI HTTP server
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+/usr/local/python3.12.13/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+[baseline] ok
+[2026-12-24 09:56:52] [INFO] Starting server with command: vllm serve Qwen/Qwen3-0.6B --trust-remote-code --served-model-name gqa-layerwise --tensor-parallel-size 1 --max-model-len 2048 --max-num-batched-tokens 2048 --max-num-seqs 2 --gpu-memory-utilization 0.4 --seed 42 --enforce-eager --port 40677 --no-enable-prefix-caching --kv-transfer-config {"kv_connector": "AscendStoreConnector", "kv_role": "kv_both", "kv_connector_extra_config": {"lookup_rpc_port": "0", "backend": "mooncake", "use_layerwise": true}}
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+Module torchcodec.decoders was found but failed to import
+Traceback (most recent call last):
+  File "/vllm-workspace/vllm/vllm/utils/import_utils.py", line 413, in _has_module
+    if importlib.util.find_spec(module_name) is None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib.util>", line 91, in find_spec
+ModuleNotFoundError: No module named 'torchcodec'
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+The kv-cache-dtype 'fp8' already exists and will be overwritten by handler <class 'vllm_ascend.core.kv_cache_dtype_handlers.Fp8AscendHandler'>.
+(APIServer pid=367741) INFO 12-24 09:57:13 [startup.py:38] 
+(APIServer pid=367741) INFO 12-24 09:57:13 [startup.py:38]        █     █     █▄   ▄█
+(APIServer pid=367741) INFO 12-24 09:57:13 [startup.py:38]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.35.0
+(APIServer pid=367741) INFO 12-24 09:57:13 [startup.py:38]   █▄█▀ █     █     █     █  model   Qwen/Qwen3-0.6B
+(APIServer pid=367741) INFO 12-24 09:57:13 [startup.py:38]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=367741) INFO 12-24 09:57:13 [startup.py:38] 
+(APIServer pid=367741) INFO 12-24 09:57:13 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-0.6B', 'port': 40677, 'trust_remote_code': True, 'seed': 42, 'max_model_len': 2048, 'enforce_eager': True, 'served_model_name': ['gqa-layerwise'], 'gpu_memory_utilization': 0.4, 'enable_prefix_caching': False, 'max_num_batched_tokens': 2048, 'max_num_seqs': 2, 'kv_transfer_config': KVTransferConfig(kv_connector='AscendStoreConnector', engine_id='dd7477b3-f682-419b-8eae-3250a31925ee', kv_buffer_device='npu', kv_role='kv_both', kv_port=14579, kv_connector_extra_config={'lookup_rpc_port': '0', 'backend': 'mooncake', 'use_layerwise': True}, kv_connector_module_path=None, enable_permute_local_kv=False, kv_load_failure_policy='fail')}
+(APIServer pid=367741) INFO 12-24 09:57:15 [model.py:788] Resolved architecture: Qwen3ForCausalLM
+(APIServer pid=367741) INFO 12-24 09:57:15 [model.py:2434] Using max model len 2048
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(APIServer pid=367741) WARNING 12-24 09:57:15 [vllm.py:1912] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(APIServer pid=367741) WARNING 12-24 09:57:15 [vllm.py:1936] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(APIServer pid=367741) INFO 12-24 09:57:15 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(APIServer pid=367741) INFO 12-24 09:57:15 [vllm.py:2125] Cudagraph is disabled under eager mode
+(APIServer pid=367741) WARNING 12-24 09:57:16 [utils.py:150] Could not download quant_model_description.json from Qwen/Qwen3-0.6B: 404 Client Error. (Request ID: Root=1-6b2cec7c-7ccd3f750a1cdad51d7f1ebe;d1177db7-eb95-4ab5-82b7-7953c34d19cd)
+(APIServer pid=367741) WARNING 12-24 09:57:16 [utils.py:150] 
+(APIServer pid=367741) WARNING 12-24 09:57:16 [utils.py:150] Entry Not Found for url: https://huggingface.co/Qwen/Qwen3-0.6B/resolve/c1899de289a04d12100db370d81485cdf75e47ca/quant_model_description.json.
+(APIServer pid=367741) INFO 12-24 09:57:16 [utils.py:232] No ModelSlim quantization signature detected from model files for "Qwen/Qwen3-0.6B". To force a quantization method, pass "--quantization <method>" explicitly.
+(APIServer pid=367741) INFO 12-24 09:57:16 [platform.py:1154] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+INFO 12-24 09:57:16 [config.py:642] [vllm-ascend] [observability] - [runtime_config] bootstrap defaults (+ overlay) path=/vllm-workspace/vllm-ascend/runtime/config/runtime_config.json will_persist=False (overwrites existing file when persisting)
+INFO 12-24 09:57:16 [config.py:549] [vllm-ascend] [observability] - [runtime_config] path=/vllm-workspace/vllm-ascend/runtime/config/runtime_config.json explicit_path=False report_dir=/vllm-workspace/vllm-ascend/runtime/report hot_reload=False persisted=False
+INFO 12-24 09:57:16 [config.py:563] [vllm-ascend] [observability] - [runtime_config] hot-reload disabled (set additional_config.runtime_config_hot_reload=true to enable; dump.manual_dump also requires hot-reload)
+INFO 12-24 09:57:16 [logger.py:158] [vllm-ascend] - [ascend_log] applied level=INFO debug=[] modules={}
+(APIServer pid=367741) INFO 12-24 09:57:16 [ascend_config.py:1082] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+(APIServer pid=367741) INFO 12-24 09:57:16 [platform.py:1596] Compilation disabled, using eager mode by default
+(APIServer pid=367741) INFO 12-24 09:57:16 [utils.py:1908] Block size is set to 128 if prefix cache or chunked prefill is enabled.
+(APIServer pid=367741) INFO 12-24 09:57:21 [platform.py:1223] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(APIServer pid=367741) INFO 12-24 09:57:21 [compilation.py:446] Enabled custom fusions: norm_quant, act_quant
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 995.98it/s]
+(APIServer pid=367741) INFO 12-24 09:57:34 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+Module torchcodec.decoders was found but failed to import
+Traceback (most recent call last):
+  File "/vllm-workspace/vllm/vllm/utils/import_utils.py", line 413, in _has_module
+    if importlib.util.find_spec(module_name) is None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib.util>", line 91, in find_spec
+ModuleNotFoundError: No module named 'torchcodec'
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+INFO 12-24 09:57:53 [logger.py:158] [vllm-ascend] - [ascend_log] applied level=INFO debug=[] modules={}
+(EngineCore pid=367770) INFO 12-24 09:57:54 [__init__.py:116] Registered model loader `<class 'vllm_ascend.model_loader.bigtensorloader.bigtensorloader.BigTensorLoader'>` with load format `bigtensorloader`
+(EngineCore pid=367770) INFO 12-24 09:57:54 [__init__.py:116] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+(EngineCore pid=367770) INFO 12-24 09:57:54 [__init__.py:116] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+(EngineCore pid=367770) INFO 12-24 09:57:54 [core.py:156] Initializing a V1 LLM engine (v0.35.0) with config: model='Qwen/Qwen3-0.6B', speculative_config=None, tokenizer='Qwen/Qwen3-0.6B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=2048, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=npu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=42, served_model_name=gqa-layerwise, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'], rotary_embedding=['native'], rotary_embedding_query_only=['native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)
+/vllm-workspace/vllm/vllm/triton_utils/dispatcher.py:219: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead
+  instance_dict = vars(value)
+INFO 12-24 09:57:56 [triton_kernel_overrides.py:321] [vllm-ascend] - Registered 30 NPU Triton kernel overrides
+(EngineCore pid=367770) WARNING 12-24 09:57:56 [cache.py:144] The kv-cache-dtype 'fp8' already exists and will be overwritten by handler <class 'vllm_ascend.core.kv_cache_dtype_handlers.Fp8AscendHandler'>.
+(EngineCore pid=367770) INFO 12-24 09:58:03 [parallel_state.py:1981] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_4bc2018cf83a4f529381144c81fd48c6 backend=hccl
+[rank0]:[W1224 09:58:03.593185302 ProcessGroupGloo.cpp:524] Warning: Unable to resolve hostname to a (local) address. Using the loopback address as fallback. Manually set the network interface to bind to with GLOO_SOCKET_IFNAME. (function operator())
+(EngineCore pid=367770) INFO 12-24 09:58:03 [parallel_state.py:2461] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=367770) INFO 12-24 09:58:03 [worker.py:726] Static kernel compilation is disabled. SuperKernel is disabled.
+(EngineCore pid=367770) INFO 12-24 09:58:03 [utils.py:160] Wrapping torch.cuda with torch.npu.
+[rank0]:[W1224 09:58:03.686361954 NPUCachingAllocator.cpp:193] Warning: The current CANN and Soc versions require processing for 32 padding size, with memory allocation. (function operator())
+INFO 12-24 09:58:04 [config.py:722] [vllm-ascend] [observability] - [runtime_config] worker leader persisted path=/vllm-workspace/vllm-ascend/runtime/config/runtime_config.json explicit_path=False (overwrote)
+INFO 12-24 09:58:04 [queue.py:78] [vllm-ascend] [observability] - [runtime_guard] action worker started name=runtime-guard-actions maxsize=64
+INFO 12-24 09:58:04 [bus_worker.py:109] [vllm-ascend] [observability] - [runtime_guard] bus worker started name=runtime-guard-bus
+(EngineCore pid=367770) INFO 12-24 09:58:05 [model_runner.py:421] Loading model from scratch...
+(EngineCore pid=367770) INFO 12-24 09:58:05 [backend_selector.py:288] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+(EngineCore pid=367770) INFO 12-24 09:58:05 [base_loader.py:149] Initializing model took 0.300098 seconds
+(EngineCore pid=367770) INFO 12-24 09:58:06 [weight_utils.py:1090] Filesystem type for checkpoints: EXT4. Checkpoint size: 1.40 GiB. Available RAM: 516.56 GiB.
+(EngineCore pid=367770) INFO 12-24 09:58:06 [weight_utils.py:1113] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  2.01it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  2.01it/s]
+
+(EngineCore pid=367770) INFO 12-24 09:58:07 [default_loader.py:572] Loading weights took 0.69 seconds
+(EngineCore pid=367770) INFO 12-24 09:58:08 [utils.py:415] Backends selected for Qwen3ForCausalLM (Qwen/Qwen3-0.6B):
+(EngineCore pid=367770) INFO 12-24 09:58:08 [utils.py:415]   layer     | count | backend                  | modules
+(EngineCore pid=367770) INFO 12-24 09:58:08 [utils.py:415]   attention |    28 | CUSTOM                   | model.layers.[0-27].self_attn.attn
+(EngineCore pid=367770) INFO 12-24 09:58:08 [utils.py:415]   linear    |   114 | unquantized [w=bfloat16] | model.embed_tokens, model.layers.[0-27].self_attn.{qkv_proj,o_proj}, model.layers.[0-27].mlp.{gate_up_proj,down_proj}, lm_head
+(EngineCore pid=367770) INFO 12-24 09:58:10 [model_runner.py:461] Model loading took 1.14 GiB memory and 5.556175 seconds
+(EngineCore pid=367770) INFO 12-24 09:58:10 [interface.py:816] Setting kv cache block size to 128 for CUSTOM backend(s).
+(EngineCore pid=367770) INFO 12-24 09:58:10 [utils.py:428] Using LBNHC KV cache layout.
+(EngineCore pid=367770) INFO 12-24 09:58:14 [worker.py:898] Available KV cache memory: 23.13 GiB
+(EngineCore pid=367770) INFO 12-24 09:58:14 [kv_cache_utils.py:1218] NPU KV cache size: 216,448 tokens, Maximum concurrency for 2,048 tokens per request: 105.69x
+(EngineCore pid=367770) INFO 12-24 09:58:14 [factory.py:71] Creating v1 connector with name: AscendStoreConnector and engine_id: dd7477b3-f682-419b-8eae-3250a31925ee-1c6f7db81d5049d7acba36380b1cd0d1
+(EngineCore pid=367770) WARNING 12-24 09:58:14 [base.py:272] Initializing KVConnectorBase_V1. This API is experimental and subject to change in the future as we iterate the design.
+(EngineCore pid=367770) INFO 12-24 09:58:14 [pool_worker.py:264] use_hybrid: False, use_mamba: False, num_kv_cache_groups: 1, hash_block_size: 128, lcm_block_size: 128
+(EngineCore pid=367770) INFO 12-24 09:58:14 [mooncake_backend.py:300] Injected store.comm_resource_config.qos=4 into ASCEND_GLOBAL_RESOURCE_CONFIG.
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1224 09:58:14.233512 367770 client_metric.cpp:83] Client metrics enabled (default enabled)
+I1224 09:58:14.233565 367770 client_metric.cpp:84] Client bandwidth summary enabled via MC_STORE_CLIENT_METRIC_BANDWIDTH
+I1224 09:58:14.237121 367770 client_service.cpp:480] client_id=8954466917990395885-2262993078176837300
+I1224 09:58:14.237149 367770 client_service.cpp:482] client_id=8954466917990395885-2262993078176837300, host_id=<host-ip>
+I1224 09:58:14.237156 367770 client_service.cpp:494] Client metrics enabled but reporting disabled (interval=0)
+I1224 09:58:14.239183 367770 client_service.cpp:1301] Storage root directory is not set. persisting data is disabled.
+I1224 09:58:14.239264 367770 transfer_engine_impl.cpp:1212] Metrics reporting is disabled (set MC_TE_METRIC=1 to enable)
+I1224 09:58:14.239302 367770 transfer_engine_impl.cpp:143] Transfer Engine parseHostNameWithPortAscend. server_name: <host-ip> port: 13710 devicePhyId: -1
+I1224 09:58:14.239333 367770 transfer_engine_impl.cpp:209] Transfer Engine RPC using P2P handshake, listening on <host-ip>:16740
+I1224 09:58:14.239564 367770 ascend_direct_transport.cpp:120] install AscendDirectTransport for: <host-ip>:16740
+I1224 09:58:14.239663 367770 utils.cpp:188] [AscendTE] resolved MC_ASCEND_GLOBAL_RESOURCE_CONFIG/ASCEND_GLOBAL_RESOURCE_CONFIG (protocol_desc): {"comm_resource_config.qos":4}
+I1224 09:58:14.239713 367770 ascend_direct_transport.cpp:219] [AscendTE] init local segment, te is created for store=true, roce_mode=false, use_fabric_mem=false, hccs_device_protocol=false
+I1224 09:58:14.239750 367770 utils.cpp:212] Find available between 20000 and 20099
+I1224 09:58:14.239873 367770 transfer_executor_base.cpp:233] AutoConnect enabled by capability probe
+I1224 09:58:14.243019 367770 transfer_executor_base.cpp:348] [AscendTE] init adxl, te is created for store=true, GlobalResourceConfig: {"comm_resource_config.qos":4}
+I1224 09:58:15.046295 367770 transfer_executor_base.cpp:407] Success to initialize adxl engine:<host-ip>:20097, pid:367770
+W1224 09:58:15.047369 367770 ascend_affinity.cpp:222] [affinity] DSMI URMA name unavailable for logic device 0, ret=65534
+I1224 09:58:15.048296 367770 ascend_direct_transport.cpp:171] AscendDirectTransport: dispatcher=DefaultSliceDispatcher, agent_mode=0, roce_mode=0, local_devices=1
+I1224 09:58:15.048327 367770 client_service.cpp:1051] Transfer engine auto discovery is disabled for protocol: ascend
+W1224 09:58:15.048355 367770 transfer_engine_impl.cpp:572] Transport ascend already installed
+I1224 09:58:15.049042 367770 transfer_task.cpp:1105] MC_STORE_MEMCPY not set, auto-detected: non-TCP transport available, memcpy disabled
+I1224 09:58:15.049067 367770 real_client.cpp:1182] Successfully created client on port 13710 after 1 attempt(s)
+I1224 09:58:15.049078 367770 real_client.cpp:1256] Local buffer size is 0, skip registering local memory
+I1224 09:58:15.049103 367770 ascend_allocator.cpp:262] Ascend SoC: Ascend910B3
+I1224 09:58:15.058382 367770 ascend_allocator.cpp:592] aclrtMallocHost suc, addr: 0x12e480000000
+I1224 09:58:15.058421 367770 real_client.cpp:1486] Mounting segment: 1073741824 bytes, 1073741824 of 1073741824
+I1224 09:58:15.084128 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12e480000000, length:1073741824, mem type:host, local_only:0, engine index:0
+(EngineCore pid=367770) INFO 12-24 09:58:15 [mooncake_backend.py:530] Mooncake tenant_id=default
+(EngineCore pid=367770) INFO 12-24 09:58:15 [pool_worker.py:403] layerwise config: num_layers=28 num_groups=1 physical_layer_to_group_layers_sample={}
+(EngineCore pid=367770) INFO 12-24 09:58:16 [pool_worker.py:792] num_blocks: 1691
+(EngineCore pid=367770) INFO 12-24 09:58:16 [pool_worker.py:798] block_shape: torch.Size([128, 8, 128])
+(EngineCore pid=367770) INFO 12-24 09:58:16 [pool_worker.py:798] block_shape: torch.Size([128, 8, 128])
+(EngineCore pid=367770) INFO 12-24 09:58:16 [pool_worker.py:821] Registering KV_Caches. use_mla: False, use_sparse: False, shape torch.Size([1691, 128, 8, 128])
+I1224 09:58:16.097635 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d349200000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.097733 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d37e200000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.097800 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d3b3200000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.097862 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d3e8200000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.097919 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d41d000000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.097975 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d452000000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.098035 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d487000000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.098093 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d4bc000000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.098152 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d4f0e00000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.098212 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d525e00000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.098279 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d55ae00000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.098335 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d58fe00000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.098392 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d5c4c00000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.098449 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d5f9c00000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.098524 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d62ec00000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.098583 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d663c00000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.098641 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d698a00000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.098699 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d6cda00000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.098759 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d702a00000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.098824 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d737a00000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.098886 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d76c800000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.098944 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d7a1800000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.099005 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d7d6800000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.099086 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d80b800000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.099151 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d840800000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.099215 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d875600000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.099284 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d8aa600000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 09:58:16.099350 367770 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d8df600000, length:886571008, mem type:device, local_only:1, engine index:0
+(EngineCore pid=367770) INFO 12-24 09:58:16 [worker.py:1350] Free memory on device (60.57/60.96 GiB) on startup. Desired GPU memory utilization is (0.4, 24.38 GiB). Actual usage: 1.14 GiB for weights, 0.06 GiB for peak activation, 0.04 GiB for non-torch memory, 0.0 GiB for NPU graph memory. Non-KV memory used for sizing: 1.25 GiB before graph capture, 1.25 GiB including NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=24676189696` (22.98 GiB) to fit into requested memory, or `--kv-cache-memory=63528224256` (59.17 GiB) to fully utilize NPU free memory. Current KV cache memory: 23.13 GiB. After warmup: torch reserved memory 24.34 GiB, torch allocated memory 24.32 GiB.
+(EngineCore pid=367770) INFO 12-24 09:58:18 [cpu_binding.py:561] [cpu_bind_mode] mode=topo_affinity rank=0 visible_npus=[0]
+(EngineCore pid=367770) INFO 12-24 09:58:18 [cpu_binding.py:645] The CPU allocation plan is as follows:
+(EngineCore pid=367770) INFO 12-24 09:58:18 [cpu_binding.py:659] NPU0: main=[146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165]  acl=[166]  release=[[167]]
+(EngineCore pid=367770) INFO 12-24 09:58:18 [cpu_binding.py:690] [migrate] NPU:0 -> NUMA [6]
+(EngineCore pid=367770) WARNING 12-24 09:58:18 [cpu_binding.py:726] /proc/irq is not writable; IRQ binding is skipped. Configure host permissions for /proc/irq/*/smp_affinity if IRQ binding is required.
+(EngineCore pid=367770) INFO 12-24 09:58:20 [core.py:452] init engine (profile, create kv cache, warmup model) took 9.95 s
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 884.19it/s]
+(EngineCore pid=367770) INFO 12-24 09:58:21 [factory.py:71] Creating v1 connector with name: AscendStoreConnector and engine_id: dd7477b3-f682-419b-8eae-3250a31925ee-1c6f7db81d5049d7acba36380b1cd0d1
+(EngineCore pid=367770) WARNING 12-24 09:58:21 [base.py:272] Initializing KVConnectorBase_V1. This API is experimental and subject to change in the future as we iterate the design.
+I1224 09:58:21.150075 367770 client_metric.cpp:83] Client metrics enabled (default enabled)
+I1224 09:58:21.150175 367770 client_metric.cpp:84] Client bandwidth summary enabled via MC_STORE_CLIENT_METRIC_BANDWIDTH
+I1224 09:58:21.164438 367770 client_service.cpp:480] client_id=16377735117059229560-12775348428687699895
+I1224 09:58:21.164485 367770 client_service.cpp:482] client_id=16377735117059229560-12775348428687699895, host_id=<host-ip>
+I1224 09:58:21.164492 367770 client_service.cpp:494] Client metrics enabled but reporting disabled (interval=0)
+I1224 09:58:21.165017 367770 client_service.cpp:1301] Storage root directory is not set. persisting data is disabled.
+I1224 09:58:21.165035 367770 client_service.cpp:1336] Use rpc only. Skip initializing transfer engine.
+I1224 09:58:21.165043 367770 real_client.cpp:1182] Successfully created client on port 12634 after 1 attempt(s)
+I1224 09:58:21.165052 367770 real_client.cpp:1256] Local buffer size is 0, skip registering local memory
+I1224 09:58:21.165062 367770 real_client.cpp:1571] Global segment size is 0, skip mounting segment
+(EngineCore pid=367770) INFO 12-24 09:58:21 [mooncake_backend.py:530] Mooncake tenant_id=default
+(EngineCore pid=367770) WARNING 12-24 09:58:21 [vllm.py:1912] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(EngineCore pid=367770) WARNING 12-24 09:58:21 [vllm.py:1936] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore pid=367770) INFO 12-24 09:58:21 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(EngineCore pid=367770) INFO 12-24 09:58:21 [vllm.py:2125] Cudagraph is disabled under eager mode
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-24 09:58:21,514 - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(EngineCore pid=367770) WARNING 12-24 09:58:21 [utils.py:150] Could not download quant_model_description.json from Qwen/Qwen3-0.6B: 404 Client Error. (Request ID: Root=1-6b2cecbd-2d175d407ff8e7f636083cb4;c0f25b86-d66f-4616-af9e-4da8e169fc4d)
+(EngineCore pid=367770) WARNING 12-24 09:58:21 [utils.py:150] 
+(EngineCore pid=367770) WARNING 12-24 09:58:21 [utils.py:150] Entry Not Found for url: https://huggingface.co/Qwen/Qwen3-0.6B/resolve/c1899de289a04d12100db370d81485cdf75e47ca/quant_model_description.json.
+(EngineCore pid=367770) INFO 12-24 09:58:21 [utils.py:232] No ModelSlim quantization signature detected from model files for "Qwen/Qwen3-0.6B". To force a quantization method, pass "--quantization <method>" explicitly.
+(EngineCore pid=367770) INFO 12-24 09:58:21 [platform.py:1154] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+(EngineCore pid=367770) INFO 12-24 09:58:21 [platform.py:1596] Compilation disabled, using eager mode by default
+(EngineCore pid=367770) INFO 12-24 09:58:21 [platform.py:1223] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(EngineCore pid=367770) INFO 12-24 09:58:21 [compilation.py:446] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=367741) INFO 12-24 09:58:21 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=367741) INFO 12-24 09:58:21 [factories.py:109] Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.
+(APIServer pid=367741) INFO 12-24 09:58:23 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=367741) WARNING 12-24 09:58:23 [model.py:2156] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 0.6, 'top_k': 20, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=367741) INFO 12-24 09:58:23 [entry.py:139] Starting vLLM server on http://0.0.0.0:40677
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:189] Available routes are:
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /openapi.json, Methods: GET, HEAD
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /docs, Methods: GET, HEAD
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /redoc, Methods: GET, HEAD
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /load, Methods: GET
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /version, Methods: GET
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /kv_event_sources, Methods: GET
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /health, Methods: GET
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /health_generate, Methods: GET
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /metrics, Methods: GET
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /tokenize, Methods: POST
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /detokenize, Methods: POST
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /set_metrics_level, Methods: POST
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /v1/models, Methods: GET
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /v1/systemone, Methods: POST
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /v1/decisions, Methods: POST
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /ping, Methods: GET
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /ping, Methods: POST
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /invocations, Methods: POST
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /v1/responses, Methods: POST
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /v1/completions, Methods: POST
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /v1/messages, Methods: POST
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /generative_scoring, Methods: POST
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /v1/chat/completions/render, Methods: POST (disabled)
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /v1/messages/render, Methods: POST (disabled)
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /v1/completions/render, Methods: POST (disabled)
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /v1/responses/render, Methods: POST (disabled)
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /v1/chat/completions/derender, Methods: POST (disabled)
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /v1/completions/derender, Methods: POST (disabled)
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /inference/v1/generate, Methods: POST (disabled)
+(APIServer pid=367741) INFO 12-24 09:58:23 [launcher.py:199] Route: /inference/v1/abort_requests, Methods: POST (disabled)
+INFO:     Started server process [367741]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:46692 - "GET /health HTTP/1.1" 200 OK
+[2026-12-24 09:58:27] [INFO] [READY] Node 0.0.0.0: http://0.0.0.0:40677/health is ready.
+INFO:     127.0.0.1:46698 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=367770) INFO 12-24 09:58:27 [pool_scheduler.py:494] Block-key layerwise hit check request=cmpl-9defb21d72201b38-0-81197a36 hit_blocks=0/3
+INFO:     127.0.0.1:46704 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46714 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=367770) INFO 12-24 09:58:30 [pool_scheduler.py:494] Block-key layerwise hit check request=cmpl-b14678a4c4ecea19-0-b9f894a1 hit_blocks=3/3
+(EngineCore pid=367770) INFO 12-24 09:58:30 [pool_scheduler.py:304] Reqid: cmpl-b14678a4c4ecea19-0-b9f894a1, Total tokens 406, kvpool hit tokens: 384, need to load: 384
+INFO:     127.0.0.1:46718 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46730 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=367741) INFO 12-24 09:58:32 [launcher.py:263] [shutdown] API server: shutdown triggered
+(APIServer pid=367741) INFO 12-24 09:58:32 [launcher.py:276] [shutdown] API server: stopping engine client mode=abort timeout=0s
+(APIServer pid=367741) INFO 12-24 09:58:32 [core_client.py:832] [shutdown] MPClient: start timeout=0s
+(APIServer pid=367741) INFO 12-24 09:58:32 [core_client.py:834] [shutdown] MPClient: stopping engine manager
+(APIServer pid=367741) INFO 12-24 09:58:32 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore
+(APIServer pid=367741) WARNING 12-24 09:58:32 [utils.py:761] [shutdown] Process manager: force killing remaining processes count=1
+(APIServer pid=367741) WARNING 12-24 09:58:32 [utils.py:766] [shutdown] Process manager: force killing remaining process EngineCore pid 367770
+(EngineCore pid=367770) INFO 12-24 09:58:32 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=367770) INFO 12-24 09:58:32 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=367770) INFO 12-24 09:58:32 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=367770) INFO 12-24 09:58:32 [core.py:1797] [shutdown] EngineCore: exiting busy loop
+(APIServer pid=367741) INFO 12-24 09:58:32 [core_client.py:836] [shutdown] MPClient: engine manager stopped
+(APIServer pid=367741) INFO 12-24 09:58:32 [core_client.py:837] [shutdown] MPClient: cleaning up background resources
+(APIServer pid=367741) INFO 12-24 09:58:32 [core_client.py:839] [shutdown] MPClient: complete
+(APIServer pid=367741) INFO 12-24 09:58:32 [async_llm.py:971] Engine core gone during shutdown; output handler exiting
+(APIServer pid=367741) INFO 12-24 09:58:32 [launcher.py:285] [shutdown] API server: engine client stopped
+(APIServer pid=367741) INFO 12-24 09:58:32 [launcher.py:288] [shutdown] API server: signalling HTTP server shutdown
+(APIServer pid=367741) INFO 12-24 09:58:32 [launcher.py:311] [shutdown] API server: shutting down FastAPI HTTP server
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+/usr/local/python3.12.13/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+Starting mooncake KV pool: mooncake_master --port 38921 --metrics_port 35819 --eviction_high_watermark_ratio 0.9 --eviction_ratio 0.1 --default_kv_lease_ttl 11000
+KV pool service log: /tmp/vllm_ascend_single_node_kv_pool/lw14144-layerwise/mooncake.log
+mooncake KV pool is ready
+[layerwise] ok
+[2026-12-24 09:58:41] [INFO] Starting server with command: vllm serve Qwen/Qwen3-0.6B --trust-remote-code --served-model-name gqa-layerwise --tensor-parallel-size 1 --max-model-len 2048 --max-num-batched-tokens 2048 --max-num-seqs 2 --gpu-memory-utilization 0.4 --seed 42 --enforce-eager --port 35957 --no-enable-prefix-caching --kv-transfer-config {"kv_connector": "AscendStoreConnector", "kv_role": "kv_both", "kv_connector_extra_config": {"lookup_rpc_port": "0", "backend": "mooncake", "use_layerwise": false}}
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+Module torchcodec.decoders was found but failed to import
+Traceback (most recent call last):
+  File "/vllm-workspace/vllm/vllm/utils/import_utils.py", line 413, in _has_module
+    if importlib.util.find_spec(module_name) is None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib.util>", line 91, in find_spec
+ModuleNotFoundError: No module named 'torchcodec'
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+The kv-cache-dtype 'fp8' already exists and will be overwritten by handler <class 'vllm_ascend.core.kv_cache_dtype_handlers.Fp8AscendHandler'>.
+(APIServer pid=368648) INFO 12-24 09:59:03 [startup.py:38] 
+(APIServer pid=368648) INFO 12-24 09:59:03 [startup.py:38]        █     █     █▄   ▄█
+(APIServer pid=368648) INFO 12-24 09:59:03 [startup.py:38]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.35.0
+(APIServer pid=368648) INFO 12-24 09:59:03 [startup.py:38]   █▄█▀ █     █     █     █  model   Qwen/Qwen3-0.6B
+(APIServer pid=368648) INFO 12-24 09:59:03 [startup.py:38]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=368648) INFO 12-24 09:59:03 [startup.py:38] 
+(APIServer pid=368648) INFO 12-24 09:59:03 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-0.6B', 'port': 35957, 'trust_remote_code': True, 'seed': 42, 'max_model_len': 2048, 'enforce_eager': True, 'served_model_name': ['gqa-layerwise'], 'gpu_memory_utilization': 0.4, 'enable_prefix_caching': False, 'max_num_batched_tokens': 2048, 'max_num_seqs': 2, 'kv_transfer_config': KVTransferConfig(kv_connector='AscendStoreConnector', engine_id='a7deebeb-1d83-433d-8c47-e2d68bf5cc41', kv_buffer_device='npu', kv_role='kv_both', kv_port=14579, kv_connector_extra_config={'lookup_rpc_port': '0', 'backend': 'mooncake', 'use_layerwise': False}, kv_connector_module_path=None, enable_permute_local_kv=False, kv_load_failure_policy='fail')}
+(APIServer pid=368648) INFO 12-24 09:59:04 [model.py:788] Resolved architecture: Qwen3ForCausalLM
+(APIServer pid=368648) INFO 12-24 09:59:04 [model.py:2434] Using max model len 2048
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(APIServer pid=368648) WARNING 12-24 09:59:04 [vllm.py:1912] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(APIServer pid=368648) WARNING 12-24 09:59:04 [vllm.py:1936] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(APIServer pid=368648) INFO 12-24 09:59:04 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(APIServer pid=368648) INFO 12-24 09:59:04 [vllm.py:2125] Cudagraph is disabled under eager mode
+(APIServer pid=368648) WARNING 12-24 09:59:05 [utils.py:150] Could not download quant_model_description.json from Qwen/Qwen3-0.6B: 404 Client Error. (Request ID: Root=1-6b2cece9-32a458ce796de21d561d41c7;edf983f1-87a3-41fe-9a21-0b593ff1c07d)
+(APIServer pid=368648) WARNING 12-24 09:59:05 [utils.py:150] 
+(APIServer pid=368648) WARNING 12-24 09:59:05 [utils.py:150] Entry Not Found for url: https://huggingface.co/Qwen/Qwen3-0.6B/resolve/c1899de289a04d12100db370d81485cdf75e47ca/quant_model_description.json.
+(APIServer pid=368648) INFO 12-24 09:59:05 [utils.py:232] No ModelSlim quantization signature detected from model files for "Qwen/Qwen3-0.6B". To force a quantization method, pass "--quantization <method>" explicitly.
+(APIServer pid=368648) INFO 12-24 09:59:05 [platform.py:1154] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+INFO 12-24 09:59:05 [config.py:642] [vllm-ascend] [observability] - [runtime_config] bootstrap defaults (+ overlay) path=/vllm-workspace/vllm-ascend/runtime/config/runtime_config.json will_persist=False (overwrites existing file when persisting)
+INFO 12-24 09:59:05 [config.py:549] [vllm-ascend] [observability] - [runtime_config] path=/vllm-workspace/vllm-ascend/runtime/config/runtime_config.json explicit_path=False report_dir=/vllm-workspace/vllm-ascend/runtime/report hot_reload=False persisted=False
+INFO 12-24 09:59:05 [config.py:563] [vllm-ascend] [observability] - [runtime_config] hot-reload disabled (set additional_config.runtime_config_hot_reload=true to enable; dump.manual_dump also requires hot-reload)
+INFO 12-24 09:59:05 [logger.py:158] [vllm-ascend] - [ascend_log] applied level=INFO debug=[] modules={}
+(APIServer pid=368648) INFO 12-24 09:59:05 [ascend_config.py:1082] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+(APIServer pid=368648) INFO 12-24 09:59:05 [platform.py:1596] Compilation disabled, using eager mode by default
+(APIServer pid=368648) INFO 12-24 09:59:05 [utils.py:1908] Block size is set to 128 if prefix cache or chunked prefill is enabled.
+(APIServer pid=368648) INFO 12-24 09:59:10 [platform.py:1223] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(APIServer pid=368648) INFO 12-24 09:59:10 [compilation.py:446] Enabled custom fusions: norm_quant, act_quant
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 991.59it/s]
+(APIServer pid=368648) INFO 12-24 09:59:24 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+Module torchcodec.decoders was found but failed to import
+Traceback (most recent call last):
+  File "/vllm-workspace/vllm/vllm/utils/import_utils.py", line 413, in _has_module
+    if importlib.util.find_spec(module_name) is None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib.util>", line 91, in find_spec
+ModuleNotFoundError: No module named 'torchcodec'
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+INFO 12-24 09:59:43 [logger.py:158] [vllm-ascend] - [ascend_log] applied level=INFO debug=[] modules={}
+(EngineCore pid=368677) INFO 12-24 09:59:43 [__init__.py:116] Registered model loader `<class 'vllm_ascend.model_loader.bigtensorloader.bigtensorloader.BigTensorLoader'>` with load format `bigtensorloader`
+(EngineCore pid=368677) INFO 12-24 09:59:43 [__init__.py:116] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+(EngineCore pid=368677) INFO 12-24 09:59:43 [__init__.py:116] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+(EngineCore pid=368677) INFO 12-24 09:59:43 [core.py:156] Initializing a V1 LLM engine (v0.35.0) with config: model='Qwen/Qwen3-0.6B', speculative_config=None, tokenizer='Qwen/Qwen3-0.6B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=2048, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=npu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=42, served_model_name=gqa-layerwise, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'], rotary_embedding=['native'], rotary_embedding_query_only=['native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)
+/vllm-workspace/vllm/vllm/triton_utils/dispatcher.py:219: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead
+  instance_dict = vars(value)
+INFO 12-24 09:59:45 [triton_kernel_overrides.py:321] [vllm-ascend] - Registered 30 NPU Triton kernel overrides
+(EngineCore pid=368677) WARNING 12-24 09:59:46 [cache.py:144] The kv-cache-dtype 'fp8' already exists and will be overwritten by handler <class 'vllm_ascend.core.kv_cache_dtype_handlers.Fp8AscendHandler'>.
+(EngineCore pid=368677) INFO 12-24 09:59:53 [parallel_state.py:1981] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_7200854ccab646c6a60aa6f61bc1cf6c backend=hccl
+[rank0]:[W1224 09:59:53.104661469 ProcessGroupGloo.cpp:524] Warning: Unable to resolve hostname to a (local) address. Using the loopback address as fallback. Manually set the network interface to bind to with GLOO_SOCKET_IFNAME. (function operator())
+(EngineCore pid=368677) INFO 12-24 09:59:53 [parallel_state.py:2461] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=368677) INFO 12-24 09:59:53 [worker.py:726] Static kernel compilation is disabled. SuperKernel is disabled.
+(EngineCore pid=368677) INFO 12-24 09:59:53 [utils.py:160] Wrapping torch.cuda with torch.npu.
+[rank0]:[W1224 09:59:53.200466122 NPUCachingAllocator.cpp:193] Warning: The current CANN and Soc versions require processing for 32 padding size, with memory allocation. (function operator())
+INFO 12-24 09:59:54 [config.py:722] [vllm-ascend] [observability] - [runtime_config] worker leader persisted path=/vllm-workspace/vllm-ascend/runtime/config/runtime_config.json explicit_path=False (overwrote)
+INFO 12-24 09:59:54 [queue.py:78] [vllm-ascend] [observability] - [runtime_guard] action worker started name=runtime-guard-actions maxsize=64
+INFO 12-24 09:59:54 [bus_worker.py:109] [vllm-ascend] [observability] - [runtime_guard] bus worker started name=runtime-guard-bus
+(EngineCore pid=368677) INFO 12-24 09:59:54 [model_runner.py:421] Loading model from scratch...
+(EngineCore pid=368677) INFO 12-24 09:59:54 [backend_selector.py:288] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+(EngineCore pid=368677) INFO 12-24 09:59:55 [base_loader.py:149] Initializing model took 0.299247 seconds
+(EngineCore pid=368677) INFO 12-24 09:59:55 [weight_utils.py:1090] Filesystem type for checkpoints: EXT4. Checkpoint size: 1.40 GiB. Available RAM: 516.60 GiB.
+(EngineCore pid=368677) INFO 12-24 09:59:55 [weight_utils.py:1113] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  1.89it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  1.89it/s]
+
+(EngineCore pid=368677) INFO 12-24 09:59:56 [default_loader.py:572] Loading weights took 0.72 seconds
+(EngineCore pid=368677) INFO 12-24 09:59:58 [utils.py:415] Backends selected for Qwen3ForCausalLM (Qwen/Qwen3-0.6B):
+(EngineCore pid=368677) INFO 12-24 09:59:58 [utils.py:415]   layer     | count | backend                  | modules
+(EngineCore pid=368677) INFO 12-24 09:59:58 [utils.py:415]   attention |    28 | CUSTOM                   | model.layers.[0-27].self_attn.attn
+(EngineCore pid=368677) INFO 12-24 09:59:58 [utils.py:415]   linear    |   114 | unquantized [w=bfloat16] | model.embed_tokens, model.layers.[0-27].self_attn.{qkv_proj,o_proj}, model.layers.[0-27].mlp.{gate_up_proj,down_proj}, lm_head
+(EngineCore pid=368677) INFO 12-24 09:59:59 [model_runner.py:461] Model loading took 1.14 GiB memory and 5.861738 seconds
+(EngineCore pid=368677) INFO 12-24 10:00:00 [interface.py:816] Setting kv cache block size to 128 for CUSTOM backend(s).
+(EngineCore pid=368677) INFO 12-24 10:00:00 [utils.py:428] Using LBNHC KV cache layout.
+(EngineCore pid=368677) INFO 12-24 10:00:04 [worker.py:898] Available KV cache memory: 23.13 GiB
+(EngineCore pid=368677) INFO 12-24 10:00:04 [kv_cache_utils.py:1218] NPU KV cache size: 216,448 tokens, Maximum concurrency for 2,048 tokens per request: 105.69x
+(EngineCore pid=368677) INFO 12-24 10:00:04 [factory.py:71] Creating v1 connector with name: AscendStoreConnector and engine_id: a7deebeb-1d83-433d-8c47-e2d68bf5cc41-bb0d94384f9642a685ee74b3d8643a3d
+(EngineCore pid=368677) WARNING 12-24 10:00:04 [base.py:272] Initializing KVConnectorBase_V1. This API is experimental and subject to change in the future as we iterate the design.
+(EngineCore pid=368677) INFO 12-24 10:00:04 [pool_worker.py:264] use_hybrid: False, use_mamba: False, num_kv_cache_groups: 1, hash_block_size: 128, lcm_block_size: 128
+(EngineCore pid=368677) INFO 12-24 10:00:04 [mooncake_backend.py:300] Injected store.comm_resource_config.qos=4 into ASCEND_GLOBAL_RESOURCE_CONFIG.
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1224 10:00:04.238495 368677 client_metric.cpp:83] Client metrics enabled (default enabled)
+I1224 10:00:04.238554 368677 client_metric.cpp:84] Client bandwidth summary enabled via MC_STORE_CLIENT_METRIC_BANDWIDTH
+I1224 10:00:04.242197 368677 client_service.cpp:480] client_id=6000867855531554318-3583029756569812916
+I1224 10:00:04.242242 368677 client_service.cpp:482] client_id=6000867855531554318-3583029756569812916, host_id=<host-ip>
+I1224 10:00:04.242251 368677 client_service.cpp:494] Client metrics enabled but reporting disabled (interval=0)
+I1224 10:00:04.244248 368677 client_service.cpp:1301] Storage root directory is not set. persisting data is disabled.
+I1224 10:00:04.244331 368677 transfer_engine_impl.cpp:1212] Metrics reporting is disabled (set MC_TE_METRIC=1 to enable)
+I1224 10:00:04.244369 368677 transfer_engine_impl.cpp:143] Transfer Engine parseHostNameWithPortAscend. server_name: <host-ip> port: 12426 devicePhyId: -1
+I1224 10:00:04.244424 368677 transfer_engine_impl.cpp:209] Transfer Engine RPC using P2P handshake, listening on <host-ip>:15858
+I1224 10:00:04.244638 368677 ascend_direct_transport.cpp:120] install AscendDirectTransport for: <host-ip>:15858
+I1224 10:00:04.244736 368677 utils.cpp:188] [AscendTE] resolved MC_ASCEND_GLOBAL_RESOURCE_CONFIG/ASCEND_GLOBAL_RESOURCE_CONFIG (protocol_desc): {"comm_resource_config.qos":4}
+I1224 10:00:04.244789 368677 ascend_direct_transport.cpp:219] [AscendTE] init local segment, te is created for store=true, roce_mode=false, use_fabric_mem=false, hccs_device_protocol=false
+I1224 10:00:04.244907 368677 utils.cpp:212] Find available between 20000 and 20099
+I1224 10:00:04.244982 368677 transfer_executor_base.cpp:233] AutoConnect enabled by capability probe
+I1224 10:00:04.248143 368677 transfer_executor_base.cpp:348] [AscendTE] init adxl, te is created for store=true, GlobalResourceConfig: {"comm_resource_config.qos":4}
+I1224 10:00:05.077422 368677 transfer_executor_base.cpp:407] Success to initialize adxl engine:<host-ip>:20021, pid:368677
+W1224 10:00:05.078409 368677 ascend_affinity.cpp:222] [affinity] DSMI URMA name unavailable for logic device 0, ret=65534
+I1224 10:00:05.079352 368677 ascend_direct_transport.cpp:171] AscendDirectTransport: dispatcher=DefaultSliceDispatcher, agent_mode=0, roce_mode=0, local_devices=1
+I1224 10:00:05.079389 368677 client_service.cpp:1051] Transfer engine auto discovery is disabled for protocol: ascend
+W1224 10:00:05.079404 368677 transfer_engine_impl.cpp:572] Transport ascend already installed
+I1224 10:00:05.080128 368677 transfer_task.cpp:1105] MC_STORE_MEMCPY not set, auto-detected: non-TCP transport available, memcpy disabled
+I1224 10:00:05.080157 368677 real_client.cpp:1182] Successfully created client on port 12426 after 1 attempt(s)
+I1224 10:00:05.080170 368677 real_client.cpp:1256] Local buffer size is 0, skip registering local memory
+I1224 10:00:05.080196 368677 ascend_allocator.cpp:262] Ascend SoC: Ascend910B3
+I1224 10:00:05.089486 368677 ascend_allocator.cpp:592] aclrtMallocHost suc, addr: 0x12e480000000
+I1224 10:00:05.089526 368677 real_client.cpp:1486] Mounting segment: 1073741824 bytes, 1073741824 of 1073741824
+I1224 10:00:05.115080 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12e480000000, length:1073741824, mem type:host, local_only:0, engine index:0
+(EngineCore pid=368677) INFO 12-24 10:00:05 [mooncake_backend.py:530] Mooncake tenant_id=default
+(EngineCore pid=368677) INFO 12-24 10:00:06 [pool_worker.py:792] num_blocks: 1691
+(EngineCore pid=368677) INFO 12-24 10:00:06 [pool_worker.py:798] block_shape: torch.Size([128, 8, 128])
+(EngineCore pid=368677) INFO 12-24 10:00:06 [pool_worker.py:798] block_shape: torch.Size([128, 8, 128])
+(EngineCore pid=368677) INFO 12-24 10:00:06 [pool_worker.py:821] Registering KV_Caches. use_mla: False, use_sparse: False, shape torch.Size([1691, 128, 8, 128])
+I1224 10:00:06.107431 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d349200000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.107533 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d37e200000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.107604 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d3b3200000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.107668 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d3e8200000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.107733 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d41d000000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.107795 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d452000000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.107856 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d487000000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.107933 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d4bc000000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.107993 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d4f0e00000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.108052 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d525e00000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.108114 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d55ae00000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.108173 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d58fe00000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.108232 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d5c4c00000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.108287 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d5f9c00000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.108345 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d62ec00000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.108402 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d663c00000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.108464 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d698a00000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.108523 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d6cda00000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.108582 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d702a00000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.108639 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d737a00000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.108695 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d76c800000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.108754 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d7a1800000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.108814 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d7d6800000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.108884 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d80b800000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.108947 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d840800000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.109004 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d875600000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.109063 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d8aa600000, length:886571008, mem type:device, local_only:1, engine index:0
+I1224 10:00:06.109119 368677 transfer_executor_base.cpp:704] TransferExecutor register mem addr:0x12d8df600000, length:886571008, mem type:device, local_only:1, engine index:0
+(EngineCore pid=368677) INFO 12-24 10:00:06 [worker.py:1350] Free memory on device (60.57/60.96 GiB) on startup. Desired GPU memory utilization is (0.4, 24.38 GiB). Actual usage: 1.14 GiB for weights, 0.06 GiB for peak activation, 0.04 GiB for non-torch memory, 0.0 GiB for NPU graph memory. Non-KV memory used for sizing: 1.25 GiB before graph capture, 1.25 GiB including NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=24676910592` (22.98 GiB) to fit into requested memory, or `--kv-cache-memory=63528666624` (59.17 GiB) to fully utilize NPU free memory. Current KV cache memory: 23.13 GiB. After warmup: torch reserved memory 24.34 GiB, torch allocated memory 24.32 GiB.
+(EngineCore pid=368677) INFO 12-24 10:00:08 [cpu_binding.py:561] [cpu_bind_mode] mode=topo_affinity rank=0 visible_npus=[0]
+(EngineCore pid=368677) INFO 12-24 10:00:08 [cpu_binding.py:645] The CPU allocation plan is as follows:
+(EngineCore pid=368677) INFO 12-24 10:00:08 [cpu_binding.py:659] NPU0: main=[146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165]  acl=[166]  release=[[167]]
+(EngineCore pid=368677) INFO 12-24 10:00:08 [cpu_binding.py:690] [migrate] NPU:0 -> NUMA [6]
+(EngineCore pid=368677) WARNING 12-24 10:00:08 [cpu_binding.py:726] /proc/irq is not writable; IRQ binding is skipped. Configure host permissions for /proc/irq/*/smp_affinity if IRQ binding is required.
+(EngineCore pid=368677) INFO 12-24 10:00:09 [core.py:452] init engine (profile, create kv cache, warmup model) took 9.90 s
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 915.14it/s]
+(EngineCore pid=368677) INFO 12-24 10:00:10 [factory.py:71] Creating v1 connector with name: AscendStoreConnector and engine_id: a7deebeb-1d83-433d-8c47-e2d68bf5cc41-bb0d94384f9642a685ee74b3d8643a3d
+(EngineCore pid=368677) WARNING 12-24 10:00:10 [base.py:272] Initializing KVConnectorBase_V1. This API is experimental and subject to change in the future as we iterate the design.
+I1224 10:00:10.923024 368677 client_metric.cpp:83] Client metrics enabled (default enabled)
+I1224 10:00:10.923115 368677 client_metric.cpp:84] Client bandwidth summary enabled via MC_STORE_CLIENT_METRIC_BANDWIDTH
+I1224 10:00:10.934178 368677 client_service.cpp:480] client_id=17531321908599961287-275665330133939087
+I1224 10:00:10.934254 368677 client_service.cpp:482] client_id=17531321908599961287-275665330133939087, host_id=<host-ip>
+I1224 10:00:10.934262 368677 client_service.cpp:494] Client metrics enabled but reporting disabled (interval=0)
+I1224 10:00:10.934810 368677 client_service.cpp:1301] Storage root directory is not set. persisting data is disabled.
+I1224 10:00:10.934827 368677 client_service.cpp:1336] Use rpc only. Skip initializing transfer engine.
+I1224 10:00:10.934835 368677 real_client.cpp:1182] Successfully created client on port 13396 after 1 attempt(s)
+I1224 10:00:10.934844 368677 real_client.cpp:1256] Local buffer size is 0, skip registering local memory
+I1224 10:00:10.934854 368677 real_client.cpp:1571] Global segment size is 0, skip mounting segment
+(EngineCore pid=368677) INFO 12-24 10:00:10 [mooncake_backend.py:530] Mooncake tenant_id=default
+(EngineCore pid=368677) WARNING 12-24 10:00:10 [vllm.py:1912] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(EngineCore pid=368677) WARNING 12-24 10:00:10 [vllm.py:1936] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore pid=368677) INFO 12-24 10:00:10 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(EngineCore pid=368677) INFO 12-24 10:00:10 [vllm.py:2125] Cudagraph is disabled under eager mode
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-24 10:00:11,243 - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(EngineCore pid=368677) WARNING 12-24 10:00:11 [utils.py:150] Could not download quant_model_description.json from Qwen/Qwen3-0.6B: 404 Client Error. (Request ID: Root=1-6b2ced2b-19173a2c1de789144019f606;6054442e-a73b-4f0b-9f4c-bb26a24fc82e)
+(EngineCore pid=368677) WARNING 12-24 10:00:11 [utils.py:150] 
+(EngineCore pid=368677) WARNING 12-24 10:00:11 [utils.py:150] Entry Not Found for url: https://huggingface.co/Qwen/Qwen3-0.6B/resolve/c1899de289a04d12100db370d81485cdf75e47ca/quant_model_description.json.
+(EngineCore pid=368677) INFO 12-24 10:00:11 [utils.py:232] No ModelSlim quantization signature detected from model files for "Qwen/Qwen3-0.6B". To force a quantization method, pass "--quantization <method>" explicitly.
+(EngineCore pid=368677) INFO 12-24 10:00:11 [platform.py:1154] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+(EngineCore pid=368677) INFO 12-24 10:00:11 [platform.py:1596] Compilation disabled, using eager mode by default
+(EngineCore pid=368677) INFO 12-24 10:00:11 [platform.py:1223] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(EngineCore pid=368677) INFO 12-24 10:00:11 [compilation.py:446] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=368648) INFO 12-24 10:00:11 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=368648) INFO 12-24 10:00:11 [factories.py:109] Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.
+(APIServer pid=368648) INFO 12-24 10:00:13 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=368648) WARNING 12-24 10:00:13 [model.py:2156] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 0.6, 'top_k': 20, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=368648) INFO 12-24 10:00:13 [entry.py:139] Starting vLLM server on http://0.0.0.0:35957
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:189] Available routes are:
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /openapi.json, Methods: HEAD, GET
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /docs, Methods: HEAD, GET
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /redoc, Methods: HEAD, GET
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /load, Methods: GET
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /version, Methods: GET
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /kv_event_sources, Methods: GET
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /health, Methods: GET
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /health_generate, Methods: GET
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /metrics, Methods: GET
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /tokenize, Methods: POST
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /detokenize, Methods: POST
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /set_metrics_level, Methods: POST
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /v1/models, Methods: GET
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /v1/systemone, Methods: POST
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /v1/decisions, Methods: POST
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /ping, Methods: GET
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /ping, Methods: POST
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /invocations, Methods: POST
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /v1/responses, Methods: POST
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /v1/completions, Methods: POST
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /v1/messages, Methods: POST
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /generative_scoring, Methods: POST
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /v1/chat/completions/render, Methods: POST (disabled)
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /v1/messages/render, Methods: POST (disabled)
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /v1/completions/render, Methods: POST (disabled)
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /v1/responses/render, Methods: POST (disabled)
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /v1/chat/completions/derender, Methods: POST (disabled)
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /v1/completions/derender, Methods: POST (disabled)
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /inference/v1/generate, Methods: POST (disabled)
+(APIServer pid=368648) INFO 12-24 10:00:13 [launcher.py:199] Route: /inference/v1/abort_requests, Methods: POST (disabled)
+INFO:     Started server process [368648]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:35178 - "GET /health HTTP/1.1" 200 OK
+[2026-12-24 10:00:16] [INFO] [READY] Node 0.0.0.0: http://0.0.0.0:35957/health is ready.
+INFO:     127.0.0.1:35192 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35204 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35214 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=368677) INFO 12-24 10:00:18 [pool_scheduler.py:304] Reqid: cmpl-884482855ca9b3ba-0-8e4896a3, Total tokens 406, kvpool hit tokens: 384, need to load: 384
+INFO:     127.0.0.1:35220 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35236 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=368648) INFO 12-24 10:00:20 [launcher.py:263] [shutdown] API server: shutdown triggered
+(APIServer pid=368648) INFO 12-24 10:00:20 [launcher.py:276] [shutdown] API server: stopping engine client mode=abort timeout=0s
+(APIServer pid=368648) INFO 12-24 10:00:20 [core_client.py:832] [shutdown] MPClient: start timeout=0s
+(APIServer pid=368648) INFO 12-24 10:00:20 [core_client.py:834] [shutdown] MPClient: stopping engine manager
+(APIServer pid=368648) INFO 12-24 10:00:20 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore
+(APIServer pid=368648) WARNING 12-24 10:00:20 [utils.py:761] [shutdown] Process manager: force killing remaining processes count=1
+(APIServer pid=368648) WARNING 12-24 10:00:20 [utils.py:766] [shutdown] Process manager: force killing remaining process EngineCore pid 368677
+(EngineCore pid=368677) INFO 12-24 10:00:20 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=368677) INFO 12-24 10:00:20 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=368677) INFO 12-24 10:00:20 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=368677) INFO 12-24 10:00:20 [core.py:1797] [shutdown] EngineCore: exiting busy loop
+(APIServer pid=368648) INFO 12-24 10:00:20 [core_client.py:836] [shutdown] MPClient: engine manager stopped
+(APIServer pid=368648) INFO 12-24 10:00:20 [core_client.py:837] [shutdown] MPClient: cleaning up background resources
+(APIServer pid=368648) INFO 12-24 10:00:20 [core_client.py:839] [shutdown] MPClient: complete
+(APIServer pid=368648) INFO 12-24 10:00:20 [launcher.py:285] [shutdown] API server: engine client stopped
+(APIServer pid=368648) INFO 12-24 10:00:20 [launcher.py:288] [shutdown] API server: signalling HTTP server shutdown
+(APIServer pid=368648) INFO 12-24 10:00:21 [launcher.py:311] [shutdown] API server: shutting down FastAPI HTTP server
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+/usr/local/python3.12.13/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+Starting mooncake KV pool: mooncake_master --port 52669 --metrics_port 36347 --eviction_high_watermark_ratio 0.9 --eviction_ratio 0.1 --default_kv_lease_ttl 11000
+KV pool service log: /tmp/vllm_ascend_single_node_kv_pool/lw14144-control/mooncake.log
+mooncake KV pool is ready
+[control] ok
+[done] raw measurements in /evidence/runs/20261224T095429Z-A-GQA-01-RB2/result.json

@@ -1,0 +1,6 @@
+case_name=C-REJECT-ALL-RB2
+case_script=case_rejections.py
+case_exit=0
+judge_script=judge_rejections.py
+judge_exit=0
+finished_utc=2026-12-24T10:23:45Z

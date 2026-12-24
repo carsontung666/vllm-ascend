@@ -1,0 +1,4 @@
+case: X-FLASHMLA-CAP
+commit: 7f7c9d501d7cc0c38d8da4e6a0cf091d9d68ad79
+tree_clean: yes
+kind: static capability probe, no NPU device opened
